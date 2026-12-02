@@ -6,12 +6,18 @@
   "events": [],
   "functions": [],
   "id": "ERC7902",
+  "requires": [
+    "ERC-5792",
+    "ERC-7702"
+  ],
+  "security_considerations": "### `eip7702Auth` This is by far the most sensitive capability in the document. There is no limit to the damage that can be done by signing the wrong capability. Wallet Applications MUST take extreme care when working with [EIP-7702](./eip-7702). Wallet Applications MUST maintain a strict shortlist of well-known and publicly audited Smart Contract Account implementations that are acceptable as `delegation`. Authorization is an extremely sensitive operation and any vulnerability or malicious code in `delegation` will result in complete draining of the `account`. ### `staticPaymasterConfiguration` This capability has an opportunity to provide the `paymaster` and `paymasterData` values for the call. Incorrect or malicious values can be an attack vector. For example, a Paymaster contract may hold approvals for [ERC-20](./eip-20.md) tokens which may be drained this way. The Wallet Applications MUST make sure the provided values correspond to user intent. Fundamentally, this is not very different to how regular transactions' `calldata` must be verified.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7902",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7902.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7902.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "[EIP-5792](./eip-5792) defines a baseline JSON-RPC API for a communication between wallets and dapps, and provides an ability to extend the base protocol with \"capabilities\". This proposal defines a set of \"capabilities\" the wallets may want to implement in order to provide a comprehensive support for Account Abstraction (AA). These \"capabilities\" enable passing any data that may be required when using a Paymaster contract, allows limiting the time range during which the UserOperation is considered valid, provides a way for the dApp to manually control the semi-abstracted nonce and AA-specific gas limits of the UserOp, and even allow the dApp to take part in selecting the [EIP-7702](./eip-7702) account implementation.",
   "title": "Wallet Capabilities for Account Abstraction"

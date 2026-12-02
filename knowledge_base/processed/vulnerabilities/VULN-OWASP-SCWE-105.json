@@ -8,7 +8,7 @@
   "remediation": "- Build EIP-712 domain separators including `name`, `version`, `chainId`, and `verifyingContract`. - Maintain per-owner nonces and increment on every successful permit. - Enforce deadlines and reject expired signatures.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-AUTH\\SCWE-105.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-AUTH/SCWE-105.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

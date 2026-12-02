@@ -22,12 +22,17 @@
     }
   ],
   "id": "ERC4972",
+  "requires": [
+    "ERC-137"
+  ],
+  "security_considerations": "No security considerations were found.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-4972",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-4972.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-4972.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "The ERC suggests expanding the capabilities of the name service, such as ENS, by enabling each human-readable identity to be linked to a single smart contract account that can be controlled by the owner of the name identity.",
   "title": "Name-Owned Account"

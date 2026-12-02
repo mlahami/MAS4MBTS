@@ -3,15 +3,41 @@
   "category": "ERC",
   "eip": "EIP-8161",
   "erc": "ERC-8161",
-  "events": [],
-  "functions": [],
+  "events": [
+    {
+      "name": "TransferDepositRequest",
+      "signature": "TransferDepositRequest(uint256,address,address,address)"
+    },
+    {
+      "name": "TransferRedeemRequest",
+      "signature": "TransferRedeemRequest(uint256,address,address,address)"
+    }
+  ],
+  "functions": [
+    {
+      "name": "transferDepositRequest",
+      "operation_type": "contract_interaction",
+      "signature": "transferDepositRequest(uint256,address,address)"
+    },
+    {
+      "name": "transferRedeemRequest",
+      "operation_type": "contract_interaction",
+      "signature": "transferRedeemRequest(uint256,address,address)"
+    }
+  ],
   "id": "ERC8161",
+  "requires": [
+    "ERC-165",
+    "ERC-7540"
+  ],
+  "security_considerations": "### Operator Trust As with ERC-7540, operators approved by a controller can transfer pending Requests on their behalf. Users must be aware that granting operator permissions extends to the ability to transfer pending Requests to arbitrary addresses, effectively moving locked assets or shares out of the controller's control. ### Pricing of Pending Requests Unlike Vault shares, which have `convertToShares` and `convertToAssets` as onchain price references, pending Requests have no built-in pricing mechanism. The exchange rate is unknown until fulfillment. Builders of secondary markets around transferable Requests should account for this lack of a canonical price source when designing pricing and settlement mechanisms.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8161",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8161.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8161.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Last Call",
   "summary": "This standard extends [ERC-7540](./eip-7540.md) by adding optional transferability of pending deposit and redeem Requests. It introduces two separate interfaces that allow a controller to transfer their pending Request balance to a new controller. Implementations may support either or both interfaces independently.",
   "title": "Transferable Tokenized Vault Requests"

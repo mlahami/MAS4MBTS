@@ -12,6 +12,7 @@ from src.mas4mbts.knowledge.paths import (
     INDEX_DIR,
     THREAT_PATTERN_PROCESSED_DIR,
     VULN_PROCESSED_DIR,
+    relative_path,
 )
 from src.mas4mbts.utils.json_io import read_json, write_json, write_jsonl
 
@@ -44,10 +45,27 @@ def erc_documents() -> list[dict[str, Any]]:
                     "erc": record["erc"],
                     "status": record["status"],
                     "source_url": record["source"].get("canonical_url", ""),
-                    "path": str(path),
+                    "path": relative_path(path),
                 },
             )
         )
+        # Normative text is indexed separately so that it can be cited and retrieved.
+        for part, label in (("specification", "Specification"), ("security_considerations", "Security Considerations")):
+            if record.get(part):
+                docs.append(
+                    make_document(
+                        doc_id=f"erc:{record['id']}:{part}",
+                        kind=f"erc_{part}",
+                        title=f"{record['erc']} {label}",
+                        text=record[part],
+                        metadata={
+                            "erc": record["erc"],
+                            "status": record["status"],
+                            "source_url": record["source"].get("canonical_url", ""),
+                            "path": relative_path(path),
+                        },
+                    )
+                )
     return docs
 
 
@@ -55,7 +73,7 @@ def vulnerability_documents() -> list[dict[str, Any]]:
     docs = []
     for path in sorted(VULN_PROCESSED_DIR.glob("*.json")):
         record = read_json(path)
-        text = f"{record['name']}. {record['description']} Category: {record['category']}. CWE: {record['cwe']}. SWC: {record['swc']}. OWASP: {record['owasp']}."
+        text = f"{record['name']}. {record['description']} Category: {record['category']}. CWE: {record['cwe']}. SWC: {record['swc']}. OWASP: {record['owasp']}. Remediation: {record.get('remediation', '')}"
         docs.append(
             make_document(
                 doc_id=f"vulnerability:{record['id']}",
@@ -67,7 +85,7 @@ def vulnerability_documents() -> list[dict[str, Any]]:
                     "cwe": record["cwe"],
                     "swc": record["swc"],
                     "owasp": record["owasp"],
-                    "path": str(path),
+                    "path": relative_path(path),
                 },
             )
         )
@@ -79,12 +97,14 @@ def threat_pattern_documents() -> list[dict[str, Any]]:
     for path in sorted(THREAT_PATTERN_PROCESSED_DIR.glob("*.json")):
         record = read_json(path)
         applicable = ", ".join(record["applicable_to"])
-        entry_points = ", ".join(record["related_entry_points"])
+        entry_points = record["trigger"]["names"] or "any"
         text = (
             f"{record['name']}. {record['description']} Applicable to: {applicable}. "
             f"Entry points: {entry_points}. STRIDE: {record['stride']}. "
-            f"Vulnerability: {record['vulnerability']}. Security property: {record['security_property']}. "
-            f"Test objective: {record['test_objective']}. Countermeasure: {record['countermeasure']}."
+            f"Vulnerability: {record['vulnerability']['name']}. "
+            f"Security property: {record['security_property']['description']} "
+            f"Test objective: {record['test_objective']['expected']} "
+            f"Countermeasure: {record['countermeasure']['description']}"
         )
         docs.append(
             make_document(
@@ -98,7 +118,7 @@ def threat_pattern_documents() -> list[dict[str, Any]]:
                     "cwe": record.get("cwe", ""),
                     "swc": record.get("swc", ""),
                     "owasp": record.get("owasp", ""),
-                    "path": str(path),
+                    "path": relative_path(path),
                 },
             )
         )
@@ -132,7 +152,7 @@ def auxiliary_documents() -> list[dict[str, Any]]:
                     "auxiliary_kind": record["kind"],
                     "role": record["role"],
                     "source_id": record["source"].get("source_id", ""),
-                    "path": str(path),
+                    "path": relative_path(path),
                 },
             )
         )
@@ -146,7 +166,7 @@ def build_index() -> dict[str, Any]:
     manifest = {
         "index_type": "deterministic_jsonl",
         "document_count": len(documents),
-        "documents_path": str(INDEX_DIR / "documents.jsonl"),
+        "documents_path": relative_path(INDEX_DIR / "documents.jsonl"),
     }
     write_json(INDEX_DIR / "manifest.json", manifest)
     return manifest

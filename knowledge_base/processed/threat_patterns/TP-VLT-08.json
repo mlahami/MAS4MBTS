@@ -1,0 +1,53 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "vault_assets",
+    "share_price"
+  ],
+  "countermeasure": {
+    "description": "Measure the received amount, or exclude such assets.",
+    "name": "Balance difference accounting"
+  },
+  "cwe": "CWE-682",
+  "description": "The vault credits the requested amount although the asset delivered less.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-110"
+    },
+    {
+      "document": "erc:ERC4626",
+      "quote": "MUST revert if all of `assets` cannot be deposited"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-VLT-08",
+  "mitigated_if": [],
+  "name": "Misaccounting of fee-on-transfer assets",
+  "owasp": "SCWE-110",
+  "security_property": {
+    "description": "Shares are backed by the assets actually received.",
+    "name": "Backed shares"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Credited shares correspond to the received amount.",
+    "name": "Deposit fee-on-transfer asset"
+  },
+  "trigger": {
+    "names": "^(deposit|mint)$",
+    "signals_all": [
+      "creates_tokens",
+      "external_token_transfer"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Received amount not verified",
+    "severity": "Medium"
+  }
+}

@@ -32,12 +32,19 @@
     }
   ],
   "id": "ERC7303",
+  "requires": [
+    "ERC-721",
+    "ERC-1155",
+    "ERC-5679"
+  ],
+  "security_considerations": "The security of tokens subject to circulation depends significantly on the security of the control tokens. Careful consideration must be given to the settings regarding the administrative privileges, mint/transfer/burn permissions, and the possibility of contract updates of control tokens. In particular, making control tokens transferable allows for flexible operations, such as the temporary delegation of administrative rights. However, it also raises the possibility that the rights to circulate tokens could fall into the hands of inappropriate third parties. Therefore, control tokens should generally be made non-transferable. If control tokens are to be made transferable, at the very least, the authority to burn these tokens should be retained by a trusted administrator.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7303",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7303.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7303.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC introduces an access control scheme termed Token-Controlled Token Circulation (TCTC). By representing the privileges associated with a role as an [ERC-721](./eip-721.md) or [ERC-1155](./eip-1155.md) token (referred to as a `control token`), the processes of granting or revoking a role can be facilitated through the minting or burning of the corresponding `control token`.",
   "title": "Token-Controlled Token Circulation"

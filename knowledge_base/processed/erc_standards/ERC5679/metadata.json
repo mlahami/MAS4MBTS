@@ -42,12 +42,20 @@
     }
   ],
   "id": "ERC5679",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "security_considerations": "This EIP depends on the security soundness of the underlying book keeping behavior of the token implementation. In particular, a token contract should carefully design the access control for which role is granted permission to mint a new token. Failing to safe guard such behavior can cause fraudulent issuance and an elevation of total supply. The burning should also carefully design the access control. Typically only the following two roles are entitled to burn a token: - Role 1. The current token holder - Role 2. An role with special privilege. Either Role 1 OR Role 2 or a consensus between the two are entitled to conduct the burning action. However as author of this EIP we do recognize there are potentially other use case where a third type of role shall be entitled to burning. We keep this EIP less opinionated in such restriction but implementors should be cautious about designing the restriction.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5679",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5679.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5679.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP introduces a consistent way to extend token standards for minting and burning.",
   "title": "Token Minting and Burning"

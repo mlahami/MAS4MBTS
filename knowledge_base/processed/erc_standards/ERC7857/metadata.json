@@ -272,12 +272,15 @@
     }
   ],
   "id": "ERC7857",
+  "requires": [],
+  "security_considerations": "1. **Proof Verification** - Implementations must carefully verify all assertions in the proof - Replay attacks must be prevented - Different verification systems have their own security considerations, and distinct capabilities regarding key management: TEE can securely handle private keys from multi-parties, enabling direct data re-encryption. However, ZKP, due to its cryptographic nature, cannot process private keys from multi-parties. As a result, the re-encryption key is also from the prover (i.e., the sender), so tokens acquired through transfer or cloning must undergo re-encryption during their next update, otherwise the new update is still visible to the previous owner. This distinction in key handling capabilities affects how data transformations are managed during later usage 2. **Data Privacy** - Only hashes and sealed keys are stored on-chain, actual functional data must be stored and transmitted securely off-chain - Key management is crucial for secure data access - TEE verification system could support private key of the receiver, but ZKP verification system could not. So when using ZKP, the token transferred or cloned from other should be re-encrypted when next update, otherwise the new update is still visible to the previous owner 3. **Access Control and State Management** - Operations restricted to token owners only - All data operations must maintain integrity and availability - Critical state changes (sealed keys, ownership, permissions) must be atomic and verifiable 4. **Sealed Executor** - Although out of scope for this standard, the Sealed Executor is crucial for secure operation - The Sealed Executor authenticates users and processes requests in a secure environment by verifying user signatures against authorized public keys for each tokenId - The Sealed Executor can be implemented through a trusted party (where permitted), TEE or FHE - Ensuring secure request processing and result delivery",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7857",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7857.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7857.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "A standard interface for NFTs specifically designed for AI agents, where the metadata represents agent capabilities and requires privacy protection. Unlike traditional NFT standards that focus on static metadata, this standard introduces mechanisms for verifiable data ownership and secure transfer. By defining a unified interface for different verification methods (e.g., Trusted Execution Environment (TEE), Zero-Knowledge Proof (ZKP)), it enables secure management of valuable agent metadata such as models, memory, and character definitions, while maintaining confidentiality and verifiability.",
   "title": "AI Agents NFT with Private Metadata"

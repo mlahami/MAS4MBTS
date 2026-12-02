@@ -12,12 +12,17 @@
     }
   ],
   "id": "ERC3224",
+  "requires": [
+    "ERC-191"
+  ],
+  "security_considerations": "### Escaping Text Wallets must be careful when displaying text provided by contracts and proper efforts must be taken to sanitize it, for example, be sure to consider: - HTML could be embedded to attempt to trick web-based wallets into executing code using the script tag (possibly uploading any private keys to a server) - In general, extreme care must be used when rendering HTML; consider the ENS names `<span style=\"display:none\">not-</span>ricmoo.eth` or `&thinsp;ricmoo.eth`, which if rendered without care would appear as `ricmoo.eth`, which it is not - Other marks which require escaping could be included, such as quotes (`\"`), formatting (`\\n` (new line), `\\f` (form feed), `\\t` (tab), any of many non-standard whitespaces), back-slassh (`\\`) - UTF-8 has had bugs in the past which could allow arbitrary code execution and crashing renderers; consider using the UTF-8 replacement character (or *something*) for code-points outside common planes or common sub-sets within planes - Homoglyphs attacks - Right-to-left marks may affect rendering - Many other things, deplnding on your environment ### Distinguished Signed Data Applications implementing this EIP to sign message data should ensure there are no collisions within the data which could result in ambiguously signed data. @TODO: Expand on this; compare packed data to ABI encoded data? ### Enumeration If an abort occurs during signing, the response from this call should match the response from a declined signing request; otherwise this could be used for enumeration attacks, etc. A random interactive-scale delay should also be added, otherwise a < 10ms response could be interpreted as an error. ### Replayablility Transactions contain an explicit nonce, but signed messages do not. For many purposes, such as signing in, a nonce could be injected (using block.timestamp) into the data. The log in service can verify this is a recent timestamp. The timestamp may or may not be omitted from the description string in this case, as it it largely useful internally only. In general, when signing messages a nonce often makes sense to include to prevent the same signed data from being used in the future.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-3224",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-3224.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-3224.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "Human-readable descriptions for machine executable operations, described in higher level machine readable data, so that wallets can provide meaningful feedback to the user describing the action the user is about to perform.",
   "title": "Described Data"

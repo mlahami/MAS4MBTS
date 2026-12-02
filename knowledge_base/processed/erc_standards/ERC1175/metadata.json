@@ -243,12 +243,17 @@
     }
   ],
   "id": "ERC1175",
+  "requires": [
+    "ERC-20"
+  ],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1175",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1175.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1175.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The mutual trust between the wallet and the shop created by the authenticated contract allows you to pay for and purchase items at a simple process.",
   "title": "Wallet & shop standard for all tokens (erc20)"

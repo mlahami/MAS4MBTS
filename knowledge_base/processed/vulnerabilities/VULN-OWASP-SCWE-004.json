@@ -8,7 +8,7 @@
   "remediation": "- **Check Return Values:** Always verify the return values of low-level calls to ensure execution succeeded. - **Use `require()` for Input Validation:** `require()` should be used for checking user input, while `assert()` should only be used for invariants. - **Implement Try/Catch:** Use `try/catch` when interacting with external contracts to prevent silent failures. - **Use Safe Libraries:** Utilize OpenZeppelin\u2019s `SafeERC20` for secure token transfers. - **Minimize External Dependencies:** Avoid relying on external contract behavior unless necessary.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-004.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-004.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

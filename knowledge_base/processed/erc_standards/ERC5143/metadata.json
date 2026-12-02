@@ -27,12 +27,18 @@
     }
   ],
   "id": "ERC5143",
+  "requires": [
+    "ERC-20",
+    "ERC-4626"
+  ],
+  "security_considerations": "This ERC addresses one of the security consideration raised by ERC-4626. Other considerations still apply.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5143",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5143.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5143.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following standard extends the [EIP-4626](./eip-4626.md) Tokenized Vault standard with functions dedicated to the safe interaction between EOAs and the vault when price is subject to slippage.",
   "title": "Slippage Protection for Tokenized Vault"

@@ -6,12 +6,20 @@
   "events": [],
   "functions": [],
   "id": "ERC7795",
+  "requires": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155",
+    "ERC-5792"
+  ],
+  "security_considerations": "This ERC does not introduce any new security risks or trust assumptions. Users already trust their wallet provider to craft, manipulate and send transactions on their behalf. This ERC only adds a new field to the transaction request, which the wallet can use to make more informed decisions about transaction construction.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7795",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7795.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7795.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC extends [EIP-5792](./eip-5792.md) by defining capabilities that allow dApps to specify common token prerequisites for transactions, such as having certain [ERC-20](./eip-20.md), [ERC-721](./eip-721.md), or [ERC-1155](./eip-1155.md) tokens. Wallets can then help users meet these requirements before executing the transactions.",
   "title": "Wallet Call Token Capabilities"

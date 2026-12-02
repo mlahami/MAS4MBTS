@@ -8,7 +8,7 @@
   "remediation": "- **Role-based access control (RBAC):** Implement strict role checks using modifiers to ensure that users can only perform actions that correspond to their assigned roles. - **Principle of least privilege:** Limit the privileges of each role to the bare minimum needed to perform their task. - **Use of trusted or immutable sources:** Ensure that privileged roles cannot be arbitrarily changed by unauthorized users or during attacks. - **Periodic reviews and audits:** Regularly review roles and permissions to ensure they are correctly assigned and maintained.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-AUTH\\SCWE-017.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-AUTH/SCWE-017.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

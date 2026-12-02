@@ -47,12 +47,17 @@
     }
   ],
   "id": "ERC7818",
+  "requires": [
+    "ERC-20"
+  ],
+  "security_considerations": "### Denial Of Service Run out of gas problem due to the operation consuming higher gas if transferring multiple groups of small tokens or loop transfer. ### Gas Limit Vulnerabilities Exceeds block gas limit if the blockchain has a block gas limit lower than the gas used in the transaction. ### Block values as a proxy for time if using `block.timestamp` for calculating `epoch` and In rare network halts, block production stops, freezing `block.timestamp` and disrupting time-based logic. This risks asset integrity and inconsistent states. ### Fairness Concerns In a straightforward implementation, where all tokens within the same epoch share the same expiration (e.g., at `epoch`:`x`), bulk expiration occurs. ### Risks in Liquidity Pools When tokens with expiration dates are deposited into liquidity pools (e.g., in DEXs), they may expire while still in the pool.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7818",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7818.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7818.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "Introduces an extension for [ERC-20](./eip-20.md) tokens, which facilitates the implementation of an expiration mechanism. Through this extension, tokens have a predetermined validity period, after which they become invalid and can no longer be transferred or used. This functionality proves beneficial in scenarios such as time-limited bonds, loyalty rewards, or game tokens necessitating automatic invalidation after a specific duration. The extension is crafted to seamlessly align with the existing [ERC-20](./eip-20.md) standard, ensuring smooth integration with the prevailing token smart contract while introducing the capability to govern and enforce token expiration at the contract level.",
   "title": "Expirable ERC-20"

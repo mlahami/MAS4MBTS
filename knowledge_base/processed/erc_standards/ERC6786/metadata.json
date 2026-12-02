@@ -22,12 +22,18 @@
     }
   ],
   "id": "ERC6786",
+  "requires": [
+    "ERC-165",
+    "ERC-2981"
+  ],
+  "security_considerations": "There are no security considerations related directly to the implementation of this standard.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6786",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6786.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6786.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard allows anyone to pay royalties for a certain NFT and also to keep track of the royalties amount paid. It will cumulate the value each time a payment is executed through it and make the information public.",
   "title": "Registry for royalties payment for NFTs"

@@ -56,12 +56,18 @@
     }
   ],
   "id": "ERC7160",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "Care should be taken when specifying access controls for state changing events, such as those that allow uris to be added to tokens and those specified in this standard: the `pinTokenUri` and `unpinTokenUri` functions. This is up to the developers to specify as each application may have different requirements to allow for pinning and unpinning.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7160",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7160.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7160.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP proposes an extension to the [ERC-721](./eip-721.md) standard to support multiple metadata URIs per token. It introduces a new interface, `IERC721MultiMetadata`, which provides methods for accessing the metadata URIs associated with a token, including a pinned URI index and a list of all metadata URIs. The extension is designed to be backward compatible with existing `ERC721Metadata` implementations.",
   "title": "ERC-721 Multi-Metadata Extension"

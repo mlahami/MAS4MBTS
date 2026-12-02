@@ -83,12 +83,17 @@
     }
   ],
   "id": "ERC5005",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "There are some considerations that module developers and users should take into account: 1. **Modules have absolute control:** Modules have absolute control over any avatar on which they are enabled, so any module implementation should be treated as security critical and users should be vary cautious about enabling new modules. ONLY ENABLE MODULES THAT YOU TRUST WITH THE FULL VALUE OF THE AVATAR. 2. **Race conditions:** A given avatar may have any number of modules enabled, each with unilateral control over the safe. In such cases, there may be race conditions between different modules and/or other control mechanisms. 3. **Don't brick your avatar:** There are no safeguards to stop you adding or removing modules. If you remove all of the modules that let you control an avatar, the avatar will cease to function and all funds will be stuck.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5005",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5005.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5005.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This EIP standardizes interfaces for composable and interoperable tooling for programmable Ethereum accounts. These interfaces separate contract accounts (\"avatars\") from their authentication and execution logic (\"guards\" and \"modules\"). Avatars implement the `IAvatar` interface, and guards implement the `IGuard` interface. Modules may take any form.",
   "title": "Zodiac Modular Accounts"

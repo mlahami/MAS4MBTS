@@ -8,7 +8,7 @@
   "remediation": "- **Use nonces:** Include a unique nonce in each message to prevent reuse. - **Validate timestamps:** Ensure messages are only valid for a limited time. - **Implement replay protection:** Use established libraries or mechanisms to prevent replay attacks.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-COMM\\SCWE-022.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-COMM/SCWE-022.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

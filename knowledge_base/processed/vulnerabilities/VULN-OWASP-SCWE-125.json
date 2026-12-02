@@ -8,7 +8,7 @@
   "remediation": "- Recompute health factor after every state-changing action and revert if below threshold. - Lock price/oracle reads during the operation to avoid mid-tx manipulation. - Add invariant/fuzz tests to ensure every path enforces solvency.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-DEFI\\SCWE-125.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-DEFI/SCWE-125.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

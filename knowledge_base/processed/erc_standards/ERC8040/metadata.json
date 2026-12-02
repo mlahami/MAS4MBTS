@@ -49,12 +49,19 @@
     }
   ],
   "id": "ERC8040",
+  "requires": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "security_considerations": "1. **Metadata immutability**: All metadata fields MUST be cryptographically sealed after minting. 2. **Validation independence**: Implementations MUST NOT rely on unauthenticated off-chain statements. Attestations MUST be represented by verifiable digests and events. 3. **Digest integrity**: SHA3-512 (64 bytes) ensures audit-trail integrity. Implementations MUST use bytes type to store complete 512-bit digests. 4. **Post-quantum cryptography**: Hash functions and signature schemes MUST be quantum-resistant. SHA3-512 provides 512-bit security suitable for post-quantum scenarios. 5. **Irreversible retirement**: Once retired, tokens cannot be reactivated. 6. **Physical seal validation**: On-chain digest MUST match physical seal cryptographic hash. 7. **Input validation**: All off-chain documents MUST be hashed using SHA3-512 and publicly referenced on-chain. 8. **Hash truncation prevention**: Implementations MUST NOT truncate SHA3-512 digests. The bytes type MUST be used instead of bytes32 to prevent loss of cryptographic security.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8040",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8040.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8040.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC defines an overlay interface and metadata schema for representing Environmental, Social, and Governance (ESG) assets with existing token standards. Compliant contracts expose ESG metadata through a token-specific URI and an optional on-chain metadata view, record attestations as cryptographic digests, and emit events when assets are minted, audited, attested, or retired. The interface is intended to be implemented alongside [ERC-20](./eip-20.md), [ERC-721](./eip-721.md), or [ERC-1155](./eip-1155.md) so that ESG assets can keep their normal transfer semantics while adding machine-readable lifecycle state.",
   "title": "ESG Tokenization Protocol"

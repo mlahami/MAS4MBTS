@@ -90,12 +90,21 @@
     }
   ],
   "id": "ERC7962",
+  "requires": [
+    "ERC-20",
+    "ERC-712",
+    "ERC-721",
+    "ERC-2612",
+    "ERC-5564"
+  ],
+  "security_considerations": "- **Replay Attacks**: - **Mitigation**: Per-keyHash nonces (`_keyNonces[keyHash]`) increment after each operation, invalidating old signatures. - **Design**: Similar to [EIP-2612](./eip-2612.md) permit mechanism, ensuring owner-controlled nonce sequences. - **Message Tampering**: - **Mitigation**: [EIP-712](./eip-712.md) structured signatures include all critical parameters (`tokenId`, `toKeyHash`, `amount`, `leftKeyHash`, etc.), preventing relayer tampering. Signatures are function-specific (`TRANSFER_TYPEHASH`, `DESTROY_TYPEHASH`). - **Audit**: Contracts MUST be audited to ensure no parameter omissions or hash collisions. - **Signature Expiration**: - **Mitigation**: `deadline` parameter ensures signatures expire, reducing risks of leaked signatures. - **Privacy Limitations**: - **Issue**: Public keys (key) are revealed in calldata; the corresponding Ethereum addresses can be derived off\u2011chain from keccak256(key[1:]). Use fresh keys (toKeyHash / leftKeyHash) to reduce linkability. - **Recommendation**: Use new key pairs per token or balance to minimize linkability. Store `hashKey` securely, as it is sensitive. - **Key Management**: - **Risk**: Loss or compromise of the private key corresponding to `key` results in loss of control. Store private keys securely. - **Recommendation**: Use safe systems to save `key`. - **Gas Costs**: - **Issue**: Signature verification and [EIP-712](./eip-712.md) hashing increase gas costs. - **Recommendation**: Optimize implementations and consider gas sponsorship to offset costs. - **Signature Malleability**: Implementations MUST reject malleable signatures (low\u2011S, v \u2208 {27, 28}). OpenZeppelin\u2019s ECDSA helpers enforce these checks by default.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7962",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7962.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7962.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This EIP proposes two token interfaces: **ERC-KeyHash721** for non-fungible tokens (NFTs) and **ERC-KeyHash20** for fungible tokens (similar to [ERC-20](./eip-20.md)). Both of them utilize cryptographic key hashes (\u201ckeyHash\u201d, or `keccak256(key)`) instead of Ethereum addresses to manage ownership. This enhances privacy by authorizing by the public key\u2019s ECDSA signature (address derived from `keccak256(key[1:])`) and matching `keyHash = keccak256(key)`, without storing addresses on\u2011chain. Consequently, it empowers users to conduct transactions using any address they choose. By separating ownership from transaction initiation, these standards allow gas fees to be paid by third parties without relinquishing token control, making them suitable for batch transactions and gas sponsorship. Securit",
   "title": "Key Hash Based Tokens"

@@ -20,130 +20,549 @@
   "properties": {
     "ercStandard": {
       "type": "object",
-      "required": ["id", "name", "version", "description"],
+      "required": [
+        "id",
+        "name",
+        "version",
+        "description"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "name": {"type": "string"},
-        "version": {"type": "string"},
-        "description": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "smartContract": {
       "type": "object",
-      "required": ["id", "contractName", "address", "compilerVersion"],
+      "required": [
+        "id",
+        "contractName",
+        "address",
+        "compilerVersion"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "contractName": {"type": "string"},
-        "address": {"type": "string"},
-        "compilerVersion": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contractName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compilerVersion": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
-    "actors": {"type": "array", "items": {"$ref": "#/$defs/actor"}},
-    "trustLevels": {"type": "array", "items": {"$ref": "#/$defs/trustLevel"}},
-    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
-    "entryPoints": {"type": "array", "items": {"$ref": "#/$defs/entryPoint"}},
-    "vulnerabilities": {"type": "array", "items": {"$ref": "#/$defs/vulnerability"}},
-    "threats": {"type": "array", "items": {"$ref": "#/$defs/threat"}},
-    "countermeasures": {"type": "array", "items": {"$ref": "#/$defs/countermeasure"}},
-    "securityProperties": {"type": "array", "items": {"$ref": "#/$defs/securityProperty"}},
-    "testObjectives": {"type": "array", "items": {"$ref": "#/$defs/testObjective"}},
-    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}}
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      },
+      "minItems": 1
+    },
+    "trustLevels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trustLevel"
+      },
+      "minItems": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "minItems": 1
+    },
+    "entryPoints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entryPoint"
+      },
+      "minItems": 1
+    },
+    "vulnerabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vulnerability"
+      }
+    },
+    "threats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/threat"
+      }
+    },
+    "countermeasures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/countermeasure"
+      }
+    },
+    "securityProperties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/securityProperty"
+      }
+    },
+    "testObjectives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/testObjective"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "minItems": 1
+    }
   },
   "$defs": {
     "actor": {
       "type": "object",
-      "required": ["id", "actorName", "actorType"],
+      "required": [
+        "id",
+        "actorName",
+        "actorType"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "actorName": {"type": "string"},
-        "actorType": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actorType": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "trustLevel": {
       "type": "object",
-      "required": ["id", "levelName", "permissions"],
+      "required": [
+        "id",
+        "levelName",
+        "permissions"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "levelName": {"type": "string"},
-        "permissions": {"type": "array", "items": {"type": "string"}}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "levelName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
     "asset": {
       "type": "object",
-      "required": ["id", "assetName", "assetType", "criticality"],
+      "required": [
+        "id",
+        "assetName",
+        "assetType",
+        "criticality"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "assetName": {"type": "string"},
-        "assetType": {"type": "string"},
-        "criticality": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criticality": {
+          "enum": [
+            "Low",
+            "Medium",
+            "High"
+          ]
+        }
       }
     },
     "entryPoint": {
       "type": "object",
-      "required": ["id", "functionName", "visibility", "operationType"],
+      "required": [
+        "id",
+        "functionName",
+        "visibility",
+        "operationType"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "functionName": {"type": "string"},
-        "visibility": {"type": "string"},
-        "operationType": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "functionName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "external"
+          ]
+        },
+        "operationType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stateMutability": {
+          "enum": [
+            "pure",
+            "view",
+            "nonpayable",
+            "payable"
+          ]
+        },
+        "definedIn": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "vulnerability": {
       "type": "object",
-      "required": ["id", "vulnerabilityName", "category", "severity", "CWE", "SWC"],
+      "required": [
+        "id",
+        "vulnerabilityName",
+        "category",
+        "severity",
+        "CWE",
+        "SWC"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "vulnerabilityName": {"type": "string"},
-        "category": {"type": "string"},
-        "severity": {"type": "string"},
-        "CWE": {"type": "string"},
-        "SWC": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vulnerabilityName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "Low",
+            "Medium",
+            "High",
+            "Critical"
+          ]
+        },
+        "CWE": {
+          "type": "string",
+          "pattern": "^(CWE-\\d+|N/A)$"
+        },
+        "SWC": {
+          "type": "string",
+          "pattern": "^(SWC-\\d+|N/A)$"
+        },
+        "OWASP": {
+          "type": "string",
+          "minLength": 1
+        },
+        "knowledgeSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knowledgeSource"
+          }
+        }
       }
     },
     "threat": {
       "type": "object",
-      "required": ["id", "threatName", "description", "STRIDECategory"],
+      "required": [
+        "id",
+        "threatName",
+        "description",
+        "STRIDECategory",
+        "status"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "threatName": {"type": "string"},
-        "description": {"type": "string"},
-        "STRIDECategory": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threatName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "STRIDECategory": {
+          "enum": [
+            "Spoofing",
+            "Tampering",
+            "Repudiation",
+            "Information Disclosure",
+            "Denial of Service",
+            "Elevation of Privilege"
+          ]
+        },
+        "status": {
+          "enum": [
+            "exposed",
+            "undetermined",
+            "mitigated"
+          ]
+        },
+        "patternId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          }
+        },
+        "knowledgeSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knowledgeSource"
+          }
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "entryPoint",
+        "status"
+      ],
+      "properties": {
+        "entryPoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "exposed",
+            "undetermined",
+            "mitigated"
+          ]
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "codeEvidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "line"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     },
     "countermeasure": {
       "type": "object",
-      "required": ["id", "countermeasureName", "description"],
+      "required": [
+        "id",
+        "countermeasureName",
+        "description"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "countermeasureName": {"type": "string"},
-        "description": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "countermeasureName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "knowledgeSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knowledgeSource"
+          }
+        }
       }
     },
     "securityProperty": {
       "type": "object",
-      "required": ["id", "propertyName", "description"],
+      "required": [
+        "id",
+        "propertyName",
+        "description"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "propertyName": {"type": "string"},
-        "description": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "propertyName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "knowledgeSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knowledgeSource"
+          }
+        }
       }
     },
     "testObjective": {
       "type": "object",
-      "required": ["id", "objectiveName", "expectedBehavior"],
+      "required": [
+        "id",
+        "objectiveName",
+        "expectedBehavior"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "objectiveName": {"type": "string"},
-        "expectedBehavior": {"type": "string"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectiveName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedBehavior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "knowledgeSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knowledgeSource"
+          }
+        }
+      }
+    },
+    "knowledgeSource": {
+      "type": "object",
+      "required": [
+        "documentId"
+      ],
+      "properties": {
+        "documentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "sourcePath": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "pattern",
+            "curated",
+            "retrieved",
+            "llm"
+          ]
+        }
       }
     },
     "relation": {
       "type": "object",
-      "required": ["type", "from", "to"],
+      "required": [
+        "type",
+        "from",
+        "to"
+      ],
       "properties": {
-        "type": {"type": "string"},
-        "from": {"type": "string"},
-        "to": {"type": "string"}
+        "type": {
+          "enum": [
+            "defines",
+            "exposes",
+            "interactsWith",
+            "protects",
+            "mayTrigger",
+            "performedBy",
+            "has",
+            "accesses",
+            "modifies",
+            "targets",
+            "exploits",
+            "mitigatedBy",
+            "violates",
+            "validatedBy",
+            "verifies"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }

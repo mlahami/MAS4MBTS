@@ -8,7 +8,7 @@
   "remediation": "- Apply `nonReentrant` guards to functions that make external calls, even if the caller only reads state\u2014external protocols may call back into view functions. - Use a \"read-your-writes\" pattern: ensure view functions reflect in-flight state or document that they are unsafe during callbacks. - Integrators should not rely on view functions of contracts that perform external calls without reentrancy guards.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-137.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-137.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

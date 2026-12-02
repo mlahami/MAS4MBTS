@@ -22,12 +22,18 @@
     }
   ],
   "id": "ERC8063",
+  "requires": [
+    "ERC-20",
+    "ERC-165"
+  ],
+  "security_considerations": "- **Token economics**: Membership is tied to token balance. Consider the implications of token transfers, trading, and price volatility on membership. - **Threshold manipulation**: If thresholds are stored onchain, ensure they cannot be manipulated by unauthorized parties. - **Transfer implications**: Token transfers change membership. Consider whether this is desirable for your use case. - **Approval risks**: Standard ERC-20 approval risks apply. Approving another address grants them ability to transfer your membership tokens. - **Decimal handling**: Ensure thresholds account for the token's decimals. - **Minting security**: If minting is permitted, carefully control who can mint to prevent unauthorized membership grants.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8063",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8063.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8063.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This proposal defines a \"Group\" as an [ERC-20](./eip-20.md) token where token balance represents membership level. Groups are standard ERC-20 tokens with the semantic interpretation that holding tokens means membership in the group. Unlike binary membership, this supports threshold-based membership: holding more tokens grants higher membership tiers or privileges. By being pure ERC-20, Groups inherit full compatibility with existing wallets, explorers, and tooling with no additional implementation burden.",
   "title": "Groups - Membership Tokens"

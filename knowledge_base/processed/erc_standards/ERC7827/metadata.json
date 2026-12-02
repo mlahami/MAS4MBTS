@@ -22,12 +22,15 @@
     }
   ],
   "id": "ERC7827",
+  "requires": [],
+  "security_considerations": "- JSON encoding onchain is inherently gas-heavy. This standard limits complexity by treating values as strings and leaving encoding efficiency to client libraries. - Contracts **SHOULD** guard against unbounded array writes, which could otherwise make the `write` method expensive or DOS-prone. - Care should be taken to handle large JSON objects efficiently to avoid excessive gas consumption.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7827",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7827.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7827.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This EIP defines a smart contract interface that allows for managing a JSON object within a smart contract, offering both real-time JSON output and a version-controlled history for each value. The interface includes methods to retrieve the most recent JSON state as well as the version history of each key in the JSON object. This approach supports REST developers familiar with JSON-based data interactions, thus improving accessibility for developers new to Web3 and Ethereum.",
   "title": "JSON Contract with Value Version Control"

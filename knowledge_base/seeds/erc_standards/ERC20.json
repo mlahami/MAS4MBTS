@@ -23,9 +23,9 @@
     {"name": "Approval", "signature": "Approval(address,address,uint256)"}
   ],
   "assets": [
-    {"name": "Token balances", "type": "contract_state", "criticality": "high"},
-    {"name": "Token allowances", "type": "contract_state", "criticality": "high"},
-    {"name": "Total supply", "type": "contract_state", "criticality": "high"}
+    {"name": "Token balances", "role": "balances", "type": "contract_state", "criticality": "high"},
+    {"name": "Token allowances", "role": "allowances", "type": "contract_state", "criticality": "high"},
+    {"name": "Total supply", "role": "supply", "type": "contract_state", "criticality": "high"}
   ],
   "security_properties": [
     {"name": "Transfer authorization", "description": "Only a token holder can transfer its own tokens."},

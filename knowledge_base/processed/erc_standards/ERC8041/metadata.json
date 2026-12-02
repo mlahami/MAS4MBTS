@@ -36,12 +36,19 @@
     }
   ],
   "id": "ERC8041",
+  "requires": [
+    "ERC-7572",
+    "ERC-8004",
+    "ERC-8119"
+  ],
+  "security_considerations": "The owner of an [ERC-8004](./eip-8004.md) agent can modify or remove collection metadata (e.g., `agent-collection` or `agent-collection:dev-team`) stored on their agent at any time. Client applications MUST NOT rely solely on this metadata to verify collection membership. Instead, clients SHOULD: 1. Query the collection contract directly using `getAgentMintNumber(agentId)` to verify membership 2. Use the metadata as a convenience lookup to discover which collection to query, but always verify with the collection contract itself. To discover labeled collections (e.g., `agent-collection:dev-team`, `agent-collection/dev-team`, `agent-collection[dev-team]`), index the agent's metadata keys since labels are unbounded 3. Treat a mint number of `0` from the collection contract as definitive proof that an agent is not part of that collection",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8041",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8041.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8041.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "An interface for creating fixed-supply collections of Agent NFTs that are registered in an [ERC-8004](./eip-8004.md) Agent Registry. While [ERC-8004](./eip-8004.md) provides an unlimited mint registry for agent identities, many use cases require limited collections. Collections can be created with fixed supply limits while maintaining the association between agents and their collection through onchain metadata and mint number tracking.",
   "title": "Fixed-Supply Agent NFT Collections"

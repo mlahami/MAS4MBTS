@@ -1,0 +1,22 @@
+{
+  "actors": [
+    {"key": "administrator", "actorName": "Contract administrator", "actorType": "Privileged user", "trust": "admin"},
+    {"key": "asset_holder", "actorName": "Asset holder", "actorType": "External user", "trust": "holder"},
+    {"key": "approved_delegate", "actorName": "Approved delegate", "actorType": "Delegated user", "trust": "delegate"},
+    {"key": "external_attacker", "actorName": "External attacker", "actorType": "Malicious user", "trust": "untrusted"},
+    {"key": "malicious_contract", "actorName": "Malicious contract", "actorType": "Malicious contract", "trust": "untrusted"},
+    {"key": "compromised_administrator", "actorName": "Compromised administrator", "actorType": "Malicious privileged user", "trust": "admin"}
+  ],
+  "trust_levels": [
+    {"key": "admin", "levelName": "Administrator", "permissions": ["call privileged entry points"]},
+    {"key": "holder", "levelName": "Asset holder", "permissions": ["use owned assets", "grant approvals"]},
+    {"key": "delegate", "levelName": "Approved delegate", "permissions": ["act within granted approvals"]},
+    {"key": "untrusted", "levelName": "Untrusted", "permissions": ["call public entry points"]}
+  ],
+  "common_assets": [
+    {"role": "access_control", "name": "Ownership and roles", "type": "Access control state", "criticality": "High"},
+    {"role": "configuration", "name": "Contract configuration", "type": "Contract state", "criticality": "Medium"},
+    {"role": "nonces", "name": "Signature nonces", "type": "Contract state", "criticality": "High"},
+    {"role": "ether", "name": "Ether held by the contract", "type": "Native asset", "criticality": "High"}
+  ]
+}

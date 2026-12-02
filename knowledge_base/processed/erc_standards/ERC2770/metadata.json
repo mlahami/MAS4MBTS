@@ -32,12 +32,18 @@
     }
   ],
   "id": "ERC2770",
+  "requires": [
+    "ERC-712",
+    "ERC-2771"
+  ],
+  "security_considerations": "All contracts introducing support for the Forwarded requests thereby authorize this contract to perform any operation under any account. It is critical that this contract has no vulnerabilities or centralization issues.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-2770",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-2770.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-2770.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Withdrawn",
   "summary": "This proposal defines an external API of an extensible Forwarder whose responsibility is to validate transaction signatures on-chain and expose the signer to the destination contract, that is expected to accommodate all use-cases. The ERC-712 structure of the forwarding request can be extended allowing wallets to display readable data even for types not known during the Forwarder contract deployment.",
   "title": "Meta-Transactions Forwarder Contract"

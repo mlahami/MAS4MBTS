@@ -17,12 +17,15 @@
     }
   ],
   "id": "ERC8119",
+  "requires": [],
+  "security_considerations": "- **User-facing input**: When keys are derived from user input, clients SHOULD validate `<key-label>` against the allowed ASCII range and reject labels containing spaces, `/`, `:`, or `[` to avoid ambiguous or non-standard keys. For slash/colon form, clients SHOULD reject keys where the character immediately after the separator is space. - **Bracket parsing**: Clients that support bracket form SHOULD reject malformed inputs (for example unbalanced brackets, trailing characters after the final `]`, or mixed slash and bracket delimiters) to prevent parser divergence.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8119",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8119.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8119.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC defines standard formats for parameterized string keys used in EVM key-value storage. It supports two encodings: a slash/colon form for a single parameter (`<key-label>/<key-parameter>` or `<key-label>:<key-parameter>`) and a bracket form for one or more parameters (`<key-label>[<key-parameter-1>][<key-parameter-2>]...`).",
   "title": "Parameterized Storage Keys"

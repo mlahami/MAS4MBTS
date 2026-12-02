@@ -17,12 +17,17 @@
     }
   ],
   "id": "ERC8217",
+  "requires": [
+    "ERC-8004"
+  ],
+  "security_considerations": "Clients MUST NOT assume that decoding `agent-binding` alone is sufficient to determine the current controller of an agent. The metadata reveals only which binding contract to use; the bound token and control semantics come from `bindingOf` and remain implementation-specific. The trust for this system lies in the contract code of the binding contract. The result of the `bindingOf` function is only as secure and verifiable as the security of the binding contract itself. Clients SHOULD assess that contract (for example audits, reputation, and upgrade risk) before relying on its return values. We expect the binding contract to be deployed as a singleton per chain. A single canonical binding contract per chain concentrates security and trust around one well-audited contract, and lets indexers and clients watch and verify a single contract per chain instead of an open-ended set of binding contracts. Implementations MUST store the address of the canonical per-chain singleton under `agent-binding`. Deployments that use multiple binding contracts on the same chain create fragmented trust assumptions and require clients and indexers to discover, assess, and monitor each contract independently. Clients MUST: 1. decode the binding metadata (20-byte `bindingContract` address) 2. inspect or query the referenced `bindingContract` 3. read the canonical binding with `bindingOf(agentId)` Implementations MUST reserve the `agent-binding` metadata key so that untrusted callers cannot overwrite or forge the canonical record after registration. Implementations MUST NOT change the binding contract address stored under `agent-binding` or the `Binding` returned by `bindingOf(agentId)` after the binding has been written. Upgradeable implementations MUST preserve this immutability across upgrades. This metadata format is EVM-address based. It does not describe non-EVM bindings and does not itself encode chain context.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8217",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8217.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8217.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC defines a standard onchain metadata record and verification interface for expressing that an [ERC-8004](./eip-8004.md) agent identity is bound to an external NFT or tokenized asset contract. The metadata record stores only the binding contract address (20 bytes) under a reserved metadata key. The binding contract is expected to be deployed as a canonical per-chain singleton. Token standard, token contract, and token id are read from that contract via `bindingOf(agentId)` and are not duplicated in metadata.",
   "title": "Agent NFT Identity Bindings"

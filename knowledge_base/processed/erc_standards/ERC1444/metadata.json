@@ -37,12 +37,15 @@
     }
   ],
   "id": "ERC1444",
+  "requires": [],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1444",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1444.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1444.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "An on-chain system for providing user feedback by converting machine-efficient codes into human-readable strings in any language or phrasing. The system does not impose a list of languages, but rather lets users create, share, and use the localizated text of their choice.",
   "title": "Localized Messaging with Signal-to-Text"

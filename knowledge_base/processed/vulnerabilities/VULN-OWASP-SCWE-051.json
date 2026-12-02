@@ -8,7 +8,7 @@
   "remediation": "To prevent misuse of `CREATE2`: - Use unpredictable and unique salt values (e.g., incorporating nonces, sender addresses, or randomness). - Ensure the deployed contract logic remains consistent to prevent re-deployment attacks. - Hash important contract parameters into the salt to prevent unintended address collisions.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-051.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-051.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

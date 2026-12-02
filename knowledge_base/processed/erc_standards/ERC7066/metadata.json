@@ -41,12 +41,18 @@
     }
   ],
   "id": "ERC7066",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "There are no security considerations related directly to the implementation of this standard for the contract that manages [ERC-721](./eip-721.md). ### Considerations for the contracts that work with lockable tokens - Once `locked`, token can not be further `approved` or `transfered`. - If token is `locked` and caller is `locker` and `approved` both, caller can transfer the token. - `locked` token with `locker` as in-accesible account or un-verified contract address can lead to permanent lock of the token. - There are no MEV considerations regarding lockable tokens as only authorized parties are allowed to lock and unlock.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7066",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7066.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7066.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "An extension of [ERC-721](./eip-721.md), this standard incorporates `locking` features into NFTs, allowing for various uses while preventing sale or transfer. The token's `owner` can `lock` it, setting up locker address (either an EOA or a contract) that exclusively holds the power to unlock the token. Owner can also provide approval for `tokenId`, enabling ability to lock asset while address holds the token approval. Token can also be locked by `approved`, assigning locker to itself. Upon token transfer, these rights get purged.",
   "title": "Lockable Extension for ERC-721"

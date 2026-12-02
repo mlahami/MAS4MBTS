@@ -142,12 +142,19 @@
     }
   ],
   "id": "ERC8047",
+  "requires": [
+    "ERC-165",
+    "ERC-1155",
+    "ERC-5615"
+  ],
+  "security_considerations": "**Denial Of Service (DoS)** A potential out-of-gas issue may occur due to the transaction gas limit cap introduced in [EIP-7825](./eip-7825.md), Operations such as `safeBatchTransferFrom` may consume more gas than permitted by the transaction gas limit introduced in [EIP-7825](./eip-7825.md), leading to transaction revert. For private networks that do not adopt [EIP-7825](./eip-7825.md) the transaction may exceed the block gas limit if the required gas is higher than the network\u2019s configured maximum. To mitigate this, implementations should enforce a maximum limit on the number of input IDs allowed per transaction. **State Growth** The token-based model tracks all assets within the system, formalized as $$A_{\\text{ids}} = A_{\\text{totalSupply}} \\times 10^{A_{\\text{decimals}}}$$ where: - $A_{\\text{totalSupply}}$: the total supply of the asset in whole units. - $A_{\\text{decimals}}$: the decimal precision of the asset. - $A_{\\text{ids}}$: the maximum number of distinct token IDs required to represent the asset at full decimal precision. While this ensures precision, high granularity can increase storage needs. Traditional finance often uses simpler decimals (2, 4, or 6) to avoid excessive fragmentation. Adopting similar constraints such as capping decimals or enforcing a minimum token value before spending could help balance granularity with efficiency. **Coin Selection and Risk Propagation** Implementers have the flexibility to design automated coin selection algorithms tailored to user needs, such as First-In-First-Out (FIFO) , Last-In-First-Out (LIFO) or other optimization strategies base on business need e.g. transaction fees optimization. This introduces a risk of account linking, where legitimate and illicit token IDs are combined in a single batch transfer. Because traditional compliance frameworks rely on account-level heuristics, they may incorrectly penalize a user's creditworthiness due to this association or the presence of isolated frozen tokens. To prevent unwarranted financial exclusion, compliance infrastructure must be updated to derive reputation from Net Spendable Equity (clean assets) rather than the aggregate portfolio state. **Confidentiality and Privacy** Unlike opaque account-based models, this proposal treats every token as a traceable lineage, explicitly prioritizing forensic auditability. By preserving parent-child links on-chain, the protocol exposes the full transaction graph to observers. The proposal itself remains strictly pseudonymous. It tracks the relationships between assets, not the identities of owners, and the core specification stores no Personally Identifiable Information (PII). However, implementations of this standard may differ. Issuers are free to layer identity requirements such as whitelists or Soulbound Tokens (SBT) on top of the base protocol. Therefore, while the data structure is pseudonymous, a specific deployment may enforce real-world identity bindings.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8047",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8047.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8047.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Forensic Token (Forest) is a directed acyclic graph (DAG) inspired token model designed to enhance traceability and regulatory compliance in digital currency or e-Money systems. By introducing hierarchical token tracking, it enables efficient enforcement on any token linked to suspicious activity with level/root. Enforcement actions, such as freezing specific tokens or partitioning all tokens with relational links, are optimized to operate at $O(1)$ complexity.",
   "title": "Forensic Token (Forest)"

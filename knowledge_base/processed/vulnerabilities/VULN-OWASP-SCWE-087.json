@@ -8,7 +8,7 @@
   "remediation": "- Enforce maximum payload size validation on both source and destination chains. - Perform defensive coding around payload encoding and decoding to catch out-of-gas or out-of-bound errors. - Consider fallback or reversion handling strategies to safely refund or unlock funds when such failures occur.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-BRIDGE\\SCWE-087.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-BRIDGE/SCWE-087.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

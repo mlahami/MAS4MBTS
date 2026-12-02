@@ -47,12 +47,15 @@
     }
   ],
   "id": "ERC7521",
+  "requires": [],
+  "security_considerations": "The entry point contract will need to be very heavily audited and formally verified, because it will serve as a central trust point for _all_ [ERC-7521](./eip-7521.md) supporting wallets. In total, this architecture reduces auditing and formal verification load for the ecosystem, because the amount of work that individual _wallets_ have to do becomes much smaller (they need only verify the `validateUserIntent` function and its \"check signature\" logic) and gate any calls to `generalizedIntentDelegateCall` by checking with the entry point using the `verifyExecutingIntentSegmentForStandard` function. The concentrated security risk in the entry point contract, however, needs to be verified to be very robust since it is so highly concentrated. Verification would need to cover one primary claim (not including claims needed to protect solvers, and intent standard related infrastructure): - **Safety against arbitrary hijacking**: The entry point only returns true for `verifyExecutingIntentSegmentForStandard` when it has successfully validated the signature of the `UserIntent` and is currently in the middle of calling `executeIntentSegment` on the `standard` specified in the `segments` field of a `UserIntent` which also has the same `sender` as the `msg.sender` wallet calling the function. Additional heavy auditing and formal verification will also need to be done for any intent standard contracts a user decides to interact with.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7521",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7521.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7521.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "A generalized intent specification entry point contract which enables support for a multitude of intent standards as they evolve over time. Instead of smart contract wallets having to constantly upgrade to provide support for new intent standards as they pop up, a single entry point contract is trusted to handle signature verification which then passes off the low level intent data handling and defining to other contracts specified by users at intent sign time. These signed messages, called a `UserIntent`, are gossipped around any host of mempool strategies for MEV searchers to look through and combine with their own `UserIntent` into an object called an `IntentSolution`. MEV searchers then package up an `IntentSolution` object they build into a transaction making a `handleIntents` call to",
   "title": "General Intents for Smart Contract Wallets"

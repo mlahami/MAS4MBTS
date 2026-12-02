@@ -8,7 +8,7 @@
   "remediation": "- Prefer pull-based over push-based distributions. - If push-based is required, use `try/catch` to skip failing recipients and track failures, or validate recipients (e.g., reject contracts that don't implement a receiver interface).",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-COMM\\SCWE-149.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-COMM/SCWE-149.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

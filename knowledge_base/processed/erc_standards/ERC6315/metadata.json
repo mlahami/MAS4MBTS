@@ -27,12 +27,18 @@
     }
   ],
   "id": "ERC6315",
+  "requires": [
+    "ERC-165",
+    "ERC-2771"
+  ],
+  "security_considerations": "This proposal alters trust dynamics: Forwarders no longer require Recipient trust, but instead require the trust of their users.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6315",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6315.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6315.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "[ERC-2771](./eip-2771.md) is a prevalent standard for handling meta-transactions via trusted forwarders. This EIP proposes an extension to [ERC-2771](./eip-2771.md) to introduce a namespacing mechanism, facilitating trustless account abstraction through per-forwarder namespaced addresses.",
   "title": "ERC-2771 Namespaced Account Abstraction"

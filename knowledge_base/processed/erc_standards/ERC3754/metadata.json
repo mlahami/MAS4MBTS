@@ -65,12 +65,15 @@
     }
   ],
   "id": "ERC3754",
+  "requires": [],
+  "security_considerations": "The security is enhanced from ERC721, given tokens are minted without having to provide `URI`s. Errors in dealing with `URI`s can be avoided.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-3754",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-3754.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-3754.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "In this standard, a non-fungible token stands as atomic existence and encourages layers of abstraction built on top of it. Ideal for representing concepts like rights, a form of abstract ownership. Such right can take the form of NFT options, oracle membership, virtual coupons, etc., and can then be made liquid because of this tokenization.",
   "title": "A Vanilla Non-Fungible Token Standard"

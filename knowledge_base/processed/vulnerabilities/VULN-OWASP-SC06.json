@@ -8,7 +8,7 @@
   "remediation": "- **Treat all external calls as untrusted**: - Even \u201cstandard\u201d tokens or well-known protocols can be upgraded or replaced. - Assume they may re-enter or revert unexpectedly. - Use the **checks-effects-interactions** pattern: - Validate pre-conditions. - Update internal state. - Only then perform external calls. - Prefer **pull** over **push** for payments: - Allow users to withdraw rather than pushing funds to arbitrary addresses in loops. - Check return values and handle all failure modes: - Use libraries like OpenZeppelin\u2019s `SafeERC20` to wrap token operations. - Be extremely careful with: - Low-level calls (`call`, `delegatecall`, `callcode`) - Arbitrary callbacks (e.g., hooks, onERC721Received, onFlashLoan callbacks)",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC06-UncheckedExternalCalls.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC06-UncheckedExternalCalls.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

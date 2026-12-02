@@ -84,12 +84,19 @@
     }
   ],
   "id": "ERC1923",
+  "requires": [
+    "ERC-165",
+    "ERC-196",
+    "ERC-197"
+  ],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1923",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1923.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1923.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following standard allows for the implementation of a standard contract API for the registration of zk-SNARKs (\"Zero-Knowledge Succinct Non-Interactive Arguments of Knowledge\"), also known as \"proofs\", \"arguments\", or \"commitments\". TODO: Which functionality is exposed in this standard interface?",
   "title": "zk-SNARK Verifier Registry Standard"

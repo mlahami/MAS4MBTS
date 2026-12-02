@@ -70,12 +70,15 @@
     }
   ],
   "id": "ERC8023",
+  "requires": [],
+  "security_considerations": "1. Only owner should be available to call `initiateOwnershipTransfer()` & `confirmOwnershipTransfer()` & `cancelPendingOwnershipTransfer()`. 2. `OwnershipTransferBuffer` should be set together when owner is set. e.g., `constructor()`, `initialize()`. 3. If `OwnershipTransferBuffer` is set, it should be strictly enforced between initiation and confirmation. 4. Before the new owner performs `acceptOwnership()`, the original, existing owner should still hold all rights as the owner. Because the owner is still unchanged.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8023",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8023.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8023.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "We define a multi-stepped contract ownership interface for more secure contract ownership management. This makes the ownership transfer into 3 distinct steps. With the first 2 steps, performed by the original owner (initiate \u2192 confirm) and the remaining 1 step performed by the new owner (accept). We enforce an optional time window between the initiate and confirm stages to give additional room for review, and make ownership key compromise scenarios less fatal.",
   "title": "Multi-step Contract Ownership"

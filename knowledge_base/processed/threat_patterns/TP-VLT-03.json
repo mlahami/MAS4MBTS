@@ -1,0 +1,52 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "share_price",
+    "vault_assets"
+  ],
+  "countermeasure": {
+    "description": "Round down what users receive and round up what they pay.",
+    "name": "Directed rounding"
+  },
+  "cwe": "CWE-682",
+  "description": "Conversions round in favour of the caller, who extracts value by repeating operations.",
+  "evidence": [
+    {
+      "document": "erc:ERC4626",
+      "quote": "it is considered most secure to favor the Vault itself during calculations over its users"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-124"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-VLT-03",
+  "mitigated_if": [],
+  "name": "Value extraction through rounding",
+  "owasp": "SCWE-124",
+  "security_property": {
+    "description": "No sequence of operations increases the assets of a caller without yield.",
+    "name": "Rounding in favour of the vault"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Deposit and redeem round trips never return more assets than deposited.",
+    "name": "Repeat round trips"
+  },
+  "trigger": {
+    "names": "^(deposit|mint|withdraw|redeem)$",
+    "signals_all": [
+      "modifies_token_state"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Arithmetic",
+    "name": "Inconsistent rounding direction",
+    "severity": "High"
+  }
+}

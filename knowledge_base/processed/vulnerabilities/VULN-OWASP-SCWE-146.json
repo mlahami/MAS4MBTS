@@ -8,7 +8,7 @@
   "remediation": "- In catch blocks, either revert with a clear message or update state to reflect the failure (e.g., mark operation as failed, emit event). - Avoid proceeding with critical logic when the external call failed unless the failure is explicitly handled and documented.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-146.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-146.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

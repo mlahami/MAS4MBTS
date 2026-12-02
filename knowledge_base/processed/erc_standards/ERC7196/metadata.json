@@ -27,12 +27,17 @@
     }
   ],
   "id": "ERC7196",
+  "requires": [
+    "ERC-20"
+  ],
+  "security_considerations": "It should be noted that this ERC is not backward compatible with [ERC-20](./eip-20.md), so there will be incompatibility with existing dapps.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7196",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7196.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7196.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC is a new asset designed based on the user contract wallet (including account abstraction), and is forward compatible with [ERC-20](./eip-20.md). To keep token assets simple, this ERC removes the `transferFrom`, `approve` and `allowance` functions of ERC-20.",
   "title": "Simple token, Simplified ERC-20"

@@ -25,10 +25,10 @@
     {"name": "Withdraw", "signature": "Withdraw(address,address,address,uint256,uint256)"}
   ],
   "assets": [
-    {"name": "Underlying assets", "type": "vault_asset", "criticality": "high"},
-    {"name": "Vault shares", "type": "tokenized_share", "criticality": "high"},
-    {"name": "Asset/share exchange rate", "type": "accounting_rule", "criticality": "high"},
-    {"name": "Preview and conversion correctness", "type": "business_logic", "criticality": "high"}
+    {"name": "Underlying assets", "role": "vault_assets", "modified_by": ["external_token_transfer"], "accessors": "^(asset|totalAssets)$", "type": "vault_asset", "criticality": "high"},
+    {"name": "Vault shares", "role": "balances", "type": "tokenized_share", "criticality": "high"},
+    {"name": "Asset/share exchange rate", "role": "share_price", "modified_by": ["external_token_transfer"], "accessors": "^(convert|preview|totalAssets)", "type": "accounting_rule", "criticality": "high"},
+    {"name": "Preview and conversion correctness", "role": "preview", "accessors": "^(convert|preview)", "type": "business_logic", "criticality": "high"}
   ],
   "security_properties": [
     {"name": "Share accounting integrity", "description": "Deposit, mint, withdraw, and redeem operations must preserve asset/share accounting."},

@@ -1,0 +1,54 @@
+{
+  "actor": "compromised_administrator",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "access_control",
+    "supply"
+  ],
+  "countermeasure": {
+    "description": "Hold privileged roles in a multi-signature wallet behind a timelock.",
+    "name": "Multi-signature and timelock"
+  },
+  "cwe": "CWE-284",
+  "description": "The key of the privileged account is compromised and used to create tokens or change privileges.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-155"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-GEN-07",
+  "mitigated_if": [],
+  "name": "Administrative key compromise",
+  "owasp": "SCWE-155",
+  "security_property": {
+    "description": "No single key can arbitrarily affect token value.",
+    "name": "Bounded administrative power"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "The effect of one privileged account is bounded by a cap, delay or multi-signature.",
+    "name": "Measure administrator impact"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "caller_authorized",
+      "state_changing",
+      "!external_token_transfer",
+      "!consumes_allowance"
+    ],
+    "signals_any": [
+      "creates_tokens",
+      "writes_supply"
+    ]
+  },
+  "vulnerability": {
+    "category": "Governance",
+    "name": "Single point of failure in privileged account",
+    "severity": "Medium"
+  }
+}

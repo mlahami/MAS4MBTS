@@ -8,7 +8,7 @@
   "remediation": "- **Use commit-reveal schemes:** Implement commit-reveal mechanisms to hide transaction details until they are finalized. - **Add delays:** Introduce time delays for critical operations to reduce the risk of front-running. - **Test thoroughly:** Conduct extensive testing to ensure front-running protection is effective.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-037.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-037.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

@@ -8,7 +8,7 @@
   "remediation": "- **Implement a pausable contract pattern**: Use the `Pausable` contract from the OpenZeppelin library to implement a mechanism that allows authorized users (e.g., the owner or a governance entity) to pause and unpause certain critical contract functions. - **Limit emergency stop to critical functions**: Ensure that only critical functions can be paused to minimize the impact on the rest of the system's operation. - **Implement role-based access control**: Use a role-based mechanism to control who has the ability to pause or unpause functions, reducing the risk of unauthorized access.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-014.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-014.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

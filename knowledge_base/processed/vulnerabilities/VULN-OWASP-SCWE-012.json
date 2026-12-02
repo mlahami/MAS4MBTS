@@ -8,7 +8,7 @@
   "remediation": "- **Implement a Multisig Wallet**: Use multisignature schemes (e.g., Gnosis Safe) to require multiple signers for critical transactions. - **Role-Based Access Control (RBAC)**: Assign multiple roles with different privileges to prevent centralized control. - **Timelocks for Critical Functions**: Introduce a delay for privileged actions, allowing time for community intervention if needed. - **On-Chain Governance Mechanisms**: Decentralize decision-making using **DAO-based governance** where applicable.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-012.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-012.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

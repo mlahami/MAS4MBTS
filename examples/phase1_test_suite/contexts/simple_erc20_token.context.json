@@ -1,101 +1,629 @@
 {
-  "ercStandard": "ERC-20",
-  "ercStandards": [
-    "ERC-20"
-  ],
-  "contractName": "SimpleERC20Token",
   "address": "N/A",
+  "analysisMethod": "solc-ast",
   "compilerVersion": "^0.8.20",
-  "sourceType": "solidity",
-  "inheritance": [
-    "IERC20",
-    "Ownable"
+  "contractName": "SimpleERC20Token",
+  "contractSignals": [
+    "has_privileged_functions",
+    "transferable_privilege"
   ],
-  "imports": [
-    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
-    "@openzeppelin/contracts/access/Ownable.sol"
+  "ercStandard": "ERC-777",
+  "ercStandards": [
+    "ERC-777",
+    "ERC-20"
   ],
   "functions": [
     {
-      "name": "totalSupply",
-      "signature": "totalSupply()",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
-      "name": "balanceOf",
-      "signature": "balanceOf(address)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
+      "definedIn": "SimpleERC20Token",
+      "emits": [],
+      "evidence": {},
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 26
+      },
+      "modifiers": [],
       "name": "allowance",
+      "operationType": "Contract interaction",
+      "reads": [
+        "allowances"
+      ],
+      "signals": [
+        "address_parameter"
+      ],
       "signature": "allowance(address,address)",
-      "visibility": "public",
       "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
-      "name": "transfer",
-      "signature": "transfer(address,uint256)",
       "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [
-        "bool"
-      ],
-      "operationType": "Token transfer"
+      "writes": []
     },
     {
+      "definedIn": "SimpleERC20Token",
+      "emits": [
+        "Approval"
+      ],
+      "evidence": {
+        "overwrites_allowance": [
+          {
+            "detail": "allowances",
+            "file": "SimpleERC20Token.sol",
+            "line": 38
+          }
+        ],
+        "writes_allowance": [
+          {
+            "detail": "allowances",
+            "file": "SimpleERC20Token.sol",
+            "line": 38
+          }
+        ]
+      },
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 37
+      },
+      "modifiers": [],
       "name": "approve",
+      "operationType": "Approval management",
+      "reads": [],
+      "signals": [
+        "address_parameter",
+        "emits_approval_event",
+        "emits_event",
+        "no_caller_authorization",
+        "overwrites_allowance",
+        "state_changing",
+        "writes_allowance"
+      ],
       "signature": "approve(address,uint256)",
-      "visibility": "public",
       "stateMutability": "nonpayable",
-      "modifiers": [
-        "bool"
-      ],
-      "operationType": "Approval management"
+      "visibility": "public",
+      "writes": [
+        "allowances"
+      ]
     },
     {
-      "name": "transferFrom",
-      "signature": "transferFrom(address,address,uint256)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [
-        "bool"
+      "definedIn": "SimpleERC20Token",
+      "emits": [],
+      "evidence": {},
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 22
+      },
+      "modifiers": [],
+      "name": "balanceOf",
+      "operationType": "Contract interaction",
+      "reads": [
+        "balances"
       ],
-      "operationType": "Delegated token transfer"
+      "signals": [
+        "address_parameter"
+      ],
+      "signature": "balanceOf(address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "mint",
-      "signature": "mint(address,uint256)",
+      "definedIn": "SimpleERC20Token",
+      "emits": [],
+      "evidence": {},
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 10
+      },
+      "modifiers": [],
+      "name": "decimals",
+      "operationType": "Contract interaction",
+      "reads": [
+        "decimals"
+      ],
+      "signals": [],
+      "signature": "decimals()",
+      "stateMutability": "view",
       "visibility": "public",
-      "stateMutability": "nonpayable",
+      "writes": []
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 53
+          }
+        ],
+        "increases_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "SimpleERC20Token.sol",
+            "line": 52
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 53
+          }
+        ],
+        "writes_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "SimpleERC20Token.sol",
+            "line": 52
+          }
+        ]
+      },
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 51
+      },
       "modifiers": [
         "onlyOwner"
       ],
-      "operationType": "Token minting"
+      "name": "mint",
+      "operationType": "Token minting",
+      "reads": [
+        "_owner",
+        "_totalSupply",
+        "balances"
+      ],
+      "signals": [
+        "address_parameter",
+        "caller_authorized",
+        "creates_tokens",
+        "credits_account",
+        "emits_event",
+        "emits_transfer_event",
+        "increases_supply",
+        "modifies_token_state",
+        "state_changing",
+        "writes_supply"
+      ],
+      "signature": "mint(address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_totalSupply",
+        "balances"
+      ]
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "emits": [],
+      "evidence": {},
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 8
+      },
+      "modifiers": [],
+      "name": "name",
+      "operationType": "Contract interaction",
+      "reads": [
+        "name"
+      ],
+      "signals": [],
+      "signature": "name()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 56
+      },
+      "modifiers": [],
+      "name": "owner",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "owner()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 76
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "renounceOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control"
+      ],
+      "signature": "renounceOwnership()",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "emits": [],
+      "evidence": {},
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 9
+      },
+      "modifiers": [],
+      "name": "symbol",
+      "operationType": "Contract interaction",
+      "reads": [
+        "symbol"
+      ],
+      "signals": [],
+      "signature": "symbol()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "emits": [],
+      "evidence": {},
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 18
+      },
+      "modifiers": [],
+      "name": "totalSupply",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_totalSupply"
+      ],
+      "signals": [],
+      "signature": "totalSupply()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "credits_account": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 32
+          }
+        ],
+        "debits_caller": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 31
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 31
+          },
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 32
+          }
+        ],
+        "unguarded_credit": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 32
+          }
+        ]
+      },
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 30
+      },
+      "modifiers": [],
+      "name": "transfer",
+      "operationType": "Token transfer",
+      "reads": [
+        "balances"
+      ],
+      "signals": [
+        "address_parameter",
+        "credits_account",
+        "debits_caller",
+        "emits_event",
+        "emits_transfer_event",
+        "modifies_token_state",
+        "moves_tokens",
+        "no_caller_authorization",
+        "state_changing",
+        "unguarded_credit"
+      ],
+      "signature": "transfer(address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "balances"
+      ]
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "consumes_allowance": [
+          {
+            "detail": "allowances",
+            "file": "SimpleERC20Token.sol",
+            "line": 44
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 46
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 45
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 45
+          },
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 46
+          }
+        ],
+        "unguarded_credit": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 46
+          }
+        ],
+        "unguarded_debit": [
+          {
+            "detail": "balances",
+            "file": "SimpleERC20Token.sol",
+            "line": 45
+          }
+        ],
+        "writes_allowance": [
+          {
+            "detail": "allowances",
+            "file": "SimpleERC20Token.sol",
+            "line": 44
+          }
+        ]
+      },
+      "inherited": false,
+      "location": {
+        "file": "SimpleERC20Token.sol",
+        "line": 43
+      },
+      "modifiers": [],
+      "name": "transferFrom",
+      "operationType": "Delegated token transfer",
+      "reads": [
+        "allowances",
+        "balances"
+      ],
+      "signals": [
+        "address_parameter",
+        "consumes_allowance",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "modifies_token_state",
+        "moves_tokens",
+        "no_caller_authorization",
+        "state_changing",
+        "unguarded_credit",
+        "unguarded_debit",
+        "writes_allowance"
+      ],
+      "signature": "transferFrom(address,address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "allowances",
+        "balances"
+      ]
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "newOwner == address(0)",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 85
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 84
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "transferOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "address_parameter",
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control",
+        "zero_address_check"
+      ],
+      "signature": "transferOwnership(address)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
     }
   ],
-  "events": [],
-  "modifiers": [],
+  "imports": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol"
+  ],
+  "inheritance": [
+    "Ownable",
+    "Context",
+    "IERC20"
+  ],
+  "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport \"@openzeppelin/contracts/access/Ownable.sol\";\n\ncontract SimpleERC20Token is IERC20, Ownable {\n    string public name = \"SimpleERC20Token\";\n    string public symbol = \"SET\";\n    uint8 public decimals = 18;\n    uint256 private _totalSupply;\n\n    mapping(address => uint256) private balances;\n    mapping(address => mapping(address => uint256)) private allowances;\n\n    constructor() Ownable(msg.sender) {}\n\n    function totalSupply() public view override returns (uint256) {\n        return _totalSupply;\n    }\n\n    function balanceOf(address account) public view override returns (uint256) {\n        return balances[account];\n    }\n\n    function allowance(address owner, address spender) public view override returns (uint256) {\n        return allowances[owner][spender];\n    }\n\n    function transfer(address to, uint256 amount) public override returns (bool) {\n        balances[msg.sender] -= amount;\n        balances[to] += amount;\n        emit Transfer(msg.sender, to, amount);\n        return true;\n    }\n\n    function approve(address spender, uint256 amount) public override returns (bool) {\n        allowances[msg.sender][spender] = amount;\n        emit Approval(msg.sender, spender, amount);\n        return true;\n    }\n\n    function transferFrom(address from, address to, uint256 amount) public override returns (bool) {\n        allowances[from][msg.sender] -= amount;\n        balances[from] -= amount;\n        balances[to] += amount;\n        emit Transfer(from, to, amount);\n        return true;\n    }\n\n    function mint(address to, uint256 amount) public onlyOwner {\n        _totalSupply += amount;\n        balances[to] += amount;\n        emit Transfer(address(0), to, amount);\n    }\n}\n",
+  "sourceFile": "SimpleERC20Token.sol",
+  "sourceType": "solidity",
+  "stateRoles": {
+    "_owner": "access_control",
+    "_totalSupply": "supply",
+    "allowances": "allowances",
+    "balances": "balances",
+    "name": "metadata",
+    "symbol": "metadata"
+  },
   "stateVariables": [
-    "_totalSupply",
-    "allowances",
-    "balances",
-    "decimals",
-    "name",
-    "symbol",
-    "true"
+    {
+      "definedIn": "SimpleERC20Token",
+      "name": "name",
+      "role": "metadata",
+      "type": "string"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "name": "symbol",
+      "role": "metadata",
+      "type": "string"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "name": "decimals",
+      "role": "configuration",
+      "type": "uint8"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "name": "_totalSupply",
+      "role": "supply",
+      "type": "uint256"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "name": "balances",
+      "role": "balances",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "name": "allowances",
+      "role": "allowances",
+      "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+      "definedIn": "Ownable",
+      "name": "_owner",
+      "role": "access_control",
+      "type": "address"
+    }
   ]
 }

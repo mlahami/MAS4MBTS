@@ -112,12 +112,15 @@
     }
   ],
   "id": "ERC1203",
+  "requires": [],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1203",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1203.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1203.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following standard allows for the implementation of a standard API for MCTs within smart contracts. This standard provides basic functionality to track, transfer, and convert MCTs.",
   "title": "ERC-1203 Multi-Class Token Standard (ERC-20 Extension)"

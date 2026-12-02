@@ -3,15 +3,79 @@
   "category": "ERC",
   "eip": "EIP-7887",
   "erc": "ERC-7887",
-  "events": [],
-  "functions": [],
+  "events": [
+    {
+      "name": "CancelDepositRequest",
+      "signature": "CancelDepositRequest(address,uint256,address)"
+    },
+    {
+      "name": "CancelDepositClaim",
+      "signature": "CancelDepositClaim(address,address,uint256,address,uint256)"
+    },
+    {
+      "name": "CancelRedeemRequest",
+      "signature": "CancelRedeemRequest(address,uint256,address)"
+    },
+    {
+      "name": "CancelRedeemClaim",
+      "signature": "CancelRedeemClaim(address,address,uint256,address,uint256)"
+    }
+  ],
+  "functions": [
+    {
+      "name": "cancelDepositRequest",
+      "operation_type": "contract_interaction",
+      "signature": "cancelDepositRequest(uint256,address)"
+    },
+    {
+      "name": "pendingCancelDepositRequest",
+      "operation_type": "contract_interaction",
+      "signature": "pendingCancelDepositRequest(uint256,address)"
+    },
+    {
+      "name": "claimableCancelDepositRequest",
+      "operation_type": "contract_interaction",
+      "signature": "claimableCancelDepositRequest(uint256,address)"
+    },
+    {
+      "name": "claimCancelDepositRequest",
+      "operation_type": "contract_interaction",
+      "signature": "claimCancelDepositRequest(uint256,address,address)"
+    },
+    {
+      "name": "cancelRedeemRequest",
+      "operation_type": "contract_interaction",
+      "signature": "cancelRedeemRequest(uint256,address)"
+    },
+    {
+      "name": "pendingCancelRedeemRequest",
+      "operation_type": "contract_interaction",
+      "signature": "pendingCancelRedeemRequest(uint256,address)"
+    },
+    {
+      "name": "claimableCancelRedeemRequest",
+      "operation_type": "contract_interaction",
+      "signature": "claimableCancelRedeemRequest(uint256,address)"
+    },
+    {
+      "name": "claimCancelRedeemRequest",
+      "operation_type": "contract_interaction",
+      "signature": "claimCancelRedeemRequest(uint256,address,address)"
+    }
+  ],
   "id": "ERC7887",
+  "requires": [
+    "ERC-165",
+    "ERC-7540"
+  ],
+  "security_considerations": "Existing security considerations from [ERC-7540](./eip-7540.md) apply.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7887",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7887.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7887.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "The following standard extends [ERC-7540](./eip-7540.md) by adding support for asynchronous cancelation flows. New methods are added to asynchronously cancel a deposit or redeem Request, view the status of the cancelation Request, and claim the assets or shares as a result of the cancelation Request.",
   "title": "Cancelation for ERC-7540 Tokenized Vaults"

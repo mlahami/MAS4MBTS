@@ -102,12 +102,22 @@
     }
   ],
   "id": "ERC5050",
+  "requires": [
+    "ERC-165",
+    "ERC-173",
+    "ERC-721",
+    "ERC-1155",
+    "ERC-1820",
+    "ERC-4906"
+  ],
+  "security_considerations": "The core security consideration of this protocol is action validation. Actions are passed from one contract to another, meaning it is not possible for the receiving contract to natively verify that the caller of the initiating contract matches the `action.from` address. One of the most important contributions of this protocol is that it provides an alternative to using signed messages, which require users to perform two operations for every action committed. As discussed in [Validation](#validation), this is viable because the initiating contract / token is treated as the prime mover, not the user.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5050",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5050.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5050.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This standard defines a broadly applicable action messaging protocol for the transmission of user-initiated actions between tokens. Modular statefulness is achieved with optional state controller contracts (i.e. environments) that manage shared state, and provide arbitration and settlement of the action process.",
   "title": "Interactive NFTs with Modular Environments"

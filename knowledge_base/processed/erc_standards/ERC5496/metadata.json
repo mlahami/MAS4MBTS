@@ -75,12 +75,17 @@
     }
   ],
   "id": "ERC5496",
+  "requires": [
+    "ERC-721"
+  ],
+  "security_considerations": "Implementations must thoroughly consider who has the permission to set or clone privileges.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5496",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5496.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5496.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Last Call",
   "summary": "This EIP defines an interface extending [EIP-721](./eip-721.md) to provide shareable multi-privileges for NFTs. Privileges may be on-chain (voting rights, permission to claim an airdrop) or off-chain (a coupon for an online store, a discount at a local restaurant, access to VIP lounges in airports). Each NFT may contain many privileges, and the holder of a privilege can verifiably transfer that privilege to others. Privileges may be non-shareable or shareable. Shareable privileges can be cloned, with the provider able to adjust the details according to the spreading path. Expiration periods can also be set for each privilege.",
   "title": "Multi-privilege Management NFT Extension"

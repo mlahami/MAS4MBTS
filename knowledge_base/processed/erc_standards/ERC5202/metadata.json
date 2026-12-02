@@ -6,12 +6,17 @@
   "events": [],
   "functions": [],
   "id": "ERC5202",
+  "requires": [
+    "ERC-170"
+  ],
+  "security_considerations": "There could be contracts on-chain already which happen to start with the same prefix as proposed in this ERC. However, this is not considered a serious risk, because the way it is envisioned that indexers will use this is to verify source code by compiling it and prepending the preamble. As of 2022-07-08, no contracts deployed on the Ethereum mainnet have a bytecode starting with `0xFE71`.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5202",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5202.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5202.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "Define a standard for \"blueprint\" contracts, or contracts which represent initcode that is stored on-chain.",
   "title": "Blueprint contract format"

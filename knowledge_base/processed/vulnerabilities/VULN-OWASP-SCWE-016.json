@@ -8,7 +8,7 @@
   "remediation": "- **Implement role-based access control (RBAC):** Define roles such as `admin`, `user`, etc., and assign permissions accordingly to ensure only authorized users can call restricted functions. - **Use access control modifiers:** Protect sensitive functions with appropriate modifiers (e.g., `onlyOwner`, `onlyAdmin`) to restrict access. - **Principle of least privilege:** Ensure each user only has access to the minimal set of actions they need to perform their role. - **Thorough testing:** Test for authorization vulnerabilities to ensure all restricted functions are properly secured.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-AUTH\\SCWE-016.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-AUTH/SCWE-016.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

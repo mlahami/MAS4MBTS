@@ -31,12 +31,17 @@
     }
   ],
   "id": "ERC7738",
+  "requires": [
+    "ERC-173"
+  ],
+  "security_considerations": "The scripts provided could be authenticated in various ways: 1. The target contract which the setter specifies implements the [ERC-173](./eip-173.md) `Ownable` interface. Once the script is fetched, the signature can be verified to match the Owner(). In the case of TokenScript this can be checked by a dapp or wallet using the TokenScript SDK, the TokenScript online verification service, or by extracting the signature from the XML, taking a keccak256 of the script and ecrecover the signing key address. 2. If the contract does not implement Ownable, further steps can be taken: a. The hosting app/wallet can acertain the deployment key using 3rd party API or block explorer. The implementing wallet, dapp or viewer would then check the signature matches this deployment key. b. Signing keys could be pre-authenticated by a hosting app, using an embedded keychain. c. A governance token could allow a script council to authenticate requests to set and validate keys. If these criteria are not met: - For mainnet implementations the implementing wallet should be cautious about using the script - it would be at the app and/or user's discretion. - For testnets, it is acceptable to allow the script to function, at the discretion of the wallet provider.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7738",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7738.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7738.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This EIP provides a means to create a standard registry for locating executable scripts associated with the token.",
   "title": "Permissionless Script Registry"

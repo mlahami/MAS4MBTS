@@ -8,7 +8,7 @@
   "remediation": "- Use battle-tested libraries/wallets that generate unique, random or RFC6979 deterministic nonces per message. - Monitor and rotate keys if nonce reuse is suspected; support key revocation on-chain. - Avoid custom signing code or manual nonce management in scripts.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CRYPTO\\SCWE-114.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CRYPTO/SCWE-114.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

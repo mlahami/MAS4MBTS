@@ -8,7 +8,7 @@
   "remediation": "- Validate `data.length >= expectedLength` before `abi.decode`. - Use `abi.decode` with the correct type and ensure the encoded data matches.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-154.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-154.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

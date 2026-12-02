@@ -1,0 +1,52 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "share_price",
+    "vault_assets"
+  ],
+  "countermeasure": {
+    "description": "Offer variants with minimum shares or maximum assets.",
+    "name": "Minimum output parameter"
+  },
+  "cwe": "CWE-20",
+  "description": "The exchange rate changes before execution, and the user receives less than expected.",
+  "evidence": [
+    {
+      "document": "erc:ERC4626",
+      "quote": "they should consider adding an additional function call for `deposit`/`mint`/`withdraw`/`redeem` with the means to accommodate slippage loss"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-151"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-VLT-04",
+  "mitigated_if": [],
+  "name": "Slippage loss on vault operations",
+  "owasp": "SCWE-151",
+  "security_property": {
+    "description": "Users receive at least the amount they accept.",
+    "name": "Bounded slippage"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "An operation reverts when the result is below the accepted bound.",
+    "name": "Change rate before execution"
+  },
+  "trigger": {
+    "names": "^(deposit|mint|withdraw|redeem)$",
+    "signals_all": [
+      "modifies_token_state"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Transaction ordering",
+    "name": "Missing slippage bound",
+    "severity": "Medium"
+  }
+}

@@ -8,7 +8,7 @@
   "remediation": "- Avoid unsafe downcasts from larger to smaller types unless explicitly required. - Always validate the range before converting between numerical types. - Use explicit conversion functions where applicable, ensuring proper handling of edge cases.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-080.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-080.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

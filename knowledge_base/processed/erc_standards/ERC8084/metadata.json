@@ -47,12 +47,15 @@
     }
   ],
   "id": "ERC8084",
+  "requires": [],
+  "security_considerations": "### Schema Integrity If tooling does not verify `publicInputsSchemaHash()` against the downloaded document, a malicious frontend or gateway could serve a modified schema. This would allow an attacker to mislabel public inputs (e.g., swapping \"Token Amount\" for \"Nonce\"), deceiving users about what the proof actually attests to. ### Verification Key Mutability Relying on HTTP URIs without hash fragments allows a server administrator to silently swap the verification key. This could enable the server admin to create fake proofs for a new (compromised) circuit while the contract still points to the old URI. ### Indexer Race Conditions If the `CircuitMetadataUpdated` event is not emitted atomically with the state change, off-chain indexers might read stale metadata values (e.g., an old verification key) while processing the update event, leading to widespread denial of service for proof generation.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8084",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8084.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8084.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard formalizes ZKMeta, a minimal interface for contracts that verify or depend on zero-knowledge proofs. It defines how to expose a proof-system identifier, circuit identifier, circuit version, public-input schema (hash and URI), and verification-key URI. The goal is to enable interoperable wallet, relayer, explorer, rollup, and dApp tooling without prescribing any specific proof format.",
   "title": "Zero-knowledge proof metadata"

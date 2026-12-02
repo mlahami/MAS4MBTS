@@ -8,7 +8,7 @@
   "remediation": "- Remove or disable `selfdestruct` in implementations; use `disableInitializers()` patterns. - Gate any destruct-like functionality behind timelock + multisig and migration plans. - Monitor implementation addresses and block upgrades that reduce code size to zero.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-117.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-117.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

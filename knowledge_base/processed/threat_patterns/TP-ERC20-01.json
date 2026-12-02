@@ -1,0 +1,61 @@
+{
+  "actor": "approved_delegate",
+  "applicable_to": [
+    "ERC-20"
+  ],
+  "assets": [
+    "allowances",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Reset the allowance to zero first, or use relative or signature-based updates.",
+    "name": "Safe allowance update"
+  },
+  "cwe": "CWE-362",
+  "description": "A spender orders a transfer before an allowance update and consumes both the old and the new allowance.",
+  "evidence": [
+    {
+      "document": "erc:ERC20",
+      "quote": "set the allowance first to `0` before setting it to another value for the same spender"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-103"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-114"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!contract:relative_allowance_functions"
+    ]
+  ],
+  "id": "TP-ERC20-01",
+  "mitigated_if": [],
+  "name": "Approval race condition",
+  "owasp": "SCWE-103",
+  "security_property": {
+    "description": "Total spending never exceeds the allowance intended by the holder.",
+    "name": "Allowance bounded spending"
+  },
+  "stride": "Tampering",
+  "swc": "SWC-114",
+  "test_objective": {
+    "expected": "Reordering an allowance update and a delegated transfer never spends old plus new allowance.",
+    "name": "Interleave approve and transferFrom"
+  },
+  "trigger": {
+    "names": "^approve$",
+    "signals_all": [
+      "overwrites_allowance"
+    ],
+    "signals_any": [
+      "overwrites_allowance"
+    ]
+  },
+  "vulnerability": {
+    "category": "Transaction ordering",
+    "name": "Transaction-order dependent allowance update",
+    "severity": "Medium"
+  }
+}

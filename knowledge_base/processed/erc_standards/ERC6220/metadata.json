@@ -96,12 +96,20 @@
     }
   ],
   "id": "ERC6220",
+  "requires": [
+    "ERC-165",
+    "ERC-721",
+    "ERC-5773",
+    "ERC-6059"
+  ],
+  "security_considerations": "The same security considerations as with [ERC-721](./eip-721.md) apply: hidden logic may be present in any of the functions, including burn, add resource, accept resource, and more. Caution is advised when dealing with non-audited contracts.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6220",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6220.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6220.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "The Composable NFTs utilizing equippable parts standard extends [ERC-721](./eip-721.md) by allowing the NFTs to selectively add parts to themselves via equipping. Tokens can be composed by cherry picking the list of parts from a Catalog for each NFT instance, and are able to equip other NFTs into slots, which are also defined within the Catalog. Catalogs contain parts from which NFTs can be composed. This proposal introduces two types of parts; slot type of parts and fixed type of parts. The slot type of parts allow for other NFT collections to be equipped into them, while fixed parts are full components with their own metadata. Equipping a part into an NFT doesn't generate a new token, but rather adds another component to be rendered when retrieving the token.",
   "title": "Composable NFTs utilizing Equippable Parts"

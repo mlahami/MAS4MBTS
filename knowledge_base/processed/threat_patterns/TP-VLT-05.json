@@ -1,0 +1,65 @@
+{
+  "actor": "malicious_contract",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "vault_assets",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Burn shares before sending assets, receive assets before minting, or use a guard.",
+    "name": "Ordered effects or reentrancy guard"
+  },
+  "cwe": "CWE-841",
+  "description": "An asset with transfer hooks re-enters the vault during a deposit or withdrawal.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-104"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-107"
+    }
+  ],
+  "exposed_if": [
+    [
+      "destroys_tokens",
+      "state_write_after_external_call",
+      "!reentrancy_guard"
+    ]
+  ],
+  "id": "TP-VLT-05",
+  "mitigated_if": [
+    [
+      "reentrancy_guard"
+    ],
+    [
+      "destroys_tokens",
+      "!state_write_after_external_call"
+    ]
+  ],
+  "name": "Reentrancy through hooks of the underlying asset",
+  "owasp": "SCWE-104",
+  "security_property": {
+    "description": "Hooks of the asset never observe an exploitable state.",
+    "name": "Asset hook safety"
+  },
+  "stride": "Tampering",
+  "swc": "SWC-107",
+  "test_objective": {
+    "expected": "A re-entering asset cannot change the result of the operation.",
+    "name": "Use a hooked asset"
+  },
+  "trigger": {
+    "names": "^(deposit|mint|withdraw|redeem)$",
+    "signals_all": [
+      "external_token_transfer"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "External call",
+    "name": "Unprotected token hooks",
+    "severity": "High"
+  }
+}

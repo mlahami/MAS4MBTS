@@ -22,12 +22,15 @@
     }
   ],
   "id": "ERC7572",
+  "requires": [],
+  "security_considerations": "Addresses specified as `collaborators` should be expected to receive admin-level functionality for updating contract information on dapps that implement this standard.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7572",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7572.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7572.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This specification standardizes `contractURI()` to return contract-level metadata. This is useful for dapps and offchain indexers to show rich information about a contract, such as its name, description and image, without specifying it manually or individually for each dapp.",
   "title": "Contract-level metadata via `contractURI()`"

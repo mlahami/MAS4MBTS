@@ -8,7 +8,7 @@
   "remediation": "- Perform input validation and state updates before external calls. - Use reentrancy guards on functions that transfer value or call untrusted contracts. - Prefer pull-based withdrawals to avoid pushing funds inside complex flows.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-102.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-102.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

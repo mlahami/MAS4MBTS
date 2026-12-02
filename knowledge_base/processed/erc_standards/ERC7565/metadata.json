@@ -50,12 +50,18 @@
     }
   ],
   "id": "ERC7565",
+  "requires": [
+    "ERC-721",
+    "ERC-4907"
+  ],
+  "security_considerations": "<!-- Needs discussion. -->",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7565",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7565.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7565.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC proposes a mechanism where a person (referred to as the \"Asset Owner\") can collateralize NFTs that represent locked deposits or assets, to borrow funds against them. These NFTs represent the right to claim the underlying assets, along with any accrued benefits, after a predefined maturity period. [^1] [^1]: ```csl-json { \"container-title\": \"IEEE Access\", \"author\": [ { \"given\": \"Hyoungsung\", \"family\": \"Kim\" }, { \"given\": \"Hyun-Sik\", \"family\": \"Kim\" }, { \"given\": \"Yong-Suk\", \"family\": \"Park\" } ], \"DOI\": \"10.1109/ACCESS.2022.3225884\", \"URL\": \"https://ieeexplore.ieee.org/document/9967987\", \"type\": \"article-journal\", \"id\": 9967987, \"citation-label\": \"9967987\", \"issued\": { \"date-parts\": [ [ 2022 ] ] }, \"keyword\": \"Contracts;Nonfungible tokens;Cryptocurrency;Finance;Smart contracts;Block",
   "title": "Perpetual Contract NFTs as Collateral"

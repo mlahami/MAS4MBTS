@@ -88,12 +88,15 @@
     }
   ],
   "id": "ERC2266",
+  "requires": [],
+  "security_considerations": "+ The `initiateTimestamp` should cover the whole swap process. + The participant should never participate before the premium has been deposited.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-2266",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-2266.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-2266.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Last Call",
   "summary": "This standard provides functionality to make Atomic Swap-based American Call Option payment. The Atomic Swap protocol based on Hashed Time-Locked Contract (HTLC) [^1] has optionality [^2], and such optionality can be utilised to construct American Call Options without trusted third party. This standard defines the common way of implementing this protocol. In particular, this EIP defines technical terms, provides interfaces, and gives reference implementations of this protocol.",
   "title": "Atomic Swap-based American Call Option Contract Standard"

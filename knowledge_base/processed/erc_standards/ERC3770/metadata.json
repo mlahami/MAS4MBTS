@@ -6,12 +6,15 @@
   "events": [],
   "functions": [],
   "id": "ERC3770",
+  "requires": [],
+  "security_considerations": "Similar looking chain short names can be used to confuse users.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-3770",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-3770.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-3770.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "[ERC-3770](./eip-3770.md) introduces a new address standard to be adapted by wallets and dApps to display chain-specific addresses by using a human-readable prefix.",
   "title": "Chain-specific addresses"

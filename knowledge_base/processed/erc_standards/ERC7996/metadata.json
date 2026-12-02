@@ -12,12 +12,17 @@
     }
   ],
   "id": "ERC7996",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "As with ERC-165, declaring support for a feature does not guarantee that the contract implements it.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7996",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7996.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7996.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Creates a standard method `supportsFeature(bytes4)` in the same spirit as `supportsInterface(bytes4)` to publish and detect what features a smart contract implements that lack a derivable [ERC-165](./eip-165.md) interface.",
   "title": "Contract Feature Detection"

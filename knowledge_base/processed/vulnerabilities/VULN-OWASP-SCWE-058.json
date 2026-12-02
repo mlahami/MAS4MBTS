@@ -8,7 +8,7 @@
   "remediation": "To mitigate this vulnerability, ensure that operations that depend on gas consumption are efficient and that gas limits are taken into account when designing contract logic. Avoid functions that require large amounts of gas to complete, and consider implementing features like batching or chunking operations to spread the gas usage across multiple transactions.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-DEFI\\SCWE-058.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-DEFI/SCWE-058.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

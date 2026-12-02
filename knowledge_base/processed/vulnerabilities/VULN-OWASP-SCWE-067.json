@@ -8,7 +8,7 @@
   "remediation": "To avoid unnecessary assertion failures, use `require` for input validation and conditions that can reasonably fail. `assert` should only be used for internal error detection and state validation that should never happen, as it signals a critical issue if violated.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-067.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-067.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

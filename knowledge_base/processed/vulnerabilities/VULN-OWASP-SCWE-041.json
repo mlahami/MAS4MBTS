@@ -8,7 +8,7 @@
   "remediation": "To prevent unsafe downcasting: - Always validate that the value fits within the target data type before casting. - Use safe mathematical libraries like OpenZeppelin's `SafeCast` to ensure proper conversions. - Avoid unnecessary downcasting unless explicitly needed for gas optimization.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-041.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-041.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

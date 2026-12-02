@@ -78,12 +78,18 @@
     }
   ],
   "id": "ERC7432",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "Developers integrating the Non-Fungible Token Roles interface should consider the following on their implementations: Ensure proper access controls are in place to prevent unauthorized role assignments or revocations. Take into account potential attack vectors such as reentrancy and ensure appropriate safeguards are in place. Approved accounts should be able to manage roles on behalf of another user. However, ensure that the NFT can only be transferred to an escrow contract, and back to its original owner (not to the approved account). Always check the expiration date before allowing users to access the utility of an NFT.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7432",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7432.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7432.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This standard introduces role management for NFTs. Each role assignment is associated with a single NFT and expires automatically at a given timestamp. Roles are defined as `bytes32` and feature a custom `data` field of arbitrary size to allow customization.",
   "title": "Non-Fungible Token Roles"

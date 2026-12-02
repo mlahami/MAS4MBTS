@@ -22,12 +22,21 @@
     }
   ],
   "id": "ERC7831",
+  "requires": [
+    "ERC-55",
+    "ERC-137",
+    "ERC-155",
+    "ERC-165",
+    "ERC-2304"
+  ],
+  "security_considerations": "### Unicode & Typosquatting Attacks An attacker could register ENS names that resemble well-known chain names. For example, `etherium` and `ehtereum` are reasonably close to `ethereum`. While many unicode homoglyphs are caught by ENS libraries, agents should still be aware of the risk they pose.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7831",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7831.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7831.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal introduces a chain-specific address format that allows specifying both an account and the chain on which that account intends to transact. These chain-specific addresses take the form of `(example.eth:optimism)`, `6A10161835a36302BfD39bDA9B44f5734442234e:ethereum:11155111`, and so on. The target chain is resolved using a registry stored on ENS.",
   "title": "Multi-Chain Addressing"

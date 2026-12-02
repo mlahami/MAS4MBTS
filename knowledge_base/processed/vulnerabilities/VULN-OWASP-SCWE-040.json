@@ -8,7 +8,7 @@
   "remediation": "To optimize storage packing: - Group smaller data types together (e.g., `uint8`, `bool`) to fit within a single 32-byte slot. - Avoid leaving gaps between variables of different sizes. - Order state variables efficiently to minimize wasted storage slots.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-040.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-040.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

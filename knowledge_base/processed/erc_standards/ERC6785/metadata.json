@@ -27,12 +27,18 @@
     }
   ],
   "id": "ERC6785",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "There are no security considerations related directly to the implementation of this standard.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6785",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6785.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6785.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This specification defines standard functions and an extension of the metadata schema that outlines what a token's utility entails and how the utility may be used and/or accessed. This specification is an optional extension of [ERC-721](./eip-721.md).",
   "title": "ERC-721 Utilities Information Extension"

@@ -6,12 +6,19 @@
   "events": [],
   "functions": [],
   "id": "ERC6093",
+  "requires": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "security_considerations": "There are no known signature hash collisions for the specified errors. Tokens upgraded to implement this EIP may break assumptions in other systems relying on revert strings. Offchain applications should be cautious when dealing with untrusted contracts that may revert using these custom errors. For instance, if a user interface prompts actions based on error decoding, malicious contracts could exploit this to encourage untrusted and potentially harmful operations.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6093",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6093.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6093.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP defines a standard set of custom errors for commonly-used tokens, which are defined as [ERC-20](./eip-20.md), [ERC-721](./eip-721.md), and [ERC-1155](./eip-1155.md) tokens. Ethereum applications and wallets have historically relied on revert reason strings to display the cause of transaction errors to users. Recent Solidity versions offer rich revert reasons with error-specific decoding (sometimes called \"custom errors\"). This EIP defines a standard set of errors designed to give at least the same relevant information as revert reason strings, but in a structured and expected way that clients can implement decoding for.",
   "title": "Custom errors for commonly-used tokens"

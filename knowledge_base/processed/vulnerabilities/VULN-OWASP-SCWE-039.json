@@ -8,7 +8,7 @@
   "remediation": "- **Avoid inline assembly:** Use high-level Solidity code whenever possible. - **Validate inputs:** Ensure all inputs to assembly code are properly validated. - **Test thoroughly:** Conduct extensive testing to ensure assembly code is secure.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-039.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-039.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

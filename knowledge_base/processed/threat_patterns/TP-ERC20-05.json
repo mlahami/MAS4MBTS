@@ -1,0 +1,61 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-20"
+  ],
+  "assets": [
+    "allowances"
+  ],
+  "countermeasure": {
+    "description": "Index allowances by msg.sender or verify a signature of the holder.",
+    "name": "Caller-bound allowance"
+  },
+  "cwe": "CWE-862",
+  "description": "A caller sets an allowance on the tokens of another account.",
+  "evidence": [
+    {
+      "document": "erc:ERC20",
+      "quote": "Allows `_spender` to withdraw from your account multiple times, up to the `_value` amount."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "writes_foreign_allowance"
+    ]
+  ],
+  "id": "TP-ERC20-05",
+  "mitigated_if": [
+    [
+      "!writes_foreign_allowance"
+    ]
+  ],
+  "name": "Foreign allowance creation",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Only the holder grants allowances on its tokens.",
+    "name": "Allowance ownership"
+  },
+  "stride": "Spoofing",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "No unprivileged caller can increase the allowance granted by another holder.",
+    "name": "Reject foreign approval"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "writes_allowance"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing owner check on allowance",
+    "severity": "Critical"
+  }
+}

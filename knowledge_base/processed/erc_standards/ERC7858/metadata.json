@@ -87,12 +87,18 @@
     }
   ],
   "id": "ERC7858",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "### Burn and Re-Mint Implementation should ensure that burning token and re-minting it with the same `tokenId` will not introduce an unauthorized renewal. ### Unauthorized Update Implementation should ensure that only authorized can update `startTime` and `endTime`.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7858",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7858.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7858.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "Introduces an extension for [ERC-721](./eip-721.md) Non-Fungible Tokens (NFTs) and Soulbound Tokens (SBTs) that adds an expiration mechanism, allowing tokens to become invalid after a predefined period. This additional layer of functionality ensures that the expiration mechanism does not interfere with existing NFTs or SBTs, preserving transferability for NFTs and compatibility with current DApps such as NFT Marketplace. Expiration can be defined using either block height or timestamp, offering flexibility for various use cases.",
   "title": "Expirable NFTs and SBTs"

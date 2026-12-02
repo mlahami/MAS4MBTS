@@ -8,7 +8,7 @@
   "remediation": "- Restrict beacon upgrades to multisig+timelock and emit events on change. - Validate new implementation bytecode (e.g., initializer disabled, interfaces intact). - Monitor beacon address changes on-chain with alerts.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-118.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-118.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

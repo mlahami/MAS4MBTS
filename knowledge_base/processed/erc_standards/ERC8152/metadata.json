@@ -12,12 +12,15 @@
     }
   ],
   "id": "ERC8152",
+  "requires": [],
+  "security_considerations": "### Storage security Since a CALM is \"stateless\" but \"state-manipulating,\" it must be carefully audited to ensure it only touches the storage namespaces it is authorized for. Proxies such as Diamonds using CALMs SHOULD audit and test their overall configuration in order to ensure CALMs are not misaligned in the storage handling. For example, mixing [ERC-7201](./eip-7201.md) and [ERC-8042](./eip-8042.md) storage patterns across CALMs will cause bugs because they reference different storage locations for the same logical state. ### Source code verification, comments and resulting CALM address Standard contract verification is fragile; an attacker could provide source code that matches the functional opcodes but contains misleading comments or variable names. For high-security modules (like `ERC20.transfer`), the standard recommends preserving the CBOR metadata. This binds developer comments and exact compiler settings (and thus related audit reports) to the specific CALM address. If an attacker tries to change a comment to hide a bug, the address changes, and the validation for the original logic fails. ### CALM Compatibilty and Impact Manifests Developers MUST treat CALM Compatibility and Impact manifests as unverified claims. An attacker could theoretically provide a CALM with a manifest that claims no storage impact while the underlying opcodes perform unauthorized state changes. Integration pipelines and Proxy administrators SHOULD utilize independent verification tools to validate the module\u2019s bytecode against its signaled manifest. Specifically: - Verify that no opcodes are present that require EIPs not supported by the target chain. - Perform symbolic execution or static analysis to confirm the module only accesses the storage slots or external contracts identified in its manifest. It is expected that block explorers, indexers, and registry tools will programmatically flag manifest discrepancies. If a CALM's bytecode deviates from its developer-signaled impact, these tools should provide high-visibility warnings to prevent the accidental integration of misaligned or malicious logic into production proxy architectures.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8152",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8152.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8152.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "This standard defines Content-Addressable Logic Modules (CALM) - minimal, deterministic blocks of code designed for execution via delegatecall within Diamond ([ERC-2535](./eip-2535.md), [ERC-8153](./eip-8153.md)), UUPS ([ERC-1822](./eip-1822.md)), Modular Dispatch Proxies ([ERC-8167](./eip-8167.md)) and other proxy architectures. A CALM's address is a direct cryptographic commitment to its runtime bytecode. By eliminating deployment-side effects (initialisation code - constructors, immutables), CALM ensures that identical logic resides at identical addresses across all EVM chains. Runtime Bytecode is Identity.",
   "title": "Content-Addressable Logic Modules (CALM)"

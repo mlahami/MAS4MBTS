@@ -1,0 +1,69 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-20"
+  ],
+  "assets": [
+    "balances",
+    "supply"
+  ],
+  "countermeasure": {
+    "description": "Update balances and supply together and test the invariant.",
+    "name": "Atomic accounting updates"
+  },
+  "cwe": "CWE-682",
+  "description": "An operation breaks the relation between balances and total supply.",
+  "evidence": [
+    {
+      "document": "erc:ERC20",
+      "quote": "Returns the total token supply."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SC02"
+    },
+    {
+      "document": "vulnerability:VULN-ACCOUNTING-001"
+    }
+  ],
+  "exposed_if": [
+    [
+      "creates_tokens",
+      "!increases_supply"
+    ],
+    [
+      "destroys_tokens",
+      "!writes_supply"
+    ],
+    [
+      "overwrites_balance"
+    ]
+  ],
+  "id": "TP-ERC20-04",
+  "mitigated_if": [],
+  "name": "Violation of token accounting",
+  "owasp": "SC02",
+  "security_property": {
+    "description": "The sum of balances equals the total supply after every operation.",
+    "name": "Supply conservation"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "After any sequence of operations the sum of balances equals totalSupply.",
+    "name": "Check the supply invariant"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "modifies_token_state"
+    ]
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Inconsistent token accounting",
+    "severity": "High"
+  }
+}

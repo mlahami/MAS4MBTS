@@ -8,7 +8,7 @@
   "remediation": "- **Validate `answer` field:** Ensure the value returned is greater than zero and not malformed. - **Check `answeredInRound >= roundId`:** Confirms that the data is not from a stale round. - **Verify `timestamp != 0`:** Ensures that the oracle actually returned a complete result. Additional best practices include: - Using fallback mechanisms or thresholds for deviation checks. - Halting sensitive functions if oracle data is suspect or missing.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ORACLE\\SCWE-086.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ORACLE/SCWE-086.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

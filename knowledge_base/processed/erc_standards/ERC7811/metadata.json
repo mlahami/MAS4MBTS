@@ -6,12 +6,20 @@
   "events": [],
   "functions": [],
   "id": "ERC7811",
+  "requires": [
+    "ERC-20",
+    "ERC-155",
+    "ERC-721",
+    "ERC-5792"
+  ],
+  "security_considerations": "<!-- TODO -->",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7811",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7811.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7811.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC introduces a new RPC call, `wallet_getAssets`, for wallets to declare to the Dapp what assets are owned by the user. This allows for more accurate asset discovery and the use of assets that aren\u2019t available on-chain but can be provided by the wallet",
   "title": "Wallet Asset Discovery"

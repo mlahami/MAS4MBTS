@@ -1,0 +1,69 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-20"
+  ],
+  "assets": [
+    "balances",
+    "allowances"
+  ],
+  "countermeasure": {
+    "description": "Verify and decrease the caller allowance before moving tokens.",
+    "name": "Allowance verification"
+  },
+  "cwe": "CWE-862",
+  "description": "A caller transfers the tokens of another account without any allowance.",
+  "evidence": [
+    {
+      "document": "erc:ERC20",
+      "quote": "The function SHOULD `throw` unless the `_from` account has deliberately authorized the sender of the message via some mechanism."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_debit",
+      "!consumes_allowance",
+      "!sender_quantity_check"
+    ]
+  ],
+  "id": "TP-ERC20-02",
+  "mitigated_if": [
+    [
+      "consumes_allowance"
+    ],
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Delegated transfer without authorization",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Tokens move only with the authorization of their holder.",
+    "name": "Delegated transfer authorization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "transferFrom reverts when the caller has no allowance.",
+    "name": "Reject transfer without allowance"
+  },
+  "trigger": {
+    "names": "^transferFrom$",
+    "signals_all": [
+      "moves_tokens",
+      "debits_arbitrary_account",
+      "!external_token_transfer"
+    ],
+    "signals_any": [
+      "debits_arbitrary_account"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing allowance verification",
+    "severity": "Critical"
+  }
+}

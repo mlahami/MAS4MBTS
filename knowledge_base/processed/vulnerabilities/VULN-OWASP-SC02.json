@@ -8,7 +8,7 @@
   "remediation": "- **Model protocol economics explicitly** (e.g., with adversarial simulations / agent-based models) rather than relying on intuition. - Express **core invariants in code and tests**: - \u201cTotal value withdrawn cannot exceed total deposits + realized yield\u201d - \u201cRewards distribution is proportional to time-weighted stake\u201d - \u201cLiquidations never result in protocol loss under honest oracle data\u201d - Use **formal verification and property-based fuzzing** for key accounting paths (vaults, strategies, reward distribution). - **Version and gate new strategies / spells**: - Roll out behind caps. - Monitor metrics and on-chain invariants before raising limits. - Ensure **governance and operations teams understand invariants**, not just auditors.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC02-BusinessLogicVulnerabilities.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC02-BusinessLogicVulnerabilities.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

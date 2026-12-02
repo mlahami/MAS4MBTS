@@ -17,12 +17,15 @@
     }
   ],
   "id": "ERC8111",
+  "requires": [],
+  "security_considerations": "Bound signatures are recoverable and not malleable.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8111",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8111.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8111.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "Recoverable ECDSA signatures can flip `s` and `v` while remaining valid, so they can be compressed to 64 bytes by restricting `v`.",
   "title": "Bound Signatures"

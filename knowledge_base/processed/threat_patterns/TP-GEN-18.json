@@ -1,0 +1,57 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "ownership",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Use a verifiable random function or commit-reveal.",
+    "name": "Verifiable randomness"
+  },
+  "cwe": "CWE-330",
+  "description": "Block producers or callers predict a value derived from block attributes.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-024"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-120"
+    }
+  ],
+  "exposed_if": [
+    [
+      "uses_block_value"
+    ]
+  ],
+  "id": "TP-GEN-18",
+  "mitigated_if": [],
+  "name": "Prediction of on-chain randomness",
+  "owasp": "SCWE-024",
+  "security_property": {
+    "description": "Random outcomes cannot be predicted or biased.",
+    "name": "Unpredictable outcome"
+  },
+  "stride": "Tampering",
+  "swc": "SWC-120",
+  "test_objective": {
+    "expected": "A contract reading the same block attributes cannot predict the outcome.",
+    "name": "Predict outcome"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "uses_block_value"
+    ]
+  },
+  "vulnerability": {
+    "category": "Randomness",
+    "name": "Weak source of randomness",
+    "severity": "High"
+  }
+}

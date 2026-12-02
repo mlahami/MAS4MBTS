@@ -115,12 +115,17 @@
     }
   ],
   "id": "ERC7806",
+  "requires": [
+    "ERC-7702"
+  ],
+  "security_considerations": "The security of this standard primarily depends on the implementation of both `IStandard` and `IAccount`. Each component must ensure that user intents are validated and executed safely. Additionally, solvers are responsible for securing their own execution environments to prevent unintended exploits. ### Auditability of both Validation and Execution To ensure security and maintain ecosystem integrity, it is critical that both the standard (`IStandard`) and account (`IAccount`) implementations are: - **Publicly auditable**: Open access to contract code allows security researchers to identify potential vulnerabilities. - **Well-reviewed and shared**: Public discussions and peer reviews help strengthen security assumptions. - **Secure against compatibility risks**: Ensuring compatibility between different standard and account implementations can prevent unintended interactions that may lead to exploits. ### Delegated Contract Storage Risks If an `IAccount` implementation maintains state (instead of being stateless), it could: - Interfere with other delegated contracts sharing the same storage. - Be manipulated by unauthorized users if storage is not properly protected. Strongly RECOMMEND stateless execution to prevent storage conflicts.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7806",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7806.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7806.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal defines a standard interface for intent-centric smart accounts. It enables externally owned accounts (EOAs) to delegate contract code to a smart account implementation, allowing them to sign intents. These intents can then be executed by solvers (or relayers) on behalf of the account owner, streamlining interactions and expanding the capabilities of EOAs.",
   "title": "Minimal intent-centric EOA smart account"

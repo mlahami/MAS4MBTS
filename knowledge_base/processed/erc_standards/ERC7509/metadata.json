@@ -127,12 +127,15 @@
     }
   ],
   "id": "ERC7509",
+  "requires": [],
+  "security_considerations": "Unless you want to implement special functions, do not provide the following methods directly to ordinary users, they should be set by the contract owner. `createEntity()`, `setEntityState()`, `addComponent()`, `removeComponent()`, `registerComponent()`, `setComponentState()`, `registerSystem()`, `setSystemState()` Do not provide functions that modify entities other than set() in the component contract. And add a check in `set()` to check whether the entity is available and whether the operating system is available. After the system is registered in the world, it will be able to operate the component data of all entities in the world. It is necessary to check and audit the code security of all system contracts before registering it in the world. If the new version has deprecated some entities, component contracts and system contracts. They need to be disabled in time using `setEntityState()`, `setComponentState()`, and `setSystemState()`.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7509",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7509.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7509.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal defines a minimal Entity Component System (ECS). Entities are unique identities that are assigned to multiple components (data) and then processed using the system (logic). This proposal standardizes the interface specification for using ECS in smart contracts, providing a set of basic functions that allow users to freely combine and manage multi-contract applications.",
   "title": "Entity Component System"

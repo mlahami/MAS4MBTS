@@ -4,11 +4,11 @@
   "description": "A privileged function can be executed by an unauthorized actor.",
   "id": "VULN-ACCESS-001",
   "name": "Missing access control",
-  "owasp": "Smart Contract Access Control",
+  "owasp": "SC01",
   "severity": "high",
   "source": {
-    "note": "Historical SWC label complemented by OWASP/CWE.",
-    "source_id": "swc_registry"
+    "note": "SWC-105 only covers unprotected Ether withdrawal.",
+    "source_id": "owasp_smart_contract_security"
   },
-  "swc": "SWC-105"
+  "swc": "N/A"
 }

@@ -24,10 +24,10 @@
     {"name": "ApprovalForAll", "signature": "ApprovalForAll(address,address,bool)"}
   ],
   "assets": [
-    {"name": "Token ownership", "type": "contract_state", "criticality": "high"},
-    {"name": "Token approvals", "type": "contract_state", "criticality": "high"},
-    {"name": "Operator approvals", "type": "contract_state", "criticality": "high"},
-    {"name": "Token metadata", "type": "metadata", "criticality": "medium"}
+    {"name": "Token ownership", "role": "ownership", "type": "contract_state", "criticality": "high"},
+    {"name": "Token approvals", "role": "token_approvals", "type": "contract_state", "criticality": "high"},
+    {"name": "Operator approvals", "role": "operator_approvals", "type": "contract_state", "criticality": "high"},
+    {"name": "Token metadata", "role": "metadata", "type": "metadata", "criticality": "medium"}
   ],
   "security_properties": [
     {"name": "Ownership authorization", "description": "Only the owner, approved address, or authorized operator can transfer a token."},

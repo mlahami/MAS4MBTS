@@ -47,12 +47,15 @@
     }
   ],
   "id": "ERC7654",
+  "requires": [],
+  "security_considerations": "Contract request methods are divided into safe methods and unsafe methods. If the method request is a read-only operation and will not change the state of the contract, then the method is safe. **Safe Methods:** GET, OPTIONS **Unsafe Methods:** POST, PUT",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7654",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7654.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7654.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal standardizes a set of request and response communication standards between clients and smart contracts, using POST, GET, and PUT requests to create, read, and update the states of smart contracts. You can customize different request method names, request parameters and response values, and each request method will be mapped to a specific operation.",
   "title": "Request Method Types"

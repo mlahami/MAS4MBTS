@@ -8,7 +8,7 @@
   "remediation": "To mitigate this vulnerability, account for the manipulation bounds of block values. `block.timestamp` can vary by ~15 seconds per block; design deadlines and time checks with this tolerance in mind. Time oracles are uncommon; the standard approach is to use `block.timestamp` with appropriate buffers. Where precision is critical, consider commit-reveal or multi-block confirmation.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-BLOCK\\SCWE-065.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-BLOCK/SCWE-065.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

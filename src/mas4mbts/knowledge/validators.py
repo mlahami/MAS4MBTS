@@ -41,8 +41,16 @@ THREAT_PATTERN_REQUIRED = [
     "name",
     "description",
     "applicable_to",
-    "related_entry_points",
+    "trigger",
+    "exposed_if",
+    "mitigated_if",
     "stride",
+    "actor",
+    "assets",
+    "cwe",
+    "swc",
+    "owasp",
+    "evidence",
     "vulnerability",
     "security_property",
     "test_objective",
@@ -79,9 +87,23 @@ def validate_vulnerability(record: dict[str, Any]) -> None:
 
 def validate_threat_pattern(record: dict[str, Any]) -> None:
     require_fields(record, THREAT_PATTERN_REQUIRED, "Threat pattern")
-    for field in ["applicable_to", "related_entry_points"]:
+    for field in ["applicable_to", "exposed_if", "mitigated_if", "assets", "evidence"]:
         if not isinstance(record[field], list):
             raise TypeError(f"Threat pattern {record['id']} field must be a list: {field}")
+    if record["stride"] not in STRIDE:
+        raise ValueError(f"Threat pattern {record['id']} has unknown STRIDE category: {record['stride']}")
+    if not record["evidence"]:
+        raise ValueError(f"Threat pattern {record['id']} cites no evidence.")
+
+
+STRIDE = {
+    "Spoofing",
+    "Tampering",
+    "Repudiation",
+    "Information Disclosure",
+    "Denial of Service",
+    "Elevation of Privilege",
+}
 
 
 def validate_auxiliary(record: dict[str, Any]) -> None:

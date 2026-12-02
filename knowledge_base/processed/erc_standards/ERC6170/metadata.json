@@ -26,12 +26,15 @@
     }
   ],
   "id": "ERC6170",
+  "requires": [],
+  "security_considerations": "Fully permissionless messaging could be a security threat to the protocol. It is recommended that all the integrators review the implementation of messaging tunnels before integrating. Without sender authentication, anyone could write arbitrary messages into the receiving smart contract. This EIP focuses only on how the messages should be sent and received with a specific standard. But integrators can implement any authentication (or) message tunnel-specific operations inside the receive function leveraging `data_` parameter.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6170",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6170.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6170.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This EIP introduces a common interface for cross-chain arbitrary message bridges (AMBs) to send and receive a cross-chain message (state).",
   "title": "Cross-Chain Messaging Interface"

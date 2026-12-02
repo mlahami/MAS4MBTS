@@ -6,12 +6,15 @@
   "events": [],
   "functions": [],
   "id": "ERC7562",
+  "requires": [],
+  "security_considerations": "This document describes the security considerations bundlers must take to protect themselves (and the entire mempool network) from denial-of-service attacks.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7562",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7562.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7562.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This document describes the rules Account Abstraction protocols should follow, during the validation phase of Account Abstraction transactions, such as [ERC-4337](./eip-4337) `UserOperation` or RIP-7560 (Native Account Abstraction), which are enforced off-chain by a block builder or a standalone bundler, and the rationale behind each one of them.",
   "title": "Account Abstraction Validation Scope Rules"

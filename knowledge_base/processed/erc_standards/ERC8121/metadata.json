@@ -32,12 +32,18 @@
     }
   ],
   "id": "ERC8121",
+  "requires": [
+    "ERC-3668",
+    "ERC-7930"
+  ],
+  "security_considerations": "### Target Trust The primary use of hooks is to resolve data from known contracts with verifiable security properties. Clients SHOULD: - Maintain a list of trusted target contract addresses or use a third-party registry - Fail when resolving from untrusted targets ### Recursive Hooks Implementations SHOULD limit the depth of hook resolution to prevent infinite loops where a hook resolves to another hook. A reasonable limit is 3-5 levels of indirection.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8121",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8121.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8121.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC introduces hooks for cross-chain function calls. A hook fully specifies what function to call, with what parameters, on which contract, on which chain. Hooks require clients to use [ERC-3668](./eip-3668.md) to resolve, enabling cross-chain and off-chain verifiable data resolution. Hooks are particularly useful for redirecting metadata to known contracts with verifiable security properties, such as credential registries for Proof-of-Personhood (PoP) or Know-Your-Agent (KYA) for AI agent identity.",
   "title": "Cross-Chain Function Calls via Hooks"

@@ -8,7 +8,7 @@
   "remediation": "To avoid state variable shadowing, use unique names for state variables in derived contracts or explicitly refer to the base contract variable using `super`. This will ensure that the correct state variable is accessed and manipulated as intended.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-069.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-069.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

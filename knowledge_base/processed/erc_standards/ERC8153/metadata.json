@@ -58,12 +58,17 @@
     }
   ],
   "id": "ERC8153",
+  "requires": [
+    "ERC-2535"
+  ],
+  "security_considerations": "### Arbitrary Execution with `upgradeDiamond` The `upgradeDiamond` function allows arbitrary execution with access to the diamond\u2019s storage (through delegatecall). Access to this function must be restricted carefully. ### Use Only Trusted and Verified Facets Only trusted and verified facets should be added to facet-based diamonds. `exportSelectors()` MUST be `pure` and should not contain logic that varies the returned bytes. Facets should be immutable so returned selectors cannot change over time. If a facet\u2019s `exportSelectors()` output changes, upgrades that rely on it may add/remove/replace the wrong selectors and corrupt diamonds. ### Upgrade Integrity Checks The specified `upgradeDiamond` behavior prevents a number of upgrade mistakes. Upgrades revert when: - A facet is added that already exists in the diamond. - A facet is replaced or removed that does not exist in the diamond. - A selector is added that already exists in the diamond. - A selector is replaced that exists in the diamond but it is from a different facet than the facet being replaced. - A facet address contains no bytecode. - A facet does not implement `exportSelectors()` successfully. - A facet provides zero selectors. - A facet is replaced with itself (same contract address). Selector collisions (two different signatures with the same 4-byte selector) are handled as \u201cselector already exists\u201d and are therefore prevented. ### Do Not Self Destruct Use of selfdestruct in a facet is heavily discouraged. Misuse of it can delete a diamond or a facet. ### Transparency A diamond emits an event every time a facet is added, replaced or removed. Source code can be verified. This enables people and software to monitor changes to a diamond. Security and domain experts can review a diamond's upgrade history.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8153",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8153.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8153.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "A diamond is a proxy contract that `delegatecall`s to multiple implementation contracts called facets. ![Diagram showing how a diamond contract works](../assets/eip-8153/basic-diamond-diagram.svg) Diamond contracts were originally standardized by [ERC-2535](./eip-2535). This ERC builds on that foundation by defining a facet-based architecture in which facets self-describe their function selectors through a standardized introspection interface. By moving selector discovery on-chain, this approach eliminates the need for off-chain selector management. As a result, diamond deployment and upgrades become simpler, more deterministic, and more gas efficient. This ERC introduces a facet introspection function, `exportSelectors()`, which every facet MUST implement. This function returns the list o",
   "title": "Facet-Based Diamonds"

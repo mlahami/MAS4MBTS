@@ -14,6 +14,7 @@ from src.mas4mbts.knowledge.paths import (
     SEEDS_DIR,
     THREAT_PATTERN_PROCESSED_DIR,
     VULN_PROCESSED_DIR,
+    relative_path,
 )
 from src.mas4mbts.knowledge.validators import (
     validate_auxiliary,
@@ -33,7 +34,7 @@ def ingest_erc_seed(path: Path) -> dict[str, Any]:
     validate_erc(record)
     target = ERC_PROCESSED_DIR / record["id"] / "metadata.json"
     write_json(target, record)
-    return {"kind": "erc_standard", "id": record["id"], "path": str(target)}
+    return {"kind": "erc_standard", "id": record["id"], "path": relative_path(target)}
 
 
 def ingest_vulnerability_seed(path: Path) -> list[dict[str, Any]]:
@@ -44,7 +45,7 @@ def ingest_vulnerability_seed(path: Path) -> list[dict[str, Any]]:
         validate_vulnerability(record)
         target = VULN_PROCESSED_DIR / f"{record['id']}.json"
         write_json(target, record)
-        ingested.append({"kind": "vulnerability", "id": record["id"], "path": str(target)})
+        ingested.append({"kind": "vulnerability", "id": record["id"], "path": relative_path(target)})
     return ingested
 
 
@@ -56,7 +57,7 @@ def ingest_threat_pattern_seed(path: Path) -> list[dict[str, Any]]:
         validate_threat_pattern(record)
         target = THREAT_PATTERN_PROCESSED_DIR / f"{record['id']}.json"
         write_json(target, record)
-        ingested.append({"kind": "threat_pattern", "id": record["id"], "path": str(target)})
+        ingested.append({"kind": "threat_pattern", "id": record["id"], "path": relative_path(target)})
     return ingested
 
 
@@ -68,12 +69,16 @@ def ingest_auxiliary_seed(path: Path) -> list[dict[str, Any]]:
         validate_auxiliary(record)
         target = AUXILIARY_PROCESSED_DIR / f"{record['id']}.json"
         write_json(target, record)
-        ingested.append({"kind": "auxiliary", "id": record["id"], "path": str(target)})
+        ingested.append({"kind": "auxiliary", "id": record["id"], "path": relative_path(target)})
     return ingested
 
 
 def ingest_all_seeds() -> dict[str, Any]:
     items: list[dict[str, Any]] = []
+
+    # Records removed from the seeds must not survive in the processed base.
+    for stale in THREAT_PATTERN_PROCESSED_DIR.glob("*.json"):
+        stale.unlink()
 
     for path in sorted((SEEDS_DIR / "erc_standards").glob("*.json")):
         items.append(ingest_erc_seed(path))

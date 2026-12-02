@@ -27,6 +27,14 @@
     {
       "name": "disputeResolved",
       "signature": "disputeResolved(bytes32,address,address,bool)"
+    },
+    {
+      "name": "incentiveSent",
+      "signature": "incentiveSent(address,address,uint256,address)"
+    },
+    {
+      "name": "incentiveReclaimed",
+      "signature": "incentiveReclaimed(address,address,bytes32,bytes)"
     }
   ],
   "functions": [
@@ -67,12 +75,15 @@
     }
   ],
   "id": "ERC6506",
+  "requires": [],
+  "security_considerations": "This standard is intended to work with existing governance systems. Any potential issue with existing governance may represent a potential attack on this as well. This includes voting-weight manipulation, vote forgery, verification discrepancies etc. All systems in which this EIP is integrated with should be properly audited for maximum security, as any issues may result in improper distribution of these governance incentives. Potential implementations of this system may rely on complex cryptographic operations as well. This may include proper implementation of digital-signatures to prevent replay attacks, or correctness requirements of SNARK proofs. These features may be **non-trivial** and thus require special care to ensure they are implemented and configured securely, otherwise features like confidentiality may be violated.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6506",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6506.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6506.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following EIP defines the interface for a contract that facilitates the exchange of a governance-incentive for users to vote in a designated direction on a DAO-proposal while escrowing funds until the vote can be verified.",
   "title": "P2P Escrowed Governance Incentives"

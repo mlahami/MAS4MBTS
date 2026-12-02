@@ -22,12 +22,15 @@
     }
   ],
   "id": "ERC8167",
+  "requires": [],
+  "security_considerations": "### Access control Upgrade functions should have some form of access control. Access control designs are outside the scope of this standard. ### Avoid self-destruct Delegates MUST NOT self-destruct. If a delegate can self-destruct, it can break proxies that use it. ### Storage Layout Proxy upgrades must take care not to shift storage indices because this corrupts contract data. Delegates should be designed to minimize the risk of storage layout overlap between them. There are two known approaches to protect storage layouts against such collisions. The first is to define a single shared proxy storage layout in a common superclass inherited by all of the proxy's delegates. Such subclasses SHOULD NOT declare additional storage. The second is to use storage namespaces, such as [ERC-7201](./eip-7201.md) and [ERC-8042](./eip-8042.md). This approach is appropriate for shared libraries.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8167",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8167.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8167.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "This proposal standardizes dispatch proxies, which dispatch calls to logic modules, called delegates, according to function selector. A modular proxy architecture facilitates upgrades, extensions, and hardening, while working around codesize limits. This minimal standard interface allows tooling to discover the ABI of these proxies and examine their upgrade history.",
   "title": "Modular Dispatch Proxies"

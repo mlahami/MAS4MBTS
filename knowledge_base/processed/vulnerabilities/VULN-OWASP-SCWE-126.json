@@ -8,7 +8,7 @@
   "remediation": "- Cap queue size or use batched/paged processing with upper gas limits. - Charge fees or require minimum amounts to discourage spam. - Allow users to cancel/claim in smaller chunks rather than processing the entire queue at once.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-DEFI\\SCWE-126.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-DEFI/SCWE-126.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

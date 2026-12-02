@@ -6,12 +6,19 @@
   "events": [],
   "functions": [],
   "id": "ERC7769",
+  "requires": [
+    "ERC-155",
+    "ERC-4337",
+    "ERC-7562"
+  ],
+  "security_considerations": "### Preventing DoS attacks on UserOperation mempool Operating a public production ERC-4337 node is a computationally intensive task and may be a target of a DoS attack. This is addressed by the ERC-7562 validation rules, which defines a way for the ERC-4337 node to track participants' reputation as well as preventing nodes from accepting maliciously crafted `UserOperations`. It is strictly recommended that all ERC-4337 nodes also implement ERC-7562 validation rules to minimize DoS risks. ### Disabling `debug` API in production servers The API defined in the `debug` namespace is not intended to ever be publicly available. Production implementations of ERC-4337 must never make it available by default, and in fact enabling it should result in a clear warning of the potential dangers of exposing this API.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7769",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7769.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7769.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Defines new JSON-RPC API methods which enable [ERC-4337](./eip-4337) wallets to communicate with `UserOpeation` mempool nodes and bundlers, matching the functionality that exists for Ethereum transactions. Additionally, a set of `debug` JSON-RPC API methods is defined in order to facilitate development, testing and debugging issues with ERC-4337 implementations.",
   "title": "JSON-RPC API for ERC-4337"

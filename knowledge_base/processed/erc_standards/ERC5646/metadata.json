@@ -17,12 +17,17 @@
     }
   ],
   "id": "ERC5646",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "Token state fingerprints from two different contracts may collide. Because of that, they should be compared only in the context of one token contract. If the `getStateFingerprint` implementation does not include all parameters that could change the token state, a token owner would be able to change the token state without changing the token fingerprint. It could break the trustless assumptions of several protocols, which create, e.g., buy offers for tokens. The token owner would be able to change the state of the token before accepting an offer.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5646",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5646.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5646.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This specification defines the minimum interface required to unambiguously identify the state of a mutable token without knowledge of implementation details.",
   "title": "Token State Fingerprint"

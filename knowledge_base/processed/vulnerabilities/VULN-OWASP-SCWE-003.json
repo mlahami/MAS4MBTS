@@ -8,7 +8,7 @@
   "remediation": "- **Modular Design:** Break down the contract into smaller, focused modules that handle specific responsibilities. - **Use of Libraries:** Leverage existing, well-tested libraries to handle common functionalities, reducing the need for custom code. - **Simplify Logic:** Avoid unnecessary complexity by streamlining the contract's logic and removing redundant code. - **Regular Audits:** Conduct periodic code reviews and audits to identify and address areas of excessive complexity.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-003.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-003.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

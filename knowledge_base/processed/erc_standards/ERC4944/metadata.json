@@ -17,12 +17,17 @@
     }
   ],
   "id": "ERC4944",
+  "requires": [
+    "ERC-721"
+  ],
+  "security_considerations": "No security issues found.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-4944",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-4944.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-4944.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following describes standard functions for an [ERC-721](./eip-721.md) compatible contract with a total supply of one. This allows an NFT to be associated uniquely with a single contract address.",
   "title": "Contract with Exactly One Non-fungible Token"

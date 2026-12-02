@@ -106,12 +106,18 @@
     }
   ],
   "id": "ERC7527",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "### Fraud Prevention Consider the following for the safety of the contracts: Check whether modifiers `onlyAgency()` and `onlyApp()` are proporly implemented and applied. Check the function strategies. Check whether the contracts can be subject to re-entrancy attack. Check whether all non-fungible tokens can be unwrapped with the premium calculated from FOAMM.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7527",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7527.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7527.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal outlines interfaces for wrapping [ERC-20](./eip-20.md) or ETH to [ERC-721](./eip-721.md) and unwrap ERC-721 to ERC-20 or ETH. A function oracle feeds mint/burn prices based on an embedded equation of Function Oracle Automated Market Maker(FOAMM), which executes and clears the mint and burn of NFT.",
   "title": "Token Bound Function Oracle AMM"

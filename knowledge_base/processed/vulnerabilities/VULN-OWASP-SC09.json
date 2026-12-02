@@ -8,7 +8,7 @@
   "remediation": "- On Solidity/EVM: - **Avoid `unchecked`** arithmetic unless you have strong reasons and tests proving safety. - Use explicit checks and custom errors for critical invariants. - Favor well-reviewed math libraries (for fixed-point, exponentiation, etc.). - On non-EVM environments (e.g., Move, Rust-based chains): - Understand the language\u2019s **default overflow semantics**. - Use safe arithmetic constructs or libraries where available. - Add **assertions and invariants** around critical arithmetic. - Test with **extreme value ranges**: - Minimum and maximum values for all numeric types. - Fuzz tests that target edge cases (near boundaries where overflow/underflow is likely).",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC09-IntegerOverflowUnderflow.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC09-IntegerOverflowUnderflow.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

@@ -1,0 +1,58 @@
+{
+  "actor": "administrator",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "access_control"
+  ],
+  "countermeasure": {
+    "description": "Reject the zero address for critical parameters.",
+    "name": "Zero-address validation"
+  },
+  "cwe": "CWE-20",
+  "description": "A critical role is assigned to the zero address and can no longer be exercised.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-143"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!zero_address_check"
+    ]
+  ],
+  "id": "TP-GEN-16",
+  "mitigated_if": [
+    [
+      "zero_address_check"
+    ]
+  ],
+  "name": "Assignment of privileges to the zero address",
+  "owasp": "SCWE-143",
+  "security_property": {
+    "description": "Privileged roles are held by non-zero addresses.",
+    "name": "Valid privileged accounts"
+  },
+  "stride": "Denial of Service",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Assigning a role to the zero address reverts.",
+    "name": "Reject zero address"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "address_parameter",
+      "state_changing"
+    ],
+    "signals_any": [
+      "writes_access_control"
+    ]
+  },
+  "vulnerability": {
+    "category": "Input validation",
+    "name": "Critical address not validated",
+    "severity": "Low"
+  }
+}

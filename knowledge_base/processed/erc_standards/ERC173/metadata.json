@@ -27,12 +27,15 @@
     }
   ],
   "id": "ERC173",
+  "requires": [],
+  "security_considerations": "If the address returned by `owner()` is an externally owned account then its private key must not be lost or compromised.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-173",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-173.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-173.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This specification defines standard functions for owning or controlling a contract. An implementation allows reading the current owner (`owner() returns (address)`) and transferring ownership (`transferOwnership(address newOwner)`) along with a standardized event for when ownership is changed (`OwnershipTransferred(address indexed previousOwner, address indexed newOwner)`).",
   "title": "Contract Ownership Standard"

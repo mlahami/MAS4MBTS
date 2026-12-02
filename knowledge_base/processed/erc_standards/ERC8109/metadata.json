@@ -38,12 +38,15 @@
     }
   ],
   "id": "ERC8109",
+  "requires": [],
+  "security_considerations": "### Ownership and Authentication The design and implementation of diamond ownership/authentication is not part of this standard. It is possible to create many different authentication or ownership schemes with diamonds. Authentication schemes can be very simple or complex, fine grained or coarse. This proposal does not limit it in any way. For example ownership/authentication could be as simple as a single account address having the authority to add/replace/remove functions. Or a decentralized autonomous organization could have the authority to add/replace/remove certain functions. The development of standards and implementations of ownership, control and authentication of diamonds is encouraged. ### Transparency A diamond emits an event every time a function is added, replaced or removed. Source code can be verified. This enables people and software to monitor changes to a diamond. Security and domain experts can review a diamond's upgrade history.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8109",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8109.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8109.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Withdrawn",
   "summary": "A diamond is a proxy contract that `delegatecall`s to multiple implementation contracts called facets. ![Diagram showing how a diamond contract works](../assets/eip-8109/basic-diamond-diagram.svg) Diamond contracts were originally standardized by [ERC-2535](./eip-2535.md). This standard refines that specification by simplifying terminology, reducing the implementation complexity of introspection functions, and standardizing specific events. This standard preserves the full capabilities of diamond contracts while reducing complexity. It also specifies an optional upgrade path for existing ERC-2535 diamonds.",
   "title": "Diamonds, Simplified"

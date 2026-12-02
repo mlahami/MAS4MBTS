@@ -84,12 +84,15 @@
     }
   ],
   "id": "ERC7743",
+  "requires": [],
+  "security_considerations": "1. **Reentrancy Attacks**: - **Mitigation**: Use the Checks-Effects-Interactions pattern when transferring Ether (e.g., transferring `transferValue` to the provider). - **Recommendation**: Consider using `ReentrancyGuard` from OpenZeppelin to prevent reentrant calls. 2. **Integer Overflow and Underflow**: - **Mitigation**: Solidity 0.8.x automatically checks for overflows and underflows, throwing exceptions when they occur. 3. **Access Control**: - **Ensured By**: - Only owners can call transfer functions. - Only providers can set the `transferValue`. - Use of `require` statements to enforce access control. 4. **Denial of Service (DoS)**: - **Consideration**: Functions that iterate over owners could be expensive in terms of gas if the owners list is large. - **Mitigation**: Avoid such functions or limit the number of owners. 5. **Data Integrity**: - **Ensured By**: Proper use of Solidity's data types and structures, and by emitting events for all state-changing operations for off-chain verification. 6. **Ether Handling**: - **Consideration**: Ensure the contract can receive Ether to handle provider payments. - **Mitigation**: Implement a `receive()` function to accept Ether.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7743",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7743.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7743.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This ERC proposes a new standard for non-fungible tokens (NFTs) that supports multiple owners. The MO-NFT standard allows a single NFT to have multiple owners, reflecting the shared and distributable nature of digital assets. This model incorporates mechanisms for provider-defined transfer fees and ownership archiving, enabling flexible and collaborative ownership structures. It maintains compatibility with the existing [ERC-721](./eip-721.md) standard to ensure interoperability with current tools and platforms.",
   "title": "Multi-Owner Non-Fungible Tokens (MO-NFT)"

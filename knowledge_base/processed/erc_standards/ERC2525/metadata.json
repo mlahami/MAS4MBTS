@@ -6,12 +6,20 @@
   "events": [],
   "functions": [],
   "id": "ERC2525",
+  "requires": [
+    "ERC-137",
+    "ERC-634",
+    "ERC-1193",
+    "ERC-2304"
+  ],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-2525",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-2525.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-2525.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "",
   "title": "ENSLogin"

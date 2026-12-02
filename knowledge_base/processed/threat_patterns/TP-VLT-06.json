@@ -1,0 +1,45 @@
+{
+  "actor": "malicious_contract",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "share_price"
+  ],
+  "countermeasure": {
+    "description": "Finalize accounting before external calls, or guard views.",
+    "name": "Guarded views"
+  },
+  "cwe": "CWE-367",
+  "description": "An integrator reads the share price while the vault is in an intermediate state.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-137"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-VLT-06",
+  "mitigated_if": [],
+  "name": "Read-only reentrancy on share price",
+  "owasp": "SCWE-137",
+  "security_property": {
+    "description": "View functions never expose an intermediate state.",
+    "name": "Consistent views"
+  },
+  "stride": "Information Disclosure",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "The price read inside a callback equals the price before or after the operation.",
+    "name": "Read price during callback"
+  },
+  "trigger": {
+    "names": "^(convertToAssets|convertToShares|totalAssets|preview(Deposit|Mint|Withdraw|Redeem))$",
+    "signals_all": [],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "External call",
+    "name": "Stale view during reentrancy",
+    "severity": "Medium"
+  }
+}

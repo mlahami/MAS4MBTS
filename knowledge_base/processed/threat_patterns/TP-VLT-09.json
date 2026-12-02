@@ -1,0 +1,52 @@
+{
+  "actor": "asset_holder",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "vault_assets",
+    "configuration"
+  ],
+  "countermeasure": {
+    "description": "Check the corresponding maximum in every operation.",
+    "name": "Maximum checks"
+  },
+  "cwe": "CWE-754",
+  "description": "A caller deposits or withdraws beyond the limits announced by the vault.",
+  "evidence": [
+    {
+      "document": "erc:ERC4626",
+      "quote": "MUST revert if all of `assets` cannot be withdrawn"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-083"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-VLT-09",
+  "mitigated_if": [],
+  "name": "Bypass of vault limits",
+  "owasp": "SCWE-083",
+  "security_property": {
+    "description": "Operations above the announced maximum revert.",
+    "name": "Limit enforcement"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Operations above maxDeposit, maxMint, maxWithdraw or maxRedeem revert.",
+    "name": "Exceed vault limits"
+  },
+  "trigger": {
+    "names": "^(deposit|mint|withdraw|redeem)$",
+    "signals_all": [
+      "modifies_token_state"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Limits not enforced",
+    "severity": "Medium"
+  }
+}

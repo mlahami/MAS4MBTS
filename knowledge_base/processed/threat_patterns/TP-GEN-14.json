@@ -1,0 +1,53 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "balances",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Bound the iteration count or let users pull results.",
+    "name": "Bounded batches or pull pattern"
+  },
+  "cwe": "CWE-400",
+  "description": "A loop whose bound is caller-supplied or grows with storage exceeds the block gas limit.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-058"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-128"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-GEN-14",
+  "mitigated_if": [],
+  "name": "Gas exhaustion through unbounded iteration",
+  "owasp": "SCWE-058",
+  "security_property": {
+    "description": "Entry points remain executable for any reachable state.",
+    "name": "Bounded execution cost"
+  },
+  "stride": "Denial of Service",
+  "swc": "SWC-128",
+  "test_objective": {
+    "expected": "Gas stays below the block limit for the largest admissible input.",
+    "name": "Measure cost growth"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "unbounded_loop"
+    ]
+  },
+  "vulnerability": {
+    "category": "Resource consumption",
+    "name": "Unbounded loop",
+    "severity": "Medium"
+  }
+}

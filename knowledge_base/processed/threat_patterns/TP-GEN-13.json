@@ -1,0 +1,68 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "ether"
+  ],
+  "countermeasure": {
+    "description": "Restrict withdrawals to entitled callers.",
+    "name": "Withdrawal access control"
+  },
+  "cwe": "CWE-284",
+  "description": "An attacker withdraws Ether held by the contract.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-049"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-105",
+      "quote": "Due to missing or insufficient access controls, malicious parties can withdraw some or all Ether from the contract account."
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_ether_transfer",
+      "!debits_caller",
+      "!destroys_tokens",
+      "!sender_quantity_check",
+      "!tx_origin_auth"
+    ]
+  ],
+  "id": "TP-GEN-13",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ],
+    [
+      "debits_caller"
+    ]
+  ],
+  "name": "Unauthorized Ether withdrawal",
+  "owasp": "SCWE-049",
+  "security_property": {
+    "description": "Ether leaves the contract only through authorized withdrawals.",
+    "name": "Withdrawal authorization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "SWC-105",
+  "test_objective": {
+    "expected": "Withdrawal reverts when the caller owns no claim.",
+    "name": "Reject unauthorized withdrawal"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "sends_ether"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Unprotected Ether withdrawal",
+    "severity": "Critical"
+  }
+}

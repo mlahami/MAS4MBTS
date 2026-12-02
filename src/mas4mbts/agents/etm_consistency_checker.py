@@ -1,222 +1,244 @@
-"""Consistency checks for generated ETM threat models."""
+"""Schema and well-formedness checks for ETM instances.
+
+Constraint identifiers match ``schemas/etm_constraints.ocl``.
+"""
 
 from __future__ import annotations
 
 import argparse
-import json
+import re
+from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from src.mas4mbts.agents.erc_threat_model_agent import normalize_erc_id, validate_etm_instance
+from src.mas4mbts.knowledge.hybrid_retriever import load_documents
+from src.mas4mbts.knowledge.paths import PROJECT_ROOT
+from src.mas4mbts.utils.json_io import read_json, write_json
 
+SCHEMA_PATH = PROJECT_ROOT / "src" / "mas4mbts" / "schemas" / "etm_schema.json"
 
-RELATION_REQUIREMENTS = {
-    "targets": "assets",
-    "exploits": "vulnerabilities",
-    "mitigatedBy": "countermeasures",
-    "violates": "securityProperties",
-    "validatedBy": "testObjectives",
+SECTIONS = {
+    "actors": "Actor",
+    "trustLevels": "TrustLevel",
+    "assets": "Asset",
+    "entryPoints": "EntryPoint",
+    "vulnerabilities": "Vulnerability",
+    "threats": "Threat",
+    "countermeasures": "Countermeasure",
+    "securityProperties": "SecurityProperty",
+    "testObjectives": "TestObjective",
+}
+
+# The associations of the metamodel: type -> admissible (source class, target class).
+RELATION_TYPES: dict[str, set[tuple[str, str]]] = {
+    "defines": {("ERCStandard", "SmartContract")},
+    "exposes": {("SmartContract", "EntryPoint")},
+    "interactsWith": {("SmartContract", "Actor")},
+    "protects": {("SmartContract", "Asset"), ("SecurityProperty", "Asset")},
+    "mayTrigger": {("EntryPoint", "Threat")},
+    "performedBy": {("Threat", "Actor")},
+    "has": {("Actor", "TrustLevel")},
+    "accesses": {("EntryPoint", "Asset")},
+    "modifies": {("EntryPoint", "Asset")},
+    "targets": {("Threat", "Asset")},
+    "exploits": {("Threat", "Vulnerability")},
+    "mitigatedBy": {("Threat", "Countermeasure")},
+    "violates": {("Threat", "SecurityProperty")},
+    "validatedBy": {("Threat", "TestObjective")},
+    "verifies": {("TestObjective", "SecurityProperty")},
 }
 
 
-ID_SECTIONS = [
-    "actors",
-    "trustLevels",
-    "assets",
-    "entryPoints",
-    "vulnerabilities",
-    "threats",
-    "countermeasures",
-    "securityProperties",
-    "testObjectives",
-]
+@lru_cache(maxsize=1)
+def schema_validator() -> Any:
+    from jsonschema import Draft202012Validator
+
+    return Draft202012Validator(read_json(SCHEMA_PATH))
 
 
-def load_json(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+def schema_errors(model: Any) -> list[str]:
+    errors = sorted(schema_validator().iter_errors(model), key=lambda e: list(map(str, e.absolute_path)))
+    return [f"/{'/'.join(map(str, e.absolute_path))}: {e.message[:200]}" for e in errors]
 
 
-def write_json(path: Path, data: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+def canonical(text: str) -> str:
+    """Whitespace and comment markers are not significant in quotes."""
+    text = re.sub(r"///|@dev|@notice", " ", text)
+    return " ".join(text.split()).lower()
 
 
-def collect_ids(model: dict[str, Any]) -> dict[str, set[str]]:
-    ids: dict[str, set[str]] = {}
-    for section in ID_SECTIONS:
-        ids[section] = {item.get("id", "") for item in model.get(section, []) if item.get("id")}
-    ids["smartContract"] = {model.get("smartContract", {}).get("id", "")}
-    ids["ercStandard"] = {model.get("ercStandard", {}).get("id", "")}
-    ids["all"] = set().union(*ids.values())
-    return ids
+@lru_cache(maxsize=None)
+def document_text(document_id: str) -> str:
+    """Text a quote may come from: the document itself and the normative text of an ERC."""
+    documents = load_documents()
+    parts = [document_id, f"{document_id}:specification", f"{document_id}:security_considerations"]
+    return canonical(" ".join(documents[part]["text"] for part in parts if part in documents))
 
 
-def relation_targets(model: dict[str, Any], relation_type: str, threat_id: str) -> set[str]:
+def quote_is_verbatim(document_id: str, quote: str) -> bool:
+    return canonical(quote) in document_text(document_id)
+
+
+@lru_cache(maxsize=1)
+def known_identifiers() -> dict[str, set[str]]:
+    known: dict[str, set[str]] = {"CWE": set(), "SWC": set(), "OWASP": set()}
+    for document in load_documents().values():
+        if document["kind"] == "vulnerability":
+            for field in known:
+                known[field].add(document["metadata"].get(field.lower(), ""))
+    return known
+
+
+class Graph:
+    """Relations of a model indexed by type."""
+
+    def __init__(self, model: dict[str, Any]) -> None:
+        self.classes: dict[str, str] = {}
+        self.duplicates: list[str] = []
+        for section, class_name in SECTIONS.items():
+            for item in model[section]:
+                self.register(item["id"], class_name)
+        self.register(model["smartContract"]["id"], "SmartContract")
+        self.register(model["ercStandard"]["id"], "ERCStandard")
+        self.forward: dict[tuple[str, str], set[str]] = {}
+        self.backward: dict[tuple[str, str], list[str]] = {}
+        for relation in model["relations"]:
+            self.forward.setdefault((relation["type"], relation["from"]), set()).add(relation["to"])
+            self.backward.setdefault((relation["type"], relation["to"]), []).append(relation["from"])
+
+    def register(self, identifier: str, class_name: str) -> None:
+        if identifier in self.classes:
+            self.duplicates.append(identifier)
+        self.classes[identifier] = class_name
+
+    def targets(self, relation_type: str, source: str, class_name: str) -> set[str]:
+        return {t for t in self.forward.get((relation_type, source), set()) if self.classes.get(t) == class_name}
+
+    def sources(self, relation_type: str, target: str, class_name: str) -> list[str]:
+        return [s for s in self.backward.get((relation_type, target), []) if self.classes.get(s) == class_name]
+
+
+def structural_violations(model: dict[str, Any]) -> list[tuple[str, str]]:
+    graph = Graph(model)
+    found: list[tuple[str, str]] = []
+
+    def require(condition: Any, constraint: str, message: str) -> None:
+        if not condition:
+            found.append((constraint, message))
+
+    contract = model["smartContract"]["id"]
+    require(graph.targets("exposes", contract, "EntryPoint"), "C01", "The contract exposes no entry point.")
+    for entry in model["entryPoints"]:
+        require(len(graph.sources("exposes", entry["id"], "SmartContract")) == 1, "C02", f"{entry['id']} must be exposed exactly once.")
+    for threat in model["threats"]:
+        identifier = threat["id"]
+        targets = graph.targets("targets", identifier, "Asset")
+        violated = graph.targets("violates", identifier, "SecurityProperty")
+        objectives = graph.targets("validatedBy", identifier, "TestObjective")
+        require(graph.sources("mayTrigger", identifier, "EntryPoint"), "C03", f"{identifier} is triggered by no entry point.")
+        require(graph.targets("performedBy", identifier, "Actor"), "C04", f"{identifier} has no actor.")
+        require(targets, "C05", f"{identifier} targets no asset.")
+        require(len(graph.targets("exploits", identifier, "Vulnerability")) == 1, "C06", f"{identifier} must exploit exactly one vulnerability.")
+        require(graph.targets("mitigatedBy", identifier, "Countermeasure"), "C07", f"{identifier} has no countermeasure.")
+        require(violated, "C08", f"{identifier} violates no security property.")
+        require(objectives, "C09", f"{identifier} has no test objective.")
+        for objective in sorted(objectives):
+            verified = graph.targets("verifies", objective, "SecurityProperty")
+            require(verified & violated, "C12", f"{objective} verifies no property violated by {identifier}.")
+        protected = set().union(*(graph.targets("protects", p, "Asset") for p in violated)) if violated else set()
+        require(not violated or not targets or protected & targets, "C14", f"No property violated by {identifier} protects its targets.")
+    for actor in model["actors"]:
+        require(len(graph.targets("has", actor["id"], "TrustLevel")) == 1, "C10", f"{actor['id']} must have exactly one trust level.")
+    for objective in model["testObjectives"]:
+        require(graph.targets("verifies", objective["id"], "SecurityProperty"), "C11", f"{objective['id']} verifies no property.")
+    for prop in model["securityProperties"]:
+        require(graph.targets("protects", prop["id"], "Asset"), "C13", f"{prop['id']} protects no asset.")
+    for relation in model["relations"]:
+        ends = (graph.classes.get(relation["from"], "unknown"), graph.classes.get(relation["to"], "unknown"))
+        require(
+            ends in RELATION_TYPES.get(relation["type"], set()),
+            "C15", f"{relation['type']}({relation['from']}, {relation['to']}) connects {ends[0]} to {ends[1]}.",
+        )
+    for identifier in graph.duplicates:
+        found.append(("C16", f"Identifier {identifier} is used more than once."))
+    return found
+
+
+def grounding_violations(model: dict[str, Any], context: dict[str, Any] | None, require_sources: bool) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    if context:
+        actual = {function["signature"] for function in context["functions"]}
+        declared = {entry["functionName"] for entry in model["entryPoints"]}
+        found += [("C17", f"{name} is not a function of the contract.") for name in sorted(declared - actual)]
+        found += [("C18", f"Function {name} is missing from the entry points.") for name in sorted(actual - declared)]
+        standard = context.get("ercStandard", "UNKNOWN")
+        if model["ercStandard"]["name"] != standard:
+            found.append(("C19", f"Model standard {model['ercStandard']['name']} differs from {standard}."))
+    documents = load_documents()
+    for section in SECTIONS:
+        for item in model[section]:
+            sources = item.get("knowledgeSources", [])
+            for source in sources:
+                if source["documentId"] not in documents:
+                    found.append(("C20", f"{item['id']} cites unknown document {source['documentId']}."))
+                elif source.get("quote") and not quote_is_verbatim(source["documentId"], source["quote"]):
+                    found.append(("C21", f"{item['id']} quotes text absent from {source['documentId']}."))
+            if require_sources and section in {"threats", "vulnerabilities"} and not sources:
+                found.append(("C23", f"{item['id']} cites no source."))
+    known = known_identifiers()
+    for vulnerability in model["vulnerabilities"]:
+        for field in ("CWE", "SWC", "OWASP"):
+            value = vulnerability.get(field, "N/A")
+            if value != "N/A" and value not in known[field]:
+                found.append(("C22", f"{vulnerability['id']} uses unknown identifier {value}."))
+    return found
+
+
+def entry_point_coverage(model: dict[str, Any]) -> dict[str, Any]:
+    state_changing = {e["id"]: e["functionName"] for e in model["entryPoints"] if e.get("stateMutability") not in {"view", "pure"}}
+    covered = {r["from"] for r in model["relations"] if r["type"] == "mayTrigger"}
     return {
-        relation.get("to", "")
-        for relation in model.get("relations", [])
-        if relation.get("type") == relation_type and relation.get("from") == threat_id
+        "stateChanging": len(state_changing),
+        "covered": len(set(state_changing) & covered),
+        "uncovered": sorted(name for key, name in state_changing.items() if key not in covered),
     }
 
 
-def check_schema(model: dict[str, Any]) -> tuple[bool, list[str]]:
-    try:
-        validate_etm_instance(model)
-    except Exception as exc:
-        return False, [str(exc)]
-    return True, []
-
-
-def check_standard_match(model: dict[str, Any], context: dict[str, Any] | None) -> tuple[bool, str | None]:
-    if not context:
-        return True, None
-    expected = normalize_erc_id(context.get("ercStandard"))
-    actual = normalize_erc_id(model.get("ercStandard", {}).get("name"))
-    if expected == actual:
-        return True, None
-    return False, f"Standard mismatch: context={expected}, model={actual}"
-
-
-def check_duplicate_ids(ids: dict[str, set[str]], model: dict[str, Any]) -> list[str]:
-    issues: list[str] = []
-    seen: dict[str, str] = {}
-    for section in ID_SECTIONS:
-        for item in model.get(section, []):
-            item_id = item.get("id")
-            if not item_id:
-                continue
-            if item_id in seen:
-                issues.append(f"Duplicate id {item_id!r} in {seen[item_id]} and {section}.")
-            seen[item_id] = section
-    return issues
-
-
-def check_relations(model: dict[str, Any], ids: dict[str, set[str]]) -> list[str]:
-    issues: list[str] = []
-    for index, relation in enumerate(model.get("relations", []), start=1):
-        relation_type = relation.get("type", "")
-        source = relation.get("from", "")
-        target = relation.get("to", "")
-        if source not in ids["all"]:
-            issues.append(f"Relation {index} has unknown source id {source!r}.")
-        if target not in ids["all"]:
-            issues.append(f"Relation {index} has unknown target id {target!r}.")
-        expected_section = RELATION_REQUIREMENTS.get(relation_type)
-        if expected_section and target not in ids[expected_section]:
-            issues.append(
-                f"Relation {index} type {relation_type!r} points to {target!r}, "
-                f"not a member of {expected_section}."
-            )
-    return issues
-
-
-def check_threat_coverage(model: dict[str, Any], ids: dict[str, set[str]]) -> tuple[list[str], dict[str, list[str]]]:
-    issues: list[str] = []
-    missing: dict[str, list[str]] = {relation_type: [] for relation_type in RELATION_REQUIREMENTS}
-    for threat in model.get("threats", []):
-        threat_id = threat.get("id", "")
-        if not threat_id:
-            continue
-        for relation_type, target_section in RELATION_REQUIREMENTS.items():
-            targets = relation_targets(model, relation_type, threat_id)
-            valid_targets = targets & ids[target_section]
-            if not valid_targets:
-                missing[relation_type].append(threat_id)
-                issues.append(f"Threat {threat_id} has no valid {relation_type} relation.")
-    return issues, missing
-
-
-def check_knowledge_sources(model: dict[str, Any]) -> tuple[list[str], list[str]]:
-    issues: list[str] = []
-    warnings: list[str] = []
-    if not model.get("knowledgeSources"):
-        warnings.append("Model has no top-level knowledgeSources.")
-
-    for section in ["vulnerabilities", "threats", "countermeasures", "testObjectives"]:
-        for item in model.get(section, []):
-            if not item.get("knowledgeSources"):
-                warnings.append(f"{section}:{item.get('id', '<missing-id>')} has no knowledgeSources.")
-    return issues, warnings
-
-
-def coverage_counts(model: dict[str, Any]) -> dict[str, int]:
-    return {
-        "actors": len(model.get("actors", [])),
-        "trustLevels": len(model.get("trustLevels", [])),
-        "assets": len(model.get("assets", [])),
-        "entryPoints": len(model.get("entryPoints", [])),
-        "vulnerabilities": len(model.get("vulnerabilities", [])),
-        "threats": len(model.get("threats", [])),
-        "countermeasures": len(model.get("countermeasures", [])),
-        "securityProperties": len(model.get("securityProperties", [])),
-        "testObjectives": len(model.get("testObjectives", [])),
-        "relations": len(model.get("relations", [])),
-        "knowledgeSources": len(model.get("knowledgeSources", [])),
+def build_report(model: dict[str, Any], context: dict[str, Any] | None = None, require_sources: bool = True) -> dict[str, Any]:
+    errors = schema_errors(model)
+    violations: list[tuple[str, str]] = []
+    if not errors:
+        violations = structural_violations(model) + grounding_violations(model, context, require_sources)
+    report: dict[str, Any] = {
+        "schemaValid": not errors,
+        "consistent": not errors and not violations,
+        "schemaErrors": errors,
+        "violations": [{"constraint": c, "message": m} for c, m in violations],
+        "violationsByConstraint": dict(sorted(Counter(c for c, _ in violations).items())),
     }
-
-
-def swc_summary(model: dict[str, Any]) -> dict[str, Any]:
-    values = [item.get("SWC", "N/A") for item in model.get("vulnerabilities", [])]
-    na_count = sum(1 for value in values if not value or value == "N/A")
-    mapped = sorted({value for value in values if value and value != "N/A"})
-    return {"na_count": na_count, "mapped": mapped}
-
-
-def build_report(model: dict[str, Any], context: dict[str, Any] | None = None) -> dict[str, Any]:
-    schema_valid, schema_errors = check_schema(model)
-    ids = collect_ids(model)
-    standard_match, standard_issue = check_standard_match(model, context)
-
-    issues: list[str] = []
-    warnings: list[str] = []
-    issues.extend(schema_errors)
-    if standard_issue:
-        issues.append(standard_issue)
-    issues.extend(check_duplicate_ids(ids, model))
-    issues.extend(check_relations(model, ids))
-    threat_issues, missing_relations = check_threat_coverage(model, ids)
-    issues.extend(threat_issues)
-    knowledge_issues, knowledge_warnings = check_knowledge_sources(model)
-    issues.extend(knowledge_issues)
-    warnings.extend(knowledge_warnings)
-
-    swc = swc_summary(model)
-    if swc["na_count"]:
-        warnings.append(f"{swc['na_count']} vulnerabilities have SWC: N/A.")
-
-    return {
-        "schema_valid": schema_valid,
-        "consistent": schema_valid and standard_match and not issues,
-        "standard_match": standard_match,
-        "standard": {
-            "context": context.get("ercStandard") if context else None,
-            "model": model.get("ercStandard", {}).get("name"),
-        },
-        "coverage": coverage_counts(model),
-        "missing_relations": missing_relations,
-        "swc": swc,
-        "issues": issues,
-        "warnings": warnings,
-    }
+    if not errors:
+        report["counts"] = {section: len(model[section]) for section in [*SECTIONS, "relations"]}
+        report["relationTypes"] = dict(sorted(Counter(r["type"] for r in model["relations"]).items()))
+        report["threatStatus"] = dict(sorted(Counter(t["status"] for t in model["threats"]).items()))
+        report["entryPointCoverage"] = entry_point_coverage(model)
+        report["sourceOrigins"] = dict(
+            sorted(Counter(s.get("origin", "unknown") for t in model["threats"] for s in t.get("knowledgeSources", [])).items())
+        )
+    return report
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate ETM schema and consistency of a threat model.")
-    parser.add_argument("--model", required=True, type=Path, help="Path to an ETM threat model JSON file.")
-    parser.add_argument("--context", type=Path, help="Optional contract context JSON for standard matching.")
-    parser.add_argument("--output", type=Path, help="Optional path where the validation report is written.")
+    parser = argparse.ArgumentParser(description="Validate the schema and constraints of an ETM instance.")
+    parser.add_argument("--model", required=True, type=Path, help="ETM instance (JSON).")
+    parser.add_argument("--context", type=Path, help="Contract context used to check grounding.")
+    parser.add_argument("--output", type=Path, help="Where to write the report.")
+    parser.add_argument("--no-sources", action="store_true", help="Do not require knowledge sources (models without KB).")
     args = parser.parse_args()
-
-    model = load_json(args.model)
-    context = load_json(args.context) if args.context else None
-    report = build_report(model, context=context)
-
+    report = build_report(read_json(args.model), read_json(args.context) if args.context else None, not args.no_sources)
     if args.output:
         write_json(args.output, report)
-        print(f"Validation report written: {args.output}")
-    else:
-        print(json.dumps(report, indent=2))
-
+    print(f"consistent={report['consistent']} violations={report['violationsByConstraint']} schemaErrors={len(report['schemaErrors'])}")
     if not report["consistent"]:
         raise SystemExit(1)
 

@@ -6,12 +6,15 @@
   "events": [],
   "functions": [],
   "id": "ERC1328",
+  "requires": [],
+  "security_considerations": "URIs should be shared between user devices or applications and no sensitive data is shared within the URI that could compromise the communication or would allow control of the user's private keys.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1328",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1328.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1328.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This standard defines how the data to connect some application and a wallet can be encoded with a URI. This URI can then be shown either as a QR code or as a link.",
   "title": "WalletConnect URI Format"

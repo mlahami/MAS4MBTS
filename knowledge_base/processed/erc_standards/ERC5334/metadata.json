@@ -32,12 +32,18 @@
     }
   ],
   "id": "ERC5334",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "This EIP standard can completely protect the rights of the owner, the owner can change the NFT user and expires and level at any time.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5334",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5334.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5334.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "An [EIP-721](./eip-721.md) extension that adds an additional role (`user`) which can be granted to addresses, and a time where the role is automatically revoked (`expires`) and (`level`) . The `user` role represents permission to \"use\" the NFT, but not the ability to transfer it or set users.",
   "title": "EIP-721 User And Expires And Level Extension"

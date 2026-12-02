@@ -1,0 +1,60 @@
+{
+  "actor": "approved_delegate",
+  "applicable_to": [
+    "ERC-721"
+  ],
+  "assets": [
+    "token_approvals",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Clear the token approval in every transfer.",
+    "name": "Approval clearing"
+  },
+  "cwe": "CWE-862",
+  "description": "An approval survives a transfer and lets the former delegate take the NFT back.",
+  "evidence": [
+    {
+      "document": "erc:ERC721",
+      "quote": "At the time of any transfer, the approved address for that NFT (if any) is reset to none."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!clears_token_approval"
+    ]
+  ],
+  "id": "TP-NFT-03",
+  "mitigated_if": [
+    [
+      "clears_token_approval"
+    ]
+  ],
+  "name": "Reuse of a stale NFT approval",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "No approval granted by a former owner remains valid.",
+    "name": "Approval reset on transfer"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "A delegate approved by the former owner cannot move the NFT after a transfer.",
+    "name": "Reuse approval after transfer"
+  },
+  "trigger": {
+    "names": "^(transferFrom|safeTransferFrom)$",
+    "signals_all": [
+      "writes_token_ownership"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Approval not reset on transfer",
+    "severity": "Critical"
+  }
+}

@@ -68,12 +68,15 @@
     }
   ],
   "id": "ERC7947",
+  "requires": [],
+  "security_considerations": "There are several security concerns to point out: - It is up to a smart account developer to properly access control `addRecoveryProvider` and `removeRecoveryProvider` functions. - A smart account user may be \"phished\" to add a malicious recovery provider to their account. In that case, a recovery provider may gain full control over the account by accepting fake recovery proofs.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7947",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7947.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7947.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Introduce a universal account abstraction recovery mechanism `recoverAccess(subject, provider, proof)` along with recovery provider management functions for smart accounts to securely update their access subject.",
   "title": "Account Abstraction Recovery Interface"

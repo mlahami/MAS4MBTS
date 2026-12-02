@@ -47,12 +47,17 @@
     }
   ],
   "id": "ERC7561",
+  "requires": [
+    "ERC-721"
+  ],
+  "security_considerations": "It should be noted that this ERC is not backward compatible with [ERC-721](./eip-721.md), so there will be incompatibility with existing dapps.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7561",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7561.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7561.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC is a new NFT asset designed based on the user contract wallet (including account abstraction), and is forward compatible with [ERC-721](./eip-721.md). To keep NFT assets simple, this ERC removes the `approve`, `setApprovalForAll`, `getApproved`, `isApprovedForAll` and `safeTransferFrom` functions of ERC-721.",
   "title": "Simple NFT, Simplified ERC-721"

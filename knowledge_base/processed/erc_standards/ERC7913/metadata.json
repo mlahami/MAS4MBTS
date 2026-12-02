@@ -17,12 +17,15 @@
     }
   ],
   "id": "ERC7913",
+  "requires": [],
+  "security_considerations": "Signer may be used for anything from smart account session key (with a short lifetime of a few hours/days) to social recovery \"guardians\" that may only be used several years after they are setup. In order to ensure that these signers remain valid \"in perpetuity\", the verifier contract should be trustless. This means that the verifiers should not be upgradeable contracts. Verifiers should also not depend on any value that can be modified after deployment. In solidity terms, the `verify` function should be pure. Any parameters that are involved in signature verification should either be part of the key, or part of immutable code of the verifier. Using `immutable` variable (in solidity) would be safe. The stateless aspect of the verifier also ensure compliance (of the verifier) with [ERC-7562](./eip-7562.md) scope rules.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7913",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7913.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7913.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "Externally Owned Accounts (EOA) can sign messages with their associated private keys. Additionally [ERC-1271](./eip-1271.md) defines a method for signature verification by smart accounts such as multisig. In both cases the identity of the signer is an ethereum address. We propose a standard to extend this concept of signer description, and signature verification, to keys that do not have an ethereum identity of their own, in the sense that they don't have their own address to represent them. This new mechanism can be used to integrate new signers such as non-ethereum cryptographic curves, hardware devices, or even email addresses. This is particularly relevant when dealing with things like social-recovery of smart accounts.",
   "title": "Signature Verifiers"

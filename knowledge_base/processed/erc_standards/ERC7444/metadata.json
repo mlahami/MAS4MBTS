@@ -27,12 +27,17 @@
     }
   ],
   "id": "ERC7444",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "### Extendable Time Locks Users or developers should be aware of potential extendable timelocks, where the returned timestamp can be modified through protocols. Users or protocols should check the timestamp carefully before trading or lending with others.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7444",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7444.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7444.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This EIP defines a standardized method to communicate the date on which a time-locked system will become unlocked. This allows for the determination of maturities for a wide variety of asset classes and increases the ease with which these assets may be valued.",
   "title": "Time Locks Maturity"

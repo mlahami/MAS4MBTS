@@ -36,12 +36,17 @@
     }
   ],
   "id": "ERC5437",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "Implementors should properly follow security practices required by the encryption scheme to ensure the security of the chosen communication channel. Some best practices are as follows: 1. Keep security contact information up-to-date; 2. Rotate encryption keys in the period recommended by best practice; 3. Regularly monitor the channel to receive notices in a timely manner.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5437",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5437.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5437.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "An interface for security notice using asymmetric encryption. The interface exposes an asymmetric encryption key and a destination of delivery.",
   "title": "Security Contact Interface"

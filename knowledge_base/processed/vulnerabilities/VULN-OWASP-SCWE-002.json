@@ -8,7 +8,7 @@
   "remediation": "- **Refactor and simplify the code**: Break down complex functions into smaller, easier-to-understand components. - **Limit inheritance depth**: Use inheritance judiciously and prefer composition over deep inheritance chains. - **Use clear and descriptive names**: Functions, variables, and events should have self-explanatory names that indicate their purpose. - **Avoid redundant logic**: Consolidate repeated logic into reusable functions or libraries. - **Ensure modularity**: Split the contract into manageable modules that focus on specific tasks, improving readability and maintainability.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-002.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-002.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

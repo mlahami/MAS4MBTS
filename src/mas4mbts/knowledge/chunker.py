@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from src.mas4mbts.knowledge.paths import INDEX_DIR
+from src.mas4mbts.knowledge.paths import INDEX_DIR, relative_path
 from src.mas4mbts.utils.json_io import write_json, write_jsonl
 
 
@@ -107,8 +107,8 @@ def build_chunks(max_tokens: int = 180, overlap_tokens: int = 35) -> dict[str, A
     manifest_path = INDEX_DIR / "chunk_manifest.json"
     manifest = {
         "index_type": "deterministic_chunks_jsonl",
-        "source_documents_path": str(INDEX_DIR / "documents.jsonl"),
-        "chunks_path": str(INDEX_DIR / "chunks.jsonl"),
+        "source_documents_path": relative_path(INDEX_DIR / "documents.jsonl"),
+        "chunks_path": relative_path(INDEX_DIR / "chunks.jsonl"),
         "document_count": len(documents),
         "chunk_count": len(chunks),
         "max_tokens": max_tokens,

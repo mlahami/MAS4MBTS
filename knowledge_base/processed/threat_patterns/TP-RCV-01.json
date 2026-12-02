@@ -1,0 +1,70 @@
+{
+  "actor": "malicious_contract",
+  "applicable_to": [
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "ownership",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Finalize state before the hook, or use a reentrancy guard.",
+    "name": "Effects before callback"
+  },
+  "cwe": "CWE-841",
+  "description": "The receiver hook re-enters the contract before the transfer is final.",
+  "evidence": [
+    {
+      "document": "erc:ERC1155",
+      "quote": "The balances for the transfer MUST have been updated before the `ERC1155TokenReceiver` hook is called on a recipient contract."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-138"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-107"
+    }
+  ],
+  "exposed_if": [
+    [
+      "state_write_after_external_call",
+      "!reentrancy_guard"
+    ]
+  ],
+  "id": "TP-RCV-01",
+  "mitigated_if": [
+    [
+      "reentrancy_guard"
+    ],
+    [
+      "!state_write_after_external_call"
+    ]
+  ],
+  "name": "Reentrancy through receiver callback",
+  "owasp": "SCWE-138",
+  "security_property": {
+    "description": "Receivers never observe or exploit an intermediate state.",
+    "name": "Callback safety"
+  },
+  "stride": "Tampering",
+  "swc": "SWC-107",
+  "test_objective": {
+    "expected": "A re-entering receiver cannot obtain additional tokens.",
+    "name": "Re-enter from receiver hook"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "receiver_hook_call"
+    ]
+  },
+  "vulnerability": {
+    "category": "External call",
+    "name": "State update after receiver callback",
+    "severity": "High"
+  }
+}

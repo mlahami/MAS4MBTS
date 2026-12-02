@@ -8,7 +8,7 @@
   "remediation": "- **Validate minimum gas limit:** Decode LayerZero adapter parameters and enforce a protocol-defined minimum gas limit per message type. - **Use safe defaults:** Provide default adapter params with adequate gas and reject user-supplied values below the threshold. - **Granular minima:** If different message types have varying complexity, define per-endpoint or per-function minimum gas values. - **Robust failure handling:** Implement operational procedures and tooling to safely retry or clear failed payloads without compromising security.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-BRIDGE\\SCWE-094.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-BRIDGE/SCWE-094.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

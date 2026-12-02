@@ -78,12 +78,17 @@
     }
   ],
   "id": "ERC7992",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "### Security <!-- Editor's Note: any requirements (defined with UPPERCASE keywords) should go in the specification section, but they should be discussed here in more detail. --> - Replay Attacks: Inputs must embed a nonce/salt where uniqueness matters. Contracts may also track consumed `inferenceIds`. - Model Commitment Drift: Updating commitments can invalidate proofs; consumers should pin specific `modelId` + `commitment` hashes or check deprecated. - Hash Domain Separation: Use distinct prefixes (e.g., \"ZKML_MODEL_V1\") to avoid collisions across contexts. - Output Ambiguity: Contracts must validate or commit to output schemas to avoid maliciously crafted bytes. - DoS via Heavy Verification: Consider off-chain verification with on-chain succinct attestations, or batching/aggregation. ### Gas - Proof verification can dominate gas costs; splitting verification-only calls from storage writes lets integrators choose. - Events are cheaper than persistent storage for audit trails.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7992",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7992.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7992.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC standardizes how smart contracts reference machine-learning (ML) models and accept zero-knowledge attestations of their inferences. It defines a registry that issues a `modelId` for a `ModelCommitment`, hashes of the model\u2019s weights/architecture, proving circuit/AIR, and verifying key, along with a `proofSystemId` for the proving system, and exposes discoverability via [ERC-165](./eip-165.md). A verifier interface provides `verifyInference(modelId, inputCommitment, output, proof)`: it retrieves the model commitment, dispatches verification to the declared proof system, and reverts on any mismatch or invalid proof; success implies validity and emits `InferenceVerified`. Inputs are bound by domain-separated commitments (nonceable for replay protection), outputs are ABI-encoded bytes",
   "title": "Verifiable ML Model Inference (ZKML)"

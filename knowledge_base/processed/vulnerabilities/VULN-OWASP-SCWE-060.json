@@ -8,7 +8,7 @@
   "remediation": "To mitigate this vulnerability, always specify a fixed compiler version in the contract to avoid using floating pragmas. This ensures that the contract is compiled using a known and tested version of the compiler, preventing unexpected behavior from new, untested releases.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-060.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-060.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

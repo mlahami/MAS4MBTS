@@ -8,7 +8,7 @@
   "remediation": "- Avoid relying on specific basefee values; parameterize and allow updates via governance with delays. - Use robust gas estimation and caps on external calls; avoid refund-dependent logic. - Simulate on mainnet forks with varying basefee to validate liveness.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-BLOCK\\SCWE-127.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-BLOCK/SCWE-127.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

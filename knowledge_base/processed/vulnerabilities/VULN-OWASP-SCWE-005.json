@@ -8,7 +8,7 @@
   "remediation": "- **Access Control:** Ensure only trusted parties (e.g., contract owners, multisig wallets) can perform upgrades. - **Timelock Mechanism:** Implement a timelock to delay upgrades and provide transparency. - **Transparent Proxy Pattern:** Use patterns that prevent unauthorized contract logic changes, such as the Transparent Proxy Pattern. - **Audit Proxy Logic Regularly:** Conduct regular audits to ensure that the upgrade mechanism is secure and follows best practices.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-005.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-005.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

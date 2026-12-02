@@ -46,12 +46,17 @@
     }
   ],
   "id": "ERC7988",
+  "requires": [
+    "ERC-7702"
+  ],
+  "security_considerations": "| Threat | Mitigation | | ---------------------------- | ------------------------------------------------------------------------------------------------- | | Same\u2011chain replay | Global `metaNonce` | | Cross\u2011chain replay | Chain\u2011bound domain separator | | Fee grief / over\u2011charge | Fee is part of signed data; front\u2011running risk sits with relayer | | Batch gas grief | Optional Policy can reject oversized batches | | `ERC20` non\u2011standard returns | OpenZeppelin `SafeERC20` transfer check | | Re\u2011entrancy | `nonReentrant` guard; state mutated only before external calls (nonce++) and after (fee transfer) | | Malicious Module | Core logic immutable; swapping modules needs an owner\u2011signed tx |",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7988",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7988.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7988.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Minimal Avatar Smart Wallet (MASW) is an immutable delegate\u2011wallet that any EOA can designate via [EIP\u20117702](./eip-7702) (txType `0x04`). Once designated, the wallet's code remains active for every subsequent transaction until the owner sends a new `0x04` to clear or replace it. During each delegated call the EOA is the avatar and MASW's code executes as the delegate at the same address, enabling atomic batched calls ([EIP\u2011712](./eip-712) signed) and optional sponsor gas reimbursement in ETH or [ERC\u201120](./eip-20). The contract offers one primary function, `executeBatch`, plus two plug\u2011in hooks: a Policy Module for pre/post guards and a Recovery Module for alternate signature validation. Replay attacks are prevented by a global metaNonce, an expiry, and a chain\u2011bound `EIP\u2011712` domain separa",
   "title": "Minimal Avatar Smart Wallet (MASW)"

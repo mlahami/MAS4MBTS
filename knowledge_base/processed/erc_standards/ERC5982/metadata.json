@@ -103,12 +103,18 @@
     }
   ],
   "id": "ERC5982",
+  "requires": [
+    "ERC-165",
+    "ERC-5750"
+  ],
+  "security_considerations": "Needs discussion.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5982",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5982.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5982.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "This EIP defines an interface for role-based access control for smart contracts. Roles are defined as `byte32`. The interface specifies how to read, grant, create, and destroy roles. It specifies the meaning of role power in terms of the ability to call a given method identified by a `bytes4` method selector. It also specifies how metadata of roles are represented.",
   "title": "Role-based Access Control"

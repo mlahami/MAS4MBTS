@@ -1,0 +1,66 @@
+{
+  "actor": "approved_delegate",
+  "applicable_to": [
+    "ERC-20"
+  ],
+  "assets": [
+    "allowances",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Decrease the allowance in the same transaction as the transfer.",
+    "name": "Allowance decrease"
+  },
+  "cwe": "CWE-682",
+  "description": "The allowance is verified but not decreased, so the spender can use it repeatedly.",
+  "evidence": [
+    {
+      "document": "erc:ERC20",
+      "quote": "Returns the amount which `_spender` is still allowed to withdraw from `_owner`."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SC02"
+    },
+    {
+      "document": "vulnerability:VULN-ACCOUNTING-001"
+    }
+  ],
+  "exposed_if": [
+    [
+      "sender_quantity_check",
+      "!consumes_allowance",
+      "!caller_authorized"
+    ]
+  ],
+  "id": "TP-ERC20-03",
+  "mitigated_if": [
+    [
+      "consumes_allowance"
+    ]
+  ],
+  "name": "Reuse of an allowance",
+  "owasp": "SC02",
+  "security_property": {
+    "description": "Each delegated transfer decreases the remaining allowance.",
+    "name": "Allowance consumption"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "A second transferFrom beyond the remaining allowance reverts.",
+    "name": "Spend an allowance twice"
+  },
+  "trigger": {
+    "names": "^(transferFrom|burnFrom)$",
+    "signals_all": [
+      "debits_arbitrary_account",
+      "!external_token_transfer"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Allowance not consumed",
+    "severity": "Critical"
+  }
+}

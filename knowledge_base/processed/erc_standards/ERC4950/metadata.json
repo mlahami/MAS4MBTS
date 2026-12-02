@@ -17,12 +17,19 @@
     }
   ],
   "id": "ERC4950",
+  "requires": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "security_considerations": "There are no security considerations.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-4950",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-4950.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-4950.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This EIP defines an interface for delegating control of a smart contract wallet to pairs of users using entangled [ERC-721](./eip-721.md) non-fungible tokens.",
   "title": "Entangled Tokens"

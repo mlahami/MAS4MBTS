@@ -1,0 +1,60 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-1155"
+  ],
+  "assets": [
+    "balances",
+    "operator_approvals"
+  ],
+  "countermeasure": {
+    "description": "Require the caller to be the holder or an approved operator.",
+    "name": "Holder or operator check"
+  },
+  "cwe": "CWE-862",
+  "description": "A caller moves the balances of a holder without being the holder or an operator.",
+  "evidence": [
+    {
+      "document": "erc:ERC1155",
+      "quote": "The `_operator` argument MUST be the address of an account/contract that is approved to make the transfer"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_debit"
+    ]
+  ],
+  "id": "TP-MT-01",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Unauthorized multi-token transfer",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Only the holder or an operator moves balances.",
+    "name": "Multi-token transfer authorization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Transfers by callers without holder or operator status revert.",
+    "name": "Reject unauthorized multi-token transfer"
+  },
+  "trigger": {
+    "names": "^safe(Batch)?TransferFrom$",
+    "signals_all": [
+      "debits_arbitrary_account"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing multi-token transfer authorization",
+    "severity": "Critical"
+  }
+}

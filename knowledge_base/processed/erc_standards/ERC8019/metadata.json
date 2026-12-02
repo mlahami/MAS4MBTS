@@ -12,12 +12,17 @@
     }
   ],
   "id": "ERC8019",
+  "requires": [
+    "ERC-4361"
+  ],
+  "security_considerations": "It\u2019s recommended for Auto login to be OFF by default on wallets\u2019 UIs so that users can explicitly toggle ON for websites they trust. Managing policies it out of scope of this ERC, as most wallets already manage trusted app lists - however, the recommended best practice is to: Include a default list of policies for popular apps Auto-create policies for other apps if the user consents to it Standard SIWE checks (fresh nonce, correct domain binding, time validity) should still be enforced. `uriPrefix` should be kept specific (e.g., `/login`) to avoid over-broad matches. It's recommended to include a top-level setting in each wallet that can disable this ERC. Always match `M.domain` against the top-level origin of each app, to avoid auto-login working in iframes that are included in a malicious top-level origin.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8019",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8019.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8019.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "Defines a wallet-local allowlist for automatic signing of [ERC-4361](./eip-4361.md) messages when simple, deterministic match rules succeed. Policies are created and managed only by the wallet/user.",
   "title": "Minimal Wallet-Managed Auto-Login for SIWE"

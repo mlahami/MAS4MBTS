@@ -1,0 +1,55 @@
+{
+  "actor": "administrator",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "access_control"
+  ],
+  "countermeasure": {
+    "description": "Require the pending owner to accept the transfer.",
+    "name": "Two-step ownership transfer"
+  },
+  "cwe": "CWE-670",
+  "description": "Ownership is transferred in one step to a wrong or uncontrolled address.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-139"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!contract:two_step_ownership"
+    ]
+  ],
+  "id": "TP-GEN-06",
+  "mitigated_if": [
+    [
+      "contract:two_step_ownership"
+    ]
+  ],
+  "name": "Loss of administrative control by single-step transfer",
+  "owasp": "SCWE-139",
+  "security_property": {
+    "description": "Ownership only moves to an account that can exercise it.",
+    "name": "Ownership continuity"
+  },
+  "stride": "Denial of Service",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Ownership does not change until the new owner accepts it.",
+    "name": "Confirm ownership acceptance"
+  },
+  "trigger": {
+    "names": "^(transferOwnership|setOwner|changeOwner)$",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Single-step ownership transfer",
+    "severity": "Low"
+  }
+}
