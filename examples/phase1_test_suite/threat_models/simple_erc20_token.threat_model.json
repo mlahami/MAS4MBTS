@@ -446,25 +446,22 @@
     }
   ],
   "ercStandard": {
-    "description": "This standard defines a new way to interact with a token contract while remaining backward compatible with [ERC-20]. It defines advanced features to interact with tokens. Namely, *operators* to send tokens on behalf of another address&mdash;contract or regular account&mdash;and send/receive *hooks* to offer token holders more control over their tokens. It takes advantage of [ERC-1820] to find out whether and where to notify contracts and regular addresses when they receive tokens as well as to allow compatibility with already-deployed contracts.",
-    "id": "ERC777",
-    "name": "ERC-777",
-    "version": "EIP-777"
+    "description": "The following standard allows for the implementation of a standard API for tokens within smart contracts. This standard provides basic functionality to transfer tokens, as well as allow tokens to be approved so they can be spent by another on-chain third party.",
+    "id": "ERC20",
+    "name": "ERC-20",
+    "version": "EIP-20"
   },
   "generation": {
     "analysisMethod": "solc-ast",
     "consideredStandards": [
-      "ERC-777",
-      "ERC-20",
-      "ERC-1820",
-      "ERC-165"
+      "ERC-20"
     ],
     "mode": "knowledge",
     "warnings": []
   },
   "relations": [
     {
-      "from": "ERC777",
+      "from": "ERC20",
       "to": "SC1",
       "type": "defines"
     },

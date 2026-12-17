@@ -12,7 +12,6 @@
   "ercStandard": "ERC-4626",
   "ercStandards": [
     "ERC-4626",
-    "ERC-777",
     "ERC-20"
   ],
   "functions": [

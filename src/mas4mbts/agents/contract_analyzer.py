@@ -95,11 +95,9 @@ STANDARD_SIGNATURES = {
         "previewRedeem",
         "redeem",
     },
+    # Only functions that ERC-20 does not define: name, symbol, totalSupply and
+    # balanceOf would otherwise make every ERC-20 token look like an ERC-777 one.
     "ERC-777": {
-        "name",
-        "symbol",
-        "totalSupply",
-        "balanceOf",
         "granularity",
         "defaultOperators",
         "isOperatorFor",
