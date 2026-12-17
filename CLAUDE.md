@@ -81,7 +81,7 @@ Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues
 - [x] 21 tests automatisés, dont 14 mutants (vérifié le 2026-12-17 : OK)
 - [x] Suite d'exemples (4 contrats OZ v5), toutes contraintes respectées
 - [x] Essai de bout en bout `llm` et `llm+rag` sur le contrat ERC-20 (`outputs/llm_smoke/`)
-- [ ] Pousser la branche `phase1-step-a` (pas de branche distante) et la fusionner dans `main`
+- [~] Pousser la branche `phase1-step-a` (poussée le 2026-12-17) et la fusionner dans `main` (PR à ouvrir)
 
 Points à clarifier :
 - [ ] Statut des artefacts `operator_token_777` : contexte et modèle ignorés par git, pas de `.sol` (ERC-777 absent d'OZ v5). Garder comme exemple de repli ou supprimer ?
@@ -140,7 +140,7 @@ Points à clarifier :
 
 ### Prochaines actions (dans l'ordre)
 
-1. Pousser et fusionner `phase1-step-a`.
+1. Ouvrir la PR `phase1-step-a` → `main` et la fusionner.
 2. Trancher les trois points à clarifier du jalon A.
 3. Démarrer B : sélection des contrats et guide d'annotation.
 4. En parallèle : réécrire la section approche (E), qui ne dépend pas des résultats.
@@ -151,7 +151,7 @@ Points à clarifier :
 
 Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
 
-- **2026-12-17** — Revue de l'état du projet, création de ce fichier. 21 tests OK. Outil phase 1 complet ; évaluation non commencée.
+- **2026-12-17** — Revue de l'état du projet, création de ce fichier. 21 tests OK. Outil phase 1 complet ; évaluation non commencée. Branche `phase1-step-a` poussée sur GitHub.
 - **2026-12-03** — Décision : article 1 limité aux variantes `llm` et `llm+rag` (quota Groq). Synthèse HDR rédigée.
 - **2026-12-02** — Essais `llm` et `llm+rag` sur le contrat ERC-20.
 - **2026-07-22** — État de l'art (menaces blockchain, ontologies et métamodèles) rédigé.
