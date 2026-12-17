@@ -26,12 +26,15 @@
     }
   ],
   "id": "ERC5247",
+  "requires": [],
+  "security_considerations": "Needs discussion.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5247",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5247.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5247.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "This EIP presents an interface for \"smart contract executable proposals\": proposals that are submitted to, recorded on, and possibly executed on-chain. Such proposals include a series of information about function calls including the target contract address, ether value to be transmitted, gas limits and calldatas.",
   "title": "Smart Contract Executable Proposal Interface"

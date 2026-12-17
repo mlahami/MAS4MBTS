@@ -8,7 +8,7 @@
   "remediation": "- Follow the allowance reset pattern: set allowance to `0`, then set the new value. - Prefer `increaseAllowance`/`decreaseAllowance` or EIP-2612 `permit` with nonces. - For critical flows, pull tokens via `transferFrom` after verifying allowance updates.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-COMM\\SCWE-103.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-COMM/SCWE-103.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

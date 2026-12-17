@@ -71,12 +71,18 @@
     }
   ],
   "id": "ERC820",
+  "requires": [
+    "ERC-165",
+    "ERC-214"
+  ],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-820",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-820.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-820.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This standard defines a registry where smart contracts and regular accounts can publish which functionalities they implement---either directly or through a proxy contract. Anyone can query this registry to ask if a specific address implements a given interface and which smart contract handles its implementation. This registry MAY be deployed on any chain and shares the same address on all chains. Interfaces with zeroes (`0`) as the last 28 bytes are considered [ERC-165] interfaces, and this registry SHALL forward the call to the contract to see if it implements the interface. This contract also acts as an [ERC-165] cache to reduce gas consumption.",
   "title": "Pseudo-introspection Registry Contract"

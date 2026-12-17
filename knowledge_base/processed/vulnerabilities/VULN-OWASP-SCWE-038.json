@@ -8,7 +8,7 @@
   "remediation": "- **Restrict access:** Ensure only authorized addresses can call `selfdestruct`. Note: `selfdestruct` is deprecated per EIP-6049 (Solidity 0.8.24+); prefer migration patterns where possible. - **Implement circuit breakers:** Add mechanisms to halt operations in case of suspicious activity. - **Test thoroughly:** Conduct extensive testing to ensure `selfdestruct` is used securely.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-AUTH\\SCWE-038.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-AUTH/SCWE-038.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

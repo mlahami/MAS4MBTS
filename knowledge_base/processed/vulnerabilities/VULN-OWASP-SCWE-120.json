@@ -8,7 +8,7 @@
   "remediation": "- Verify `returndatasize` matches expected length before decoding. - Prefer high-level interfaces that perform ABI decoding checks. - Revert on unexpected return sizes and log anomalies.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-120.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-120.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

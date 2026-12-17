@@ -36,12 +36,17 @@
     }
   ],
   "id": "ERC5505",
+  "requires": [
+    "ERC-1155"
+  ],
+  "security_considerations": "The major security risks considered include - The execution of the forcedSale is only executed by the contract owner, after a governance proposal. If there is any governance attack, the forcedSale TWAP price might be manipulated on a specific timing. The governance structure for using this extension should consider adding a **council** to safeguard the fairness of the forcedSale. - Payment tokens are deposited into the contract account when forcedSale is executed. These tokens will then await the minority holders to withdraw on burning the NFT. There might be a potential security risk.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5505",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5505.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5505.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "To propose an extension of smart contract interfaces for asset-backed, fractionalized projects using the [EIP-1155](./eip-1155.md) standard such that total acquisition will become possible. This proposal focuses on physical asset, where total acquisition should be able to happen.",
   "title": "EIP-1155 asset backed NFT extension"

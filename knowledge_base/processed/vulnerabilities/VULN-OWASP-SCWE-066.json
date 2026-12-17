@@ -8,7 +8,7 @@
   "remediation": "- Ensure bitwise shifts do not exceed the size of the data type (e.g., shifting a `uint8` left by 8+ bits). - Validate input ranges before performing shifts to prevent overflow or precision loss. - Avoid unnecessary bitwise operations in financial calculations unless explicitly needed.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-066.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-066.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

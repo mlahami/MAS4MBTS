@@ -1,0 +1,62 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "metadata"
+  ],
+  "countermeasure": {
+    "description": "Restrict URI updates to a dedicated role, or freeze metadata.",
+    "name": "Access-controlled metadata setters"
+  },
+  "cwe": "CWE-862",
+  "description": "An unprivileged actor replaces the URI or metadata exposed for tokens.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    },
+    {
+      "document": "erc:ERC1155",
+      "quote": "MUST emit when the URI is updated for a token ID."
+    }
+  ],
+  "exposed_if": [
+    [
+      "no_caller_authorization",
+      "!signature_check",
+      "!tx_origin_auth"
+    ]
+  ],
+  "id": "TP-GEN-04",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Unauthorized metadata change",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Token metadata changes only through authorized actors.",
+    "name": "Metadata integrity"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "The metadata setter reverts for unprivileged callers.",
+    "name": "Reject unauthorized metadata change"
+  },
+  "trigger": {
+    "names": "^(set|update|change).*(uri|metadata)",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Unprotected metadata setter",
+    "severity": "Medium"
+  }
+}

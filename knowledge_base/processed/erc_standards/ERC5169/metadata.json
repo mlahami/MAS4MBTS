@@ -26,12 +26,21 @@
     }
   ],
   "id": "ERC5169",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-721",
+    "ERC-777",
+    "ERC-1155"
+  ],
+  "security_considerations": "**When a server is involved** When the client script does not purely rely on connection to a blockchain node, but also calls server APIs, the trustworthiness of the server API is called into question. This EIP does not provide any mechanism to assert the authenticity of the API access point. Instead, as long as the client script is trusted, it's assumed that it can call any server API in order to carry out token functions. This means the client script can mistrust a server API access point. **When the scriptURI doesn't contain integrity (hash) information** We separately authored `Authenticity for Client Script` EIP to guide on how to use digital signatures efficiently and concisely to ensure authenticity and integrity of scripts not stored at a URI which is a digest of the script itself.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5169",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5169.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5169.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP provides a contract interface adding a `scriptURI()` function for locating executable scripts associated with the token.",
   "title": "Client Script URI for Token Contracts"

@@ -50,12 +50,21 @@
     }
   ],
   "id": "ERC5851",
+  "requires": [
+    "ERC-721",
+    "ERC-1155",
+    "ERC-1167",
+    "ERC-1967",
+    "ERC-3475"
+  ],
+  "security_considerations": "1. Implementation of functional interfaces for creating KYC on SBT (i.e `changeStandardClaim()`, `certify()` and `revoke()`) are dependent on the admin role. Thus the developer must insure security of admin role and rotation of this role to the entity entrusted by the KYC attestation service provider and DeFI protocols that are using this attestation service.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5851",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5851.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5851.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This proposal introduces a method of certifying that a particular address meets a claim, and a method of verifying those certifications using on-chain metadata. Claims are assertions or statements made about a subject having certain properties that may be met conditions (for example: `age >= 18`), and are certified by issuers using a Soundbound Token (SBT).",
   "title": "On-Chain Verifiable Credentials"

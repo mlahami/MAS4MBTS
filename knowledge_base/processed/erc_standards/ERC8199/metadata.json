@@ -61,12 +61,19 @@
     }
   ],
   "id": "ERC8199",
+  "requires": [
+    "ERC-165",
+    "ERC-173",
+    "ERC-8023"
+  ],
+  "security_considerations": "1. `SandboxedSmartWallet` should impose signature replay attack protection for the invoke of `invokeAgentExec()` signature to make agentKey signature non-replayable. 2. Agents should be strictly restricted from calling the `SandboxedSmartWallet` outside the validity window of `validityTimestamp`. 3. `isAgentActive()` should only return `true` if `validityTimestamp` is within current `block.timestamp`. 4. It is highly recommended to add time-boxed signature for `invokeAgentExec()`. 5. For Checker\u2019s `termData` composition, it is recommended to perform whitelist-style enforcement compared to blacklist-style enforcement for stronger enforcement checks. 6. `executeFromOwner()` is recommended to be always open for Owner Wallet to perform execution. The standard however does not enforce a certain behavior on this. 7. `SandboxedSmartWallet` can optionally impose [ERC-173](./eip-173.md) or [ERC-8023](./eip-8023.md) based ownership mechanism for secure ownership management.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8199",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8199.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8199.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Automation through Agents in a wallet is widely being adopted, and many approaches have been discussed and proposed for secure delegation of access/assets to agents. Including session keys, Trusted Execution Environment (TEE) based policy engine, shared account key, in which some degree of trust and trade-offs exist. This standard outlines the smart wallet particularly useful for agents of high frequency trading entities to operate in a completely sandboxed(detached) environment, or any other wallets seeking for secure agentic operations, while still enabling the owner to have complete control over the sandboxed smart wallet. The sandbox is achieved through the complete detach of agent smart wallet from the owner wallet and only having the owner wallet persistent access to the agent smart",
   "title": "Sandboxed Smart Wallet"

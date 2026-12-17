@@ -32,12 +32,18 @@
     }
   ],
   "id": "ERC8000",
+  "requires": [
+    "ERC-1153",
+    "ERC-2771"
+  ],
+  "security_considerations": "- The `execute` function MUST implement reentracy control to avoid having a callback call overriding the sender's storage. - The `Operated` contract MUST interact with a trusted `Operator` contract.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8000",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8000.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8000.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard defines a contract interface that enables externally owned accounts (EOAs) to perform batch call executions via a standard Operator contract, without requiring them to delegate control or convert into smart contract accounts.",
   "title": "Operator contract for non delegated EOAs"

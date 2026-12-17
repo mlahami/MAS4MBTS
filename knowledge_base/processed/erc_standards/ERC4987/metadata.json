@@ -44,12 +44,20 @@
     }
   ],
   "id": "ERC4987",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "security_considerations": "Consumers of this standard should be cautious when using ownership information from unknown contracts. A bad actor could implement the interface, but report invalid or malicious information with the goal of manipulating a governance system, game, membership program, etc. Consumers should also verify the overall token balance and ownership of the holder contract as a sanity check.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-4987",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-4987.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-4987.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The proposed standard defines a lightweight interface to expose functional ownership and balances of held tokens. A held token is a token owned by a contract. This standard may be implemented by smart contracts which hold [EIP-20](./eip-20.md), [EIP-721](./eip-721.md), or [EIP-1155](./eip-1155.md) tokens and is intended to be consumed by both on-chain and off-chain systems that rely on ownership and balance verification.",
   "title": "Held token interface"

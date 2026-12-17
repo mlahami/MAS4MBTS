@@ -32,12 +32,18 @@
     }
   ],
   "id": "ERC8085",
+  "requires": [
+    "ERC-20",
+    "ERC-8086"
+  ],
+  "security_considerations": "### Critical: toPublic Conversion Mechanism **Attack Vector**: If the contract does not verify BURN_ADDRESS, an attacker can: 1. Hold Note A (100 privacy balance) 2. Call toPublic(50) with proof sending output to attacker's own privacy address 3. If contract skips BURN_ADDRESS check: - Attacker receives 50 public balance (converted from privacy mode) - Note B (50) sent to attacker's privacy address \u2190 Still spendable in privacy mode! - Note C (50 change) Result: 50 + 50 + 50 = 150 (created 50 out of thin air!) **Mitigation**: Implementations MUST ensure the converted value cannot be spent in privacy mode. For BURN_ADDRESS approach: // Example for implementations using unspendable public key require(isUnspendableAddress(recipientPublicKey), \"toPublic: output must be unspendable\"); This verification is critical\u2014failure to prevent double-spending across modes would allow minting tokens out of thin air. ### Double-Spending Prevention **Transparent Mode**: Standard [ERC-20](./eip-20) balance checking prevents double-spending. **Privacy Mode**: Nullifier uniqueness enforced on-chain: require(!nullifiers[nullifier], \"Nullifier already spent\"); nullifiers[nullifier] = true; Each commitment can only be spent once, as nullifiers are deterministically derived from commitments and private keys. ### Supply Inflation **Attack**: Malicious proof claiming incorrect values. **Mitigation**: ZK circuits enforce value conservation. Verifier contracts validate proofs on-chain before state changes. The invariant `totalSupply() == sum(balanceOf) + totalPrivacySupply()` must hold after every operation.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8085",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8085.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8085.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This EIP defines a **permissionless** interface for fungible tokens that operate in two modes: transparent mode (fully compatible with [ERC-20](./eip-20)) and privacy mode (using [ERC-8086](./eip-8086) privacy primitives). Token holders can convert balances between modes. The transparent mode uses account-based balances, while the privacy mode uses the standardized `IZRC20` interface from ERC-8086. Total supply is maintained as the sum of both modes. **Permissionless Nature**: Anyone can implement and deploy dual-mode tokens using this standard without intermediaries, governance approval, or restrictions.",
   "title": "Dual-Mode Fungible Tokens"

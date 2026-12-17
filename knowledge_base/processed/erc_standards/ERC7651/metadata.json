@@ -123,12 +123,19 @@
     }
   ],
   "id": "ERC7651",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "### Interface Misinterpretation This section is placeholder for further discussion surrounding the misidentification of [ERC-7651](./eip-7651.md) as being either ERC-20 or ERC-721. Namely, discussion surrounding potential security implications of interface misinterpretation need to be thoroughly considered. Needs discussion.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7651",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7651.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7651.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal introduces a standard for fractionally represented non-fungible tokens, allowing NFTs to be managed and owned fractionally within a single contract. This approach enables NFTs to coexist with an underlying fungible representation seamlessly, enhancing liquidity and access without dividing the NFT itself, or requiring an explicit conversion step. The standard includes mechanisms for both fractional and whole token transfers, approvals, and event emissions. This specification draws from design in both [ERC-721](./eip-721.md) and [ERC-20](./eip-20.md), but is not fully compatible with either standard.",
   "title": "Fractionally Represented Non-Fungible Token"

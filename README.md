@@ -1,112 +1,101 @@
 # MAS4MBTS
 
-Prototype for an agent-assisted Model-Based Security Testing workflow for ERC smart contracts.
+Prototype for knowledge-guided threat modeling of ERC smart contracts (Phase 1 of an agent-assisted Model-Based Security Testing workflow).
 
-The current focus is the reproducible knowledge chain required by the first internship topic: a RAG-based threat modeling agent for ERC smart contracts. The knowledge base is built first, then the threat modeling agent consumes it to generate ETM-compliant threat models.
+Given a Solidity contract, the agent produces an instance of the ERC Threat Metamodel (ETM): actors, trust levels, assets, entry points, threats, vulnerabilities, countermeasures, security properties, test objectives, and the 15 relations between them. Every threat is assessed per entry point as `exposed`, `mitigated` or `undetermined`, with code evidence (file and line) and knowledge base citations.
 
-## Current Scope
-
-- Reproducible ERC vulnerability knowledge base
-- Offline seed ingestion for ERC-20, ERC-721, ERC-1155, and ERC-4626
-- Local vulnerability and threat-pattern records with SWC/CWE/OWASP mappings
-- Auxiliary knowledge records for MITRE ATT&CK, DREAD, CVSS, and NIST SP 800-53
-- Deterministic JSONL retrieval index
-- RAG chunk index with traceable source metadata
-- Hybrid retrieval with BM25, deterministic dense hashing, and reciprocal-rank fusion
-- ETM JSON Schema for validating the generated structure
-- Initial ERC-20 threat model generation prototype
-
-## Project Layout
+## Pipeline
 
 ```text
-knowledge_base/                 Reproducible knowledge base
-knowledge_base/registry/        Source registry and ingestion status
-knowledge_base/seeds/           Curated offline seed records
-knowledge_base/processed/       Normalized records used by RAG
-knowledge_base/processed/auxiliary/
-                                Optional enrichment knowledge
-knowledge_base/index/           Deterministic JSONL retrieval index
-knowledge_base/index/chunks.jsonl
-                                Chunked RAG passages
-src/mas4mbts/knowledge/         Knowledge ingestion and retrieval tools
-src/mas4mbts/agents/            Agent implementation
-src/mas4mbts/schemas/           ETM JSON Schema
-examples/phase1_test_suite/     Example contracts, contexts, and threat models
+Solidity source
+  -> solc AST analysis (inheritance resolved, modifiers and internal calls inlined)
+  -> code signals per entry point (authorization, allowance use, external calls, state roles...)
+  -> knowledge base threat patterns (applicability + exposed/mitigated conditions + cited sources)
+  -> ETM instance
+  -> schema validation + 23 well-formedness and grounding constraints (schemas/etm_constraints.ocl)
 ```
 
-## Build Knowledge Base
+The generator contains no security knowledge: removing a pattern from the knowledge base removes the corresponding threat. State variables are bound to security roles (balances, allowances, ownership...) through the standard getters, independently of their names.
+
+Two independent generation modes exist:
+
+| Mode | Description |
+|---|---|
+| `knowledge` | Deterministic instantiation of the knowledge base patterns on the code signals. |
+| `llm` | LLM generation, in four ablation variants: `llm`, `llm+rag`, `llm+etm`, `llm+etm+rag`. The LLM receives the source code, never the output of the knowledge mode. Invalid ETM answers go through a repair loop and are reported, never silently completed. |
+
+## Requirements
+
+- Python 3.10, `pip install -r requirements.txt`
+- Node.js and `npm install` (solc-js and OpenZeppelin Contracts v5, used to compile the contracts)
+
+Contracts that need another compiler version can be analyzed with `--soljson path/to/soljson.js`. If compilation fails, a regular-expression fallback is used and the model is marked `regex-fallback`: threats are then only `undetermined`.
+
+## Usage
+
+```powershell
+python -m src.mas4mbts.agents.erc_threat_model_agent `
+  --solidity examples/phase1_test_suite/contracts/SimpleERC20Token.sol `
+  --output outputs/erc20.threat_model.json `
+  --report-output outputs/erc20.report.json
+```
+
+LLM mode (needs `GROQ_API_KEY` in `.env`; sends the contract source to the provider):
+
+```powershell
+python -m src.mas4mbts.agents.erc_threat_model_agent --solidity <file.sol> --mode llm --variant llm+etm+rag --output <out.json> --state-output <state.json>
+```
+
+Check an existing model:
+
+```powershell
+python -m src.mas4mbts.agents.etm_consistency_checker --model <model.json> --context <context.json>
+```
+
+Regenerate the example suite and run the tests:
+
+```powershell
+python -m tools.run_phase1_suite
+python -m unittest tests.test_phase1
+```
+
+## Knowledge base
 
 ```powershell
 python -m src.mas4mbts.knowledge.build_knowledge_base
 ```
 
-This command is offline and deterministic. It validates curated seed records, writes normalized records under `knowledge_base/processed/`, and builds `knowledge_base/index/documents.jsonl`.
-It also builds `knowledge_base/index/chunks.jsonl` for RAG retrieval.
+The build is offline: it normalizes the raw snapshot stored in `knowledge_base/raw/` (ERC specifications, SWC, OWASP SCWE and Top 10) and the curated seeds in `knowledge_base/seeds/`, then builds `knowledge_base/index/`. Paths stored in the index are repository-relative.
 
-To rebuild using curated seeds plus any collected raw ERC markdown files:
+| Layer | Content |
+|---|---|
+| ERC standards | 601 records; normative text (Specification) indexed separately for ERC-20, ERC-721, ERC-1155 and ERC-4626 |
+| Vulnerabilities | SWC (37), OWASP SCWE and Top 10 (166), curated (4) |
+| Threat patterns | 47 patterns (20 generic, 27 ERC-specific), each citing SWC/SCWE records and, when relevant, a verbatim quote of the ERC specification |
+| ETM vocabulary | Actors, trust levels and common assets (`seeds/etm/`) |
 
-```powershell
-python -m src.mas4mbts.knowledge.build_knowledge_base --include-raw-ercs --include-raw-swc --include-raw-owasp
-```
+Quotes are checked verbatim against the indexed sources, and every CWE, SWC and OWASP identifier of a pattern must occur in a cited record (`tests/test_phase1.py`).
 
-Query the local index:
-
-```powershell
-python -m src.mas4mbts.knowledge.retriever "ERC-20 approve allowance race condition" --erc ERC-20 -k 5
-```
-
-Query auxiliary knowledge:
+Hybrid retrieval combines BM25 and dense embeddings with reciprocal-rank fusion:
 
 ```powershell
-python -m src.mas4mbts.knowledge.retriever "DREAD CVSS threat prioritization smart contract" --kind auxiliary -k 5
+python -m src.mas4mbts.knowledge.hybrid_retriever "ERC-20 approve allowance race condition" --erc ERC-20 -k 5 --strategy hybrid
 ```
 
-Build only the chunk index from an existing `documents.jsonl`:
+The dense backend is `fastembed` (`BAAI/bge-small-en-v1.5`, local ONNX model, downloaded once and cached under `outputs/cache/`). `MAS4MBTS_EMBEDDINGS=hash` selects a lexical feature-hashing baseline. The first fastembed indexing of the 1,844 chunks takes several minutes on CPU.
 
-```powershell
-python -m src.mas4mbts.knowledge.chunker --max-tokens 180 --overlap-tokens 35
+## Limits
+
+The code analysis is a heuristic: it is path-insensitive apart from constant zero addresses and booleans, and it does not model storage written through inline assembly. A `mitigated` status means that the protective pattern was recognized in the code, not that it is proven correct. Patterns whose outcome cannot be decided statically (rounding, slippage, oracle use...) are always `undetermined`.
+
+## Project layout
+
+```text
+src/mas4mbts/agents/      analysis (solidity_walker, solidity_ast_analyzer), generation (etm_builder, threat_patterns, llm_threat_model_generator), validation (etm_consistency_checker), CLI (erc_threat_model_agent)
+src/mas4mbts/knowledge/   collection, normalization, indexing, retrieval
+src/mas4mbts/schemas/     ETM JSON Schema, ETM constraints (OCL), knowledge record schemas
+knowledge_base/           raw snapshot, seeds, processed records, index
+examples/phase1_test_suite/  contracts, contexts, threat models, validation reports
+tools/                    solc wrapper, suite runner
+tests/                    unit, mutation and constraint tests
 ```
-
-Query the hybrid RAG index:
-
-```powershell
-python -m src.mas4mbts.knowledge.hybrid_retriever "ERC-20 approve allowance race condition SWC-114" --erc ERC-20 -k 5
-```
-
-The current hybrid retriever combines BM25 sparse retrieval, deterministic local dense hashing, and reciprocal-rank fusion. The deterministic dense backend is an offline implementation for reproducible development; it can later be replaced by OpenAI, Mistral, sentence-transformers, FAISS, or ChromaDB embeddings without changing the agent interface.
-
-## Threat Model Prototype
-
-```powershell
-python -m src.mas4mbts.agents.erc_threat_model_agent `
-  --input examples/phase1_test_suite/contexts/simple_erc20_token.context.json `
-  --output examples/erc20_threat_model.generated.json
-```
-
-The command works without an API key by using a deterministic ERC-20 template. Later, the same agent can be connected to a LangChain chat model and vector retriever.
-
-## Optional Online Collection
-
-The reproducible pipeline does not require network access. Online collection is opt-in and writes raw snapshots under `knowledge_base/raw/`.
-
-```powershell
-python -m src.mas4mbts.knowledge.collect_online_sources --ercs 20,721,1155,4626 --snapshot-id kb_raw_erc_core_v0_1
-```
-
-Smoke-test online collection:
-
-```powershell
-python -m src.mas4mbts.knowledge.collect_online_sources --ercs 20 --include-owasp --limit 2 --snapshot-id kb_raw_smoke_test
-```
-
-Full ERC/SWC/OWASP collection:
-
-```powershell
-python -m src.mas4mbts.knowledge.collect_online_sources --all-ercs --all-swc --all-owasp --snapshot-id kb_raw_core_full_v0_1
-```
-
-Fetched files are raw source material stored under `knowledge_base/raw/`. The default offline build does not populate `raw/`; it uses curated seeds for reproducibility. Raw files should be normalized and validated before entering `knowledge_base/processed/`.
-
-## Research Positioning
-
-The ERC Threat Metamodel is OWASP-inspired: it adapts assets, entry points, trust levels, threats, vulnerabilities, mitigations, and validation objectives to ERC-based smart contracts. The generated threat model is an instance of this metamodel and can be used as input for attack-tree generation and security-test generation.

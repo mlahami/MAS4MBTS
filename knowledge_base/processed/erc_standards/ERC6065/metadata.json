@@ -52,12 +52,17 @@
     }
   ],
   "id": "ERC6065",
+  "requires": [
+    "ERC-721"
+  ],
+  "security_considerations": "The following are checks and recommendations for protocols integrating NFTs under this standard. These are of particular relevance to applications which lend against any asset utilizing this standard. Protocol integrators are recommended to check that the unique identifiers for the property and the hash of the operating agreement are immutable for the specific NFTs they wish to integrate. For correct implementation of this standard these values must be immutable to ensure legitimacy for future transferees. Protocol integrators are recommended to check the debtOf value for an accurate representation of the value of this token. Protocol integrators are recommended to check the foreclose status to ensure this token is still backed by the asset it was originally tied to. For extra risk mitigation protocol integrators can implement a time-delay before performing irreversible actions. This is to protect against potential asset freezes if a hacked NFT is deposited into the protocol. Asset freezes are non-mandatory and subject to the implementation of the asset Administrator.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6065",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6065.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6065.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "This proposal introduces an open structure for physical real estate and property to exist on the blockchain. This standard builds off of [ERC-721](./eip-721.md), adding important functionality necessary for representing real world assets such as real estate. The three objectives this standard aims to meet are: universal transferability of the NFT, private property rights attached to the NFT, and atomic transfer of property rights with the transfer of the NFT. The token contains a hash of the operating agreement detailing the NFT holder\u2019s legal right to the property, unique identifiers for the property, a debt value and foreclosure status, and a manager address.",
   "title": "Real Estate Token"

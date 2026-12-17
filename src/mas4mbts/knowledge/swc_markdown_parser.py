@@ -6,17 +6,19 @@ import re
 from pathlib import Path
 from typing import Any
 
+from src.mas4mbts.knowledge.paths import relative_path
+
 
 SWC_ID_RE = re.compile(r"(SWC-\d+)", re.IGNORECASE)
 CWE_RE = re.compile(r"CWE-(\d+):?\s*([^\]\n]+)?", re.IGNORECASE)
 
 
 def extract_section(markdown: str, heading: str) -> str:
-    pattern = re.compile(rf"^##\s+{re.escape(heading)}\s*$", re.IGNORECASE | re.MULTILINE)
+    pattern = re.compile(rf"^#{{1,2}}\s+{re.escape(heading)}\s*$", re.IGNORECASE | re.MULTILINE)
     match = pattern.search(markdown)
     if not match:
         return ""
-    next_heading = re.search(r"^##\s+", markdown[match.end() :], re.MULTILINE)
+    next_heading = re.search(r"^#{1,2}\s+", markdown[match.end() :], re.MULTILINE)
     if not next_heading:
         return markdown[match.end() :].strip()
     return markdown[match.end() : match.end() + next_heading.start()].strip()
@@ -60,7 +62,7 @@ def parse_swc_markdown(path: Path) -> dict[str, Any]:
         "owasp": "N/A",
         "source": {
             "source_id": "swc_registry",
-            "raw_path": str(path),
+            "raw_path": relative_path(path),
             "maintenance_status": "not_actively_maintained",
             "note": "SWC is retained as a historical smart contract weakness taxonomy.",
         },

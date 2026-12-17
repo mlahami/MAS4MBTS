@@ -8,7 +8,7 @@
   "remediation": "Ensure that the constructor has the correct name, which must match the contract name and contain no return type. In newer versions of Solidity (0.4.22 and later), the constructor keyword is used instead of the contract name for constructor functions.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-070.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-070.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

@@ -8,7 +8,7 @@
   "remediation": "Do not rely on `blockhash` for generating randomness. Use more secure and unpredictable sources of randomness, such as using Chainlink VRF or other trusted oracles.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CRYPTO\\SCWE-084.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CRYPTO/SCWE-084.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

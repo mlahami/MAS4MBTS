@@ -27,12 +27,19 @@
     }
   ],
   "id": "ERC2767",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-173"
+  ],
+  "security_considerations": "Implementers are free to choose between On-chain and Off-chain consensus. Exact specification is out of scope for this standard (open for other EIPs to standardize). However, this section mentions points that implementers can consider. #### On-chain In such implementations, community can create transaction proposals and vote on it by sending on-chain transactions. - OpenZeppelin Snapshots can be used to prevent double voting. #### Off-chain - The signatures in off-chain governance implementation can follow recommendations of `ERC-191` or `ERC-712`. - To prevent replaying signatures, it'd be best if executer is required to sort the signatures based on increasing addresses.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-2767",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-2767.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-2767.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following standard defines the implementation of a standard API for a Governance smart contract based on `ERC-20`. Existing `ERC-173` compatible contracts can upgrade from private key wallet ownership to a Governance smart contract. Adhering to a standard API enables general tools to populate governance information of various projects, thus increasing transparency.",
   "title": "Contract Ownership Governance"

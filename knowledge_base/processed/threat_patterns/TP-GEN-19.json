@@ -1,0 +1,60 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "access_control"
+  ],
+  "countermeasure": {
+    "description": "Disable initializers in the constructor and initialize atomically.",
+    "name": "Disabled initializers"
+  },
+  "cwe": "CWE-284",
+  "description": "An attacker initializes the contract, or its implementation, before the legitimate deployer.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-098"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-092"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!contract:initializers_disabled"
+    ]
+  ],
+  "id": "TP-GEN-19",
+  "mitigated_if": [
+    [
+      "contract:initializers_disabled"
+    ]
+  ],
+  "name": "Front-running of initialization",
+  "owasp": "SCWE-098",
+  "security_property": {
+    "description": "Only the deployer initializes the contract, once.",
+    "name": "Single legitimate initialization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Initializing the implementation or re-initializing the proxy reverts.",
+    "name": "Reject foreign initialization"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "initializer"
+    ]
+  },
+  "vulnerability": {
+    "category": "Upgradeability",
+    "name": "Unprotected initializer",
+    "severity": "High"
+  }
+}

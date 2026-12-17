@@ -8,7 +8,7 @@
   "remediation": "- Use a single storage contract or follow a consistent storage layout convention (e.g., EIP-1967). - Reserve gaps (`uint256[50] private __gap`) in base contracts for future expansion. - Run storage layout diff tools before upgrading.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-150.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-150.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

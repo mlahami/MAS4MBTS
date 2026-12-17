@@ -1,0 +1,63 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "allowances",
+    "nonces"
+  ],
+  "countermeasure": {
+    "description": "Include a consumed nonce, a deadline and the EIP-712 domain.",
+    "name": "Nonce, deadline and domain separation"
+  },
+  "cwe": "CWE-347",
+  "description": "A signature granting a permission is reused, or used after its validity.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-105"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-121"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!consumes_nonce"
+    ]
+  ],
+  "id": "TP-GEN-15",
+  "mitigated_if": [
+    [
+      "consumes_nonce",
+      "deadline_check"
+    ]
+  ],
+  "name": "Replay of signed authorization",
+  "owasp": "SCWE-105",
+  "security_property": {
+    "description": "Each signature authorizes exactly one action on one chain and contract.",
+    "name": "Single-use authorization"
+  },
+  "stride": "Spoofing",
+  "swc": "SWC-121",
+  "test_objective": {
+    "expected": "Submitting the same or an expired signature reverts.",
+    "name": "Reject replayed signature"
+  },
+  "trigger": {
+    "names": "^permit",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "recovers_signature",
+      "signature_check"
+    ]
+  },
+  "vulnerability": {
+    "category": "Authentication",
+    "name": "Missing protection against signature replay",
+    "severity": "High"
+  }
+}

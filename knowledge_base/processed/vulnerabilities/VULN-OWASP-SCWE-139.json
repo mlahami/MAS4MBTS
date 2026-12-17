@@ -8,7 +8,7 @@
   "remediation": "- Implement a two-step ownership transfer: `transferOwnershipPending(newOwner)` sets a pending owner, and `acceptOwnership()` (callable only by the pending owner) completes the transfer. - Validate that `newOwner != address(0)` and consider rejecting contract addresses if the owner must be an EOA for operational reasons.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-AUTH\\SCWE-139.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-AUTH/SCWE-139.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

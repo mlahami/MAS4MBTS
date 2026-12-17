@@ -46,12 +46,18 @@
     }
   ],
   "id": "ERC7634",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "- Scope with wrappers. The cap applies only to native [ERC-721](./eip-721.md) transfers of the underlying token. Any owner can cheaply wrap a token and transfer a separate wrapper token; such downstream transfers cannot be prevented without breaking [ERC-721](./eip-721.md) composability. As a result, this standard does not provide an unbypassable guarantee that, for example, a game item will always wear out or that secondary trading is globally capped; it standardizes a primitive for budgeting native transfers that ecosystems may choose to coordinate around. Deployments that want stronger effective guarantees **MAY** add optional mitigations such as recipient allowlists/registries or \"compliant wrapper\" patterns that mirror counts/limits, trading off openness for enforcement. - Limit mutability. Consider making limits immutable once set (or only decreasing), to prevent tampering. - Gas. Avoid heavy logic in hooks; extensions (e.g., burn on cap) should remain gas-safe.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7634",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7634.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7634.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This standard extends [ERC-721](./eip-721.md) with a mechanism that lets token owners/minters cap how many times a specific token can be transferred. It specifies functions to set and read a per-token transfer limit, to query a per-token transfer count, and defines transfer-time hooks to enforce the cap. The goal is fine-grained, enforceable transfer restrictions while preserving ERC-721 compatibility.",
   "title": "Limited Transfer Count NFT"

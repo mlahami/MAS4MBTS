@@ -27,12 +27,18 @@
     }
   ],
   "id": "ERC8110",
+  "requires": [
+    "ERC-2535",
+    "ERC-8042"
+  ],
+  "security_considerations": "This pattern strengthens the security model of Diamond-based systems by introducing explicit and deterministic storage identifiers. By separating domains and enforcing consistent naming rules, it reduces the risk of: - Storage collisions between unrelated facets or upgrades. - Human errors caused by inconsistent or reused identifiers. - State corruption during upgrades or extensions. Each domain owns its ERC-8042 storage identifier. When combined with append-only storage layout upgrades, this allows storage evolution without interfering with existing state. This clarity also improves auditability and supports static analysis tooling when analyzing storage safety across upgrades.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8110",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8110.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8110.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard introduces a storage management architecture for contracts implementing a Diamond-based system. Building on the namespaced storage identifier mechanism defined in [ERC-8042 (Diamond Storage)](./eip-8042.md), this proposal organizes contract state into domains and sub-domains. Each domain owns a dedicated storage layout and identifier, enabling consistent naming, deterministic storage positions, and a structured directory model that separates storage ownership from facet-level logic. By formalizing domain boundaries and identifier conventions, this pattern reduces the risk of storage collisions and human error, while improving auditability and enabling better tooling for complex, multi-facet systems. This standard defines only how storage is organized within Diamond-based arch",
   "title": "Domain Architecture for Diamonds"

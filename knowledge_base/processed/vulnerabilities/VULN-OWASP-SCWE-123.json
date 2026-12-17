@@ -8,7 +8,7 @@
   "remediation": "- Save and restore the free-memory pointer when using custom memory writes. - Prefer Solidity primitives unless assembly is necessary; encapsulate unsafe sections. - Use formalized patterns for encoding/decoding (e.g., `abi.encode`) to avoid manual pointer math.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-123.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-123.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

@@ -8,7 +8,7 @@
   "remediation": "- Accept a `deadline` parameter from users and enforce `require(block.timestamp <= deadline, \"Expired\")` before executing time-sensitive logic. - Never rely solely on `block.timestamp` for user-intended time bounds without a user-supplied deadline.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-141.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-141.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

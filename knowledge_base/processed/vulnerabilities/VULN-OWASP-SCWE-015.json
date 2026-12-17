@@ -8,7 +8,7 @@
   "remediation": "- **Comprehensive Governance Documentation**: Clearly outline roles, permissions, voting mechanisms, and upgradeability in technical and non-technical formats. - **Public Governance Reports**: Regularly publish governance decisions, major votes, and protocol updates in a transparent manner. - **Well-Defined Emergency Procedures**: Establish and document response plans for governance failures, protocol attacks, or keyholder compromises. - **On-Chain Governance Visibility**: Ensure that governance smart contracts expose relevant functions for transparency and accountability. - **Third-Party Audits of Governance Mechanisms**: Periodically review governance documentation and processes through independent audits.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-015.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-015.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

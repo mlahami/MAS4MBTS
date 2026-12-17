@@ -34,12 +34,18 @@
     }
   ],
   "id": "ERC6268",
+  "requires": [
+    "ERC-165",
+    "ERC-1155"
+  ],
+  "security_considerations": "Needs discussion.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6268",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6268.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6268.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This EIP standardizes an interface indicating [EIP-1155](./eip-1155.md)-compatible token non-transferability using [EIP-165](./eip-165.md) feature detection.",
   "title": "Untransferability Indicator for EIP-1155"

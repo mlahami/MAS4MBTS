@@ -8,7 +8,7 @@
   "remediation": "- Emit events for all critical state changes, such as token transfers, ownership changes, or contract upgrades. - Ensure that the data logged in events accurately represents the actual contract state. - Avoid logging sensitive information such as private keys, hashes used for authentication, or confidential business logic.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-COMM\\SCWE-063.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-COMM/SCWE-063.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

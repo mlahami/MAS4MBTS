@@ -8,7 +8,7 @@
   "remediation": "- Explicitly declare visibility (`private`, `internal`, `public`, `external`) on every function. - Use linters/static analysis to enforce visibility declarations. - Restrict privileged logic with proper access modifiers and role checks.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-097.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-097.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

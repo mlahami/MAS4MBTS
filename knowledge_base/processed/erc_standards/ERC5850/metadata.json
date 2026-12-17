@@ -17,12 +17,15 @@
     }
   ],
   "id": "ERC5850",
+  "requires": [],
+  "security_considerations": "If complex numbers are manipulated in `bytes32` form then overflow checks must be performed manually during the manipulation.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5850",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5850.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5850.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This EIP proposes a natural way for complex numbers to be stored in and retrieved from the `bytes32` data-type. It splits the storage space exactly in half and, most importantly, assigns the real number part to the least significant 16 bytes and the imaginary number part to the most significant 16 bytes.",
   "title": "Complex Numbers stored in `bytes32` types"

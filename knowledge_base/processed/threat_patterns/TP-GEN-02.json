@@ -1,0 +1,78 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "balances",
+    "ownership",
+    "supply"
+  ],
+  "countermeasure": {
+    "description": "Require the caller to be the holder, an approved operator, or to consume an allowance.",
+    "name": "Holder or allowance check before burning"
+  },
+  "cwe": "CWE-862",
+  "description": "An actor destroys tokens held by another account without its authorization.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016",
+      "quote": "allowing unauthorized users to access functions they should not have access to"
+    }
+  ],
+  "exposed_if": [
+    [
+      "destroys_tokens",
+      "unguarded_debit",
+      "!consumes_allowance",
+      "!sender_quantity_check"
+    ],
+    [
+      "burns_token",
+      "unguarded_ownership_write"
+    ]
+  ],
+  "id": "TP-GEN-02",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ],
+    [
+      "consumes_allowance"
+    ],
+    [
+      "debits_caller",
+      "!debits_arbitrary_account"
+    ]
+  ],
+  "name": "Unauthorized token burning",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Tokens are destroyed only by their holder or by an actor the holder authorized.",
+    "name": "Burn authorization"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Burning tokens of another holder without approval reverts.",
+    "name": "Reject unauthorized burning"
+  },
+  "trigger": {
+    "names": "burn",
+    "signals_all": [
+      "state_changing",
+      "!external_token_transfer"
+    ],
+    "signals_any": [
+      "destroys_tokens",
+      "burns_token"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing authorization on token destruction",
+    "severity": "High"
+  }
+}

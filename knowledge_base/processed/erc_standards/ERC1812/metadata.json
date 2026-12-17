@@ -27,12 +27,17 @@
     }
   ],
   "id": "ERC1812",
+  "requires": [
+    "ERC-712"
+  ],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1812",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1812.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1812.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "A new method for Off-Chain Verifiable Claims built on [EIP-712](./eip-712.md). These Claims can be issued by any user with a EIP 712 compatible web3 provider. Claims can be stored off chain and verified on-chain by Solidity Smart Contracts, State Channel Implementations or off-chain libraries.",
   "title": "Ethereum Verifiable Claims"

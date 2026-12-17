@@ -1,0 +1,60 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-1155"
+  ],
+  "assets": [
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Require equal array lengths before any update.",
+    "name": "Length validation"
+  },
+  "cwe": "CWE-754",
+  "description": "Arrays of different lengths make a batch operation update wrong identifiers or amounts.",
+  "evidence": [
+    {
+      "document": "erc:ERC1155",
+      "quote": "MUST revert if length of `_ids` is not the same as length of `_values`."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-083"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!length_check"
+    ]
+  ],
+  "id": "TP-MT-02",
+  "mitigated_if": [
+    [
+      "length_check"
+    ]
+  ],
+  "name": "Batch array mismatch",
+  "owasp": "SCWE-083",
+  "security_property": {
+    "description": "Each identifier is paired with exactly one amount.",
+    "name": "Batch accounting integrity"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Batch operations with arrays of different lengths revert.",
+    "name": "Reject mismatched arrays"
+  },
+  "trigger": {
+    "names": "batch",
+    "signals_all": [
+      "multiple_array_parameters",
+      "modifies_token_state"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Input validation",
+    "name": "Missing batch length validation",
+    "severity": "Medium"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "configuration"
+  ],
+  "countermeasure": {
+    "description": "Guard every parameter setter with an owner or role check.",
+    "name": "Access-controlled setters"
+  },
+  "cwe": "CWE-233",
+  "description": "An unprivileged actor changes a parameter that governs the behaviour of the contract.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-013"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_configuration_write",
+      "!signature_check",
+      "!tx_origin_auth"
+    ]
+  ],
+  "id": "TP-GEN-03",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Unauthorized configuration change",
+  "owasp": "SCWE-013",
+  "security_property": {
+    "description": "Contract parameters change only through authorized actors.",
+    "name": "Configuration integrity"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "The setter reverts for unprivileged callers and the parameter keeps its value.",
+    "name": "Reject unauthorized configuration"
+  },
+  "trigger": {
+    "names": "^(set|update|change|configure|enable|disable|toggle)(?!.*(uri|approval|approve|owner|role))",
+    "signals_all": [
+      "writes_configuration"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Unprotected configuration setter",
+    "severity": "High"
+  }
+}

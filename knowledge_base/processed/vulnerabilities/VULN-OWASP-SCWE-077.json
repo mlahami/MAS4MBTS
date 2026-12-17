@@ -8,7 +8,7 @@
   "remediation": "- Implement **rate-limiting mechanisms** such as **time-based constraints** (e.g., requiring a cooldown period between calls). - Use **counters with expiration timestamps** to track and restrict repetitive actions. - Introduce **gas fees or staking requirements** to deter spam transactions.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-DEFI\\SCWE-077.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-DEFI/SCWE-077.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

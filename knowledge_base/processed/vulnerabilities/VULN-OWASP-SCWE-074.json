@@ -8,7 +8,7 @@
   "remediation": "To prevent hash collisions, use a strong cryptographic hashing function like `keccak256` or `sha256`, and ensure that the inputs to the hash function are well-structured. Consider combining different sources of entropy (e.g., timestamps, nonces) and always verify the integrity of the data before trusting a hash.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CRYPTO\\SCWE-074.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CRYPTO/SCWE-074.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

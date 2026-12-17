@@ -118,12 +118,17 @@
     }
   ],
   "id": "ERC5539",
+  "requires": [
+    "ERC-712"
+  ],
+  "security_considerations": "### Meta Transactions The signature of signed transactions could potentially be replayed on different chains or deployed versions of the registry implementing this ERC. This security consideration is addressed by the usage of [EIP-712](./eip-712.md) ### Rights Management The different roles and their inherent permissions are meant to prevent changes from unauthorized entities. The revocation list owner should always be in complete control over its revocation list and who has writing access to it.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5539",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5539.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5539.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This EIP proposes a set of methods and standards for a role-based registry of indicators aimed for usage in revocations.",
   "title": "Revocation List Registry"

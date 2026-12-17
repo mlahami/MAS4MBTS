@@ -1,0 +1,78 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "supply",
+    "balances",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Restrict token creation to an explicit owner or minter role.",
+    "name": "Role-based minting control"
+  },
+  "cwe": "CWE-862",
+  "description": "An actor without the minting privilege creates tokens for an arbitrary account.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016",
+      "quote": "Insufficient authorization occurs when the contract does not verify whether a user has the appropriate permissions to perform specific actions."
+    }
+  ],
+  "exposed_if": [
+    [
+      "creates_tokens",
+      "unguarded_credit",
+      "!payable",
+      "!signature_check",
+      "!tx_origin_auth"
+    ],
+    [
+      "writes_token_ownership",
+      "unguarded_ownership_write",
+      "!payable",
+      "!signature_check",
+      "!tx_origin_auth"
+    ]
+  ],
+  "id": "TP-GEN-01",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ],
+    [
+      "signature_check",
+      "consumes_nonce"
+    ]
+  ],
+  "name": "Unauthorized token minting",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Only authorized actors can create tokens.",
+    "name": "Mint authorization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Calling the minting entry point from an unprivileged account reverts and leaves supply and balances unchanged.",
+    "name": "Reject unauthorized minting"
+  },
+  "trigger": {
+    "names": "mint",
+    "signals_all": [
+      "state_changing",
+      "!external_token_transfer"
+    ],
+    "signals_any": [
+      "creates_tokens"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing authorization on token creation",
+    "severity": "Critical"
+  }
+}

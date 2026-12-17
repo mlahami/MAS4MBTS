@@ -8,7 +8,7 @@
   "remediation": "- **Use well-established proxy patterns and libraries** (e.g., OpenZeppelin UUPS/transparent proxies) instead of bespoke designs. - Protect upgrade and admin roles with **robust governance / multisigs**; never leave them on EOAs without strong operational controls. - Apply **initializer guards**: - Use `initializer` and `reinitializer` modifiers correctly. - Lock implementation contracts once deployed to prevent direct initialization. - Require **timelocks and multi-step processes** for upgrades: - Announce upgrade proposals. - Allow time for review/monitoring before execution. - Maintain comprehensive **upgrade runbooks** and checklists, including: - Testing of migrations. - Verification of new implementation code and storage layout. - On-chain simulation of upgrade steps where possible.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC10-ProxyAndUpgradeabilityVulnerabilities.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC10-ProxyAndUpgradeabilityVulnerabilities.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

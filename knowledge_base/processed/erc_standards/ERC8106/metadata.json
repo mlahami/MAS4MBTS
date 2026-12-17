@@ -31,12 +31,17 @@
     }
   ],
   "id": "ERC8106",
+  "requires": [
+    "ERC-20"
+  ],
+  "security_considerations": "**Event Integrity:** Implementations MUST emit `ComplianceObserved` events only after actual [ERC-20](./eip-20.md) balance changes. Emitting events without value movement compromises auditability.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8106",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8106.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8106.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard defines an event-based compliance framework for Real World Asset (RWA) tokens on [ERC-20](./eip-20.md), providing: 1. A standardized entity classification system distinguishing between Compliance Entities (CE) and Decentralized Entities (DE) 2. Event-driven compliance observation enabling auditability through standardized events and actual value flows, without enforcing hard transaction reverts This standard is intentionally minimal and does not prescribe business-specific RWA workflows, off-chain settlement mechanisms, minting policies, or specific transfer patterns.",
   "title": "RWA Event-based Compliance Framework"

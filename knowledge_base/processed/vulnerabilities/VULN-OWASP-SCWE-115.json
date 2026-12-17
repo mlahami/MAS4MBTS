@@ -8,7 +8,7 @@
   "remediation": "- Bind VRF fulfillments to tracked `requestId` values and trusted coordinator addresses. - Use dedicated subscriptions, appropriate key hashes, and sane callback gas limits. - Revert on unexpected fulfillments and avoid using fallback pseudo-randomness.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CRYPTO\\SCWE-115.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CRYPTO/SCWE-115.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

@@ -8,7 +8,7 @@
   "remediation": "- **Clear Inheritance Structure:** Ensure that the inheritance hierarchy is logically structured and does not have overlapping functionalities or conflicting state variables. - **Use Explicit Overrides:** Clearly override functions when necessary to avoid ambiguity, and ensure there is no unintentional function masking. - **Favor Single Inheritance or Controlled Multiple Inheritance:** Avoid overly complex inheritance structures; if multiple inheritance is necessary, consider using design patterns like the Diamond Problem Resolver (i.e., using interfaces or abstract contracts). - **Regular Audits:** Periodically audit the inheritance structure to identify any inconsistencies early on.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-006.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-006.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

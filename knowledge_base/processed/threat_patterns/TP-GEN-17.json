@@ -1,0 +1,55 @@
+{
+  "actor": "asset_holder",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "ether"
+  ],
+  "countermeasure": {
+    "description": "Provide a guarded withdrawal or remove payable entry points.",
+    "name": "Withdrawal function"
+  },
+  "cwe": "CWE-404",
+  "description": "Ether sent to a payable entry point cannot be withdrawn.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-140"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!contract:can_send_ether"
+    ]
+  ],
+  "id": "TP-GEN-17",
+  "mitigated_if": [
+    [
+      "contract:can_send_ether"
+    ]
+  ],
+  "name": "Permanent locking of Ether",
+  "owasp": "SCWE-140",
+  "security_property": {
+    "description": "Received Ether can be withdrawn by entitled actors.",
+    "name": "Fund recoverability"
+  },
+  "stride": "Denial of Service",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Ether received by the contract can be withdrawn by its owner.",
+    "name": "Recover received Ether"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [],
+    "signals_any": [
+      "payable"
+    ]
+  },
+  "vulnerability": {
+    "category": "Availability",
+    "name": "Missing withdrawal path",
+    "severity": "Medium"
+  }
+}

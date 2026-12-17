@@ -6,12 +6,15 @@
   "events": [],
   "functions": [],
   "id": "ERC3450",
+  "requires": [],
+  "security_considerations": "The shares produced by the specification include an ID in addition to the BIP-39 mnemonic. This raises two security concerns: Users **must** keep this ID in order to recover the original mnemonic. If the ID is lost, or separated from the share mnemonic, it may not be possible to recover the original. (Brute force recovery may or may not be possible depending on how much is known about the number of shares and threshold) The additional data may hint to an attacker of the existence of other keys and the scheme under which they are stored. Therefore, the ID should be stored in a way that obscures its use.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-3450",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-3450.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-3450.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "A standardized approach to splitting a BIP-39 mnemonic into _N_ BIP-39 mnemonics, called shares, so that _T_ shares are required to recover the original mnemonic and no information about the original mnemonic, other than its size, is leaked with less than _T_ shares.",
   "title": "Standardized Shamir Secret Sharing Scheme for BIP-39 Mnemonics"

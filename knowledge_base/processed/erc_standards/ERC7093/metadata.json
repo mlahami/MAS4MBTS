@@ -110,12 +110,17 @@
     }
   ],
   "id": "ERC7093",
+  "requires": [
+    "ERC-1271"
+  ],
+  "security_considerations": "Needs discussion.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7093",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7093.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7093.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC proposes a standard interface for social recovery of smart contract accounts. It separates identity and policy verification from the recovery process, allowing more ways to authenticate (known as Guardians) than just on-chain accounts. It also lets users customize recovery policies without changing the account\u2019s smart contract.",
   "title": "Social Recovery Interface"

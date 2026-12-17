@@ -8,7 +8,7 @@
   "remediation": "- **Aggregate multiple sources**: - Use median/mean of several DEXs / oracles. - Reject outliers and anomalous deviations. - **Time-based defenses**: - Use TWAPs over sufficient windows to resist short-lived manipulations. - Reject prices older than a maximum staleness threshold. - **Liquidity-aware design**: - Avoid basing core prices on **illiquid pools**. - Cap impact of a single pool/feed on global pricing. - **Fail-safe behavior**: - On suspicious or unavailable data, **halt sensitive operations** (borrowing, liquidations). - Use circuit breakers and rate limiting on parameter changes. - **Monitoring & alerting**: - Track price deviations between your oracle and reference markets. - Set automated alerts for out-of-band movements or stuck oracles.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC03-PriceOracleManipulation.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC03-PriceOracleManipulation.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

@@ -1,0 +1,65 @@
+{
+  "actor": "asset_holder",
+  "applicable_to": [
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "ownership",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Call the standard hook and verify its return value.",
+    "name": "Receiver hook validation"
+  },
+  "cwe": "CWE-755",
+  "description": "A safe operation does not verify the receiver, and tokens are locked in a contract.",
+  "evidence": [
+    {
+      "document": "erc:ERC721",
+      "quote": "Return of other than the magic value MUST result in the transaction being reverted."
+    },
+    {
+      "document": "erc:ERC1155",
+      "quote": "Return of any other value than the prescribed keccak256 generated value MUST result in the transaction being reverted by the caller."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-149"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!receiver_hook_call"
+    ]
+  ],
+  "id": "TP-RCV-02",
+  "mitigated_if": [
+    [
+      "receiver_hook_call"
+    ]
+  ],
+  "name": "Token loss in incompatible receiver",
+  "owasp": "SCWE-149",
+  "security_property": {
+    "description": "Safe operations complete only if the receiver accepts the tokens.",
+    "name": "Receiver acceptance"
+  },
+  "stride": "Denial of Service",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Safe operations revert when the receiver returns a wrong value or lacks the hook.",
+    "name": "Reject incompatible receiver"
+  },
+  "trigger": {
+    "names": "^safe(BatchTransferFrom|TransferFrom|Mint|MintBatch)",
+    "signals_all": [
+      "modifies_token_state"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "External call",
+    "name": "Missing receiver acceptance check",
+    "severity": "Medium"
+  }
+}

@@ -1,184 +1,1782 @@
 {
+  "address": "N/A",
+  "analysisMethod": "solc-ast",
+  "compilerVersion": "^0.8.20",
+  "contractName": "TokenizedVault4626",
+  "contractSignals": [
+    "assets_from_token_balance",
+    "has_privileged_functions",
+    "transferable_privilege",
+    "virtual_shares"
+  ],
   "ercStandard": "ERC-4626",
   "ercStandards": [
     "ERC-4626",
+    "ERC-777",
     "ERC-20"
-  ],
-  "contractName": "TokenizedVault4626",
-  "address": "N/A",
-  "compilerVersion": "^0.8.20",
-  "sourceType": "solidity",
-  "inheritance": [
-    "ERC4626",
-    "Ownable"
-  ],
-  "imports": [
-    "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
-    "@openzeppelin/contracts/access/Ownable.sol"
   ],
   "functions": [
     {
+      "definedIn": "ERC20",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 106
+      },
+      "modifiers": [],
+      "name": "allowance",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_allowances"
+      ],
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
+      "signature": "allowance(address,address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC20",
+      "emits": [
+        "Approval"
+      ],
+      "evidence": {
+        "overwrites_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "writes_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "spender == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 277
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 120
+      },
+      "modifiers": [],
+      "name": "approve",
+      "operationType": "Approval management",
+      "reads": [],
+      "signals": [
+        "address_parameter",
+        "emits_approval_event",
+        "emits_event",
+        "inherited_from_library",
+        "no_caller_authorization",
+        "overwrites_allowance",
+        "state_changing",
+        "writes_allowance",
+        "zero_address_check"
+      ],
+      "signature": "approve(address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_allowances"
+      ]
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 134
+      },
+      "modifiers": [],
       "name": "asset",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
       "signature": "asset()",
-      "visibility": "public",
       "stateMutability": "view",
-      "modifiers": [
-        "address"
-      ],
-      "operationType": "Contract interaction"
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "totalAssets",
-      "signature": "totalAssets()",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
+      "definedIn": "ERC20",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 87
+      },
+      "modifiers": [],
+      "name": "balanceOf",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_balances"
       ],
-      "operationType": "Contract interaction"
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
+      "signature": "balanceOf(address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "convertToShares",
-      "signature": "convertToShares(uint256)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 256
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 149
+      },
+      "modifiers": [],
       "name": "convertToAssets",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset",
+        "_totalSupply"
+      ],
+      "signals": [
+        "external_view_call",
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
       "signature": "convertToAssets(uint256)",
-      "visibility": "public",
       "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "maxDeposit",
-      "signature": "maxDeposit(address)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 249
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 144
+      },
+      "modifiers": [],
+      "name": "convertToShares",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset",
+        "_totalSupply"
       ],
-      "operationType": "Contract interaction"
+      "signals": [
+        "external_view_call",
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
+      "signature": "convertToShares(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "previewDeposit",
-      "signature": "previewDeposit(uint256)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 130
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 129
+      },
+      "modifiers": [],
+      "name": "decimals",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_underlyingDecimals"
       ],
-      "operationType": "Contract interaction"
+      "signals": [
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
+      "signature": "decimals()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
     },
     {
+      "definedIn": "ERC4626",
+      "emits": [
+        "Deposit",
+        "Transfer"
+      ],
+      "evidence": {
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 221
+          }
+        ],
+        "external_token_transfer": [
+          {
+            "detail": "safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 304
+          },
+          {
+            "detail": "_safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 44
+          }
+        ],
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "increases_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          }
+        ],
+        "low_level_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 221
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "state_write_after_external_call": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          },
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "unguarded_credit": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "uses_safe_token_library": [
+          {
+            "detail": "safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 304
+          },
+          {
+            "detail": "_safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 44
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 249
+          }
+        ],
+        "writes_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          },
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "account == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 215
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 194
+      },
+      "modifiers": [],
       "name": "deposit",
+      "operationType": "Vault deposit",
+      "reads": [
+        "_asset",
+        "_balances",
+        "_totalSupply"
+      ],
+      "signals": [
+        "address_parameter",
+        "creates_tokens",
+        "credits_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "external_token_transfer",
+        "external_view_call",
+        "increases_supply",
+        "inherited_from_library",
+        "low_level_call",
+        "modifies_token_state",
+        "no_caller_authorization",
+        "state_changing",
+        "state_write_after_external_call",
+        "unguarded_credit",
+        "uses_safe_token_library",
+        "virtual_share_offset",
+        "writes_supply",
+        "zero_address_check"
+      ],
       "signature": "deposit(uint256,address)",
-      "visibility": "public",
       "stateMutability": "nonpayable",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Vault deposit"
+      "visibility": "public",
+      "writes": [
+        "_balances",
+        "_totalSupply"
+      ]
     },
     {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 154
+      },
+      "modifiers": [],
+      "name": "maxDeposit",
+      "operationType": "Contract interaction",
+      "reads": [],
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
+      "signature": "maxDeposit(address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 159
+      },
+      "modifiers": [],
       "name": "maxMint",
+      "operationType": "Contract interaction",
+      "reads": [],
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
       "signature": "maxMint(address)",
-      "visibility": "public",
       "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
-      "name": "previewMint",
-      "signature": "previewMint(uint256)",
       "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
+      "writes": []
     },
     {
-      "name": "mint",
-      "signature": "mint(uint256,address)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Token minting"
-    },
-    {
-      "name": "maxWithdraw",
-      "signature": "maxWithdraw(address)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
-      "name": "previewWithdraw",
-      "signature": "previewWithdraw(uint256)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
-      "name": "withdraw",
-      "signature": "withdraw(uint256,address,address)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Vault withdrawal"
-    },
-    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 169
+      },
+      "modifiers": [],
       "name": "maxRedeem",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_balances"
+      ],
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
       "signature": "maxRedeem(address)",
-      "visibility": "public",
       "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "previewRedeem",
-      "signature": "previewRedeem(uint256)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "uint256"
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 256
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 164
+      },
+      "modifiers": [],
+      "name": "maxWithdraw",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset",
+        "_balances",
+        "_totalSupply"
       ],
-      "operationType": "Contract interaction"
+      "signals": [
+        "address_parameter",
+        "external_view_call",
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
+      "signature": "maxWithdraw(address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "redeem",
-      "signature": "redeem(uint256,address,address)",
-      "visibility": "public",
+      "definedIn": "ERC4626",
+      "emits": [
+        "Deposit",
+        "Transfer"
+      ],
+      "evidence": {
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 221
+          }
+        ],
+        "external_token_transfer": [
+          {
+            "detail": "safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 304
+          },
+          {
+            "detail": "_safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 44
+          }
+        ],
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "increases_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          }
+        ],
+        "low_level_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 221
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "state_write_after_external_call": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          },
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "unguarded_credit": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "uses_safe_token_library": [
+          {
+            "detail": "safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 304
+          },
+          {
+            "detail": "_safeTransferFrom",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 44
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 256
+          }
+        ],
+        "writes_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          },
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "account == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 215
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 207
+      },
+      "modifiers": [],
+      "name": "mint",
+      "operationType": "Token minting",
+      "reads": [
+        "_asset",
+        "_balances",
+        "_totalSupply"
+      ],
+      "signals": [
+        "address_parameter",
+        "creates_tokens",
+        "credits_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "external_token_transfer",
+        "external_view_call",
+        "increases_supply",
+        "inherited_from_library",
+        "low_level_call",
+        "modifies_token_state",
+        "no_caller_authorization",
+        "state_changing",
+        "state_write_after_external_call",
+        "unguarded_credit",
+        "uses_safe_token_library",
+        "virtual_share_offset",
+        "writes_supply",
+        "zero_address_check"
+      ],
+      "signature": "mint(uint256,address)",
       "stateMutability": "nonpayable",
-      "modifiers": [
-        "uint256"
+      "visibility": "public",
+      "writes": [
+        "_balances",
+        "_totalSupply"
+      ]
+    },
+    {
+      "definedIn": "ERC20",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 52
+      },
+      "modifiers": [],
+      "name": "name",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_name"
       ],
-      "operationType": "Vault redemption"
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "name()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 56
+      },
+      "modifiers": [],
+      "name": "owner",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "owner()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 249
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 174
+      },
+      "modifiers": [],
+      "name": "previewDeposit",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset",
+        "_totalSupply"
+      ],
+      "signals": [
+        "external_view_call",
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
+      "signature": "previewDeposit(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 256
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 179
+      },
+      "modifiers": [],
+      "name": "previewMint",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset",
+        "_totalSupply"
+      ],
+      "signals": [
+        "external_view_call",
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
+      "signature": "previewMint(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 256
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 189
+      },
+      "modifiers": [],
+      "name": "previewRedeem",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset",
+        "_totalSupply"
+      ],
+      "signals": [
+        "external_view_call",
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
+      "signature": "previewRedeem(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 249
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 184
+      },
+      "modifiers": [],
+      "name": "previewWithdraw",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset",
+        "_totalSupply"
+      ],
+      "signals": [
+        "external_view_call",
+        "inherited_from_library",
+        "virtual_share_offset"
+      ],
+      "signature": "previewWithdraw(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [
+        "Transfer",
+        "Withdraw"
+      ],
+      "evidence": {
+        "consumes_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 179
+          }
+        ],
+        "external_token_transfer": [
+          {
+            "detail": "safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 309
+          },
+          {
+            "detail": "_safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 34
+          }
+        ],
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "increases_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          }
+        ],
+        "low_level_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 179
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "sender_quantity_check": [
+          {
+            "detail": "currentAllowance < value",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 297
+          }
+        ],
+        "unguarded_debit": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "uses_safe_token_library": [
+          {
+            "detail": "safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 309
+          },
+          {
+            "detail": "_safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 34
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 256
+          }
+        ],
+        "writes_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "writes_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          },
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 274
+          },
+          {
+            "detail": "account == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 230
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 233
+      },
+      "modifiers": [],
+      "name": "redeem",
+      "operationType": "Vault redemption",
+      "reads": [
+        "_allowances",
+        "_asset",
+        "_balances",
+        "_totalSupply"
+      ],
+      "signals": [
+        "address_parameter",
+        "consumes_allowance",
+        "debits_arbitrary_account",
+        "destroys_tokens",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "external_token_transfer",
+        "external_view_call",
+        "increases_supply",
+        "inherited_from_library",
+        "low_level_call",
+        "modifies_token_state",
+        "no_caller_authorization",
+        "sender_quantity_check",
+        "state_changing",
+        "unguarded_debit",
+        "uses_safe_token_library",
+        "virtual_share_offset",
+        "writes_allowance",
+        "writes_supply",
+        "zero_address_check"
+      ],
+      "signature": "redeem(uint256,address,address)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_allowances",
+        "_balances",
+        "_totalSupply"
+      ]
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 76
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "renounceOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control"
+      ],
+      "signature": "renounceOwnership()",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
+    },
+    {
+      "definedIn": "ERC20",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 60
+      },
+      "modifiers": [],
+      "name": "symbol",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_symbol"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "symbol()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [],
+      "evidence": {
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 139
+      },
+      "modifiers": [],
+      "name": "totalAssets",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_asset"
+      ],
+      "signals": [
+        "external_view_call",
+        "inherited_from_library"
+      ],
+      "signature": "totalAssets()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC20",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 82
+      },
+      "modifiers": [],
+      "name": "totalSupply",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_totalSupply"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "totalSupply()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC20",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "debits_caller": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "sender_quantity_check": [
+          {
+            "detail": "fromBalance < value",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 182
+          }
+        ],
+        "unguarded_credit": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "writes_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 163
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 99
+      },
+      "modifiers": [],
+      "name": "transfer",
+      "operationType": "Token transfer",
+      "reads": [
+        "_balances",
+        "_totalSupply"
+      ],
+      "signals": [
+        "address_parameter",
+        "credits_account",
+        "debits_caller",
+        "emits_event",
+        "emits_transfer_event",
+        "inherited_from_library",
+        "modifies_token_state",
+        "moves_tokens",
+        "no_caller_authorization",
+        "sender_quantity_check",
+        "state_changing",
+        "unguarded_credit",
+        "writes_supply",
+        "zero_address_check"
+      ],
+      "signature": "transfer(address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_balances",
+        "_totalSupply"
+      ]
+    },
+    {
+      "definedIn": "ERC20",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "consumes_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "increases_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "sender_quantity_check": [
+          {
+            "detail": "currentAllowance < value",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 297
+          }
+        ],
+        "unguarded_credit": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 199
+          }
+        ],
+        "unguarded_debit": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "writes_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "writes_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          },
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 274
+          },
+          {
+            "detail": "from == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 160
+          },
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 163
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "line": 142
+      },
+      "modifiers": [],
+      "name": "transferFrom",
+      "operationType": "Delegated token transfer",
+      "reads": [
+        "_allowances",
+        "_balances",
+        "_totalSupply"
+      ],
+      "signals": [
+        "address_parameter",
+        "consumes_allowance",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "increases_supply",
+        "inherited_from_library",
+        "modifies_token_state",
+        "moves_tokens",
+        "no_caller_authorization",
+        "sender_quantity_check",
+        "state_changing",
+        "unguarded_credit",
+        "unguarded_debit",
+        "writes_allowance",
+        "writes_supply",
+        "zero_address_check"
+      ],
+      "signature": "transferFrom(address,address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_allowances",
+        "_balances",
+        "_totalSupply"
+      ]
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "newOwner == address(0)",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 85
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 84
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "transferOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "address_parameter",
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control",
+        "zero_address_check"
+      ],
+      "signature": "transferOwnership(address)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
+    },
+    {
+      "definedIn": "ERC4626",
+      "emits": [
+        "Transfer",
+        "Withdraw"
+      ],
+      "evidence": {
+        "consumes_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 179
+          }
+        ],
+        "external_token_transfer": [
+          {
+            "detail": "safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 309
+          },
+          {
+            "detail": "_safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 34
+          }
+        ],
+        "external_view_call": [
+          {
+            "detail": "IERC20(asset()).balanceOf(address(this))",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 140
+          }
+        ],
+        "increases_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          }
+        ],
+        "low_level_call": [
+          {
+            "detail": "call",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 179
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "sender_quantity_check": [
+          {
+            "detail": "currentAllowance < value",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 297
+          }
+        ],
+        "unguarded_debit": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 187
+          }
+        ],
+        "uses_safe_token_library": [
+          {
+            "detail": "safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 309
+          },
+          {
+            "detail": "_safeTransfer",
+            "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "line": 34
+          }
+        ],
+        "virtual_share_offset": [
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 256
+          },
+          {
+            "detail": "_decimalsOffset",
+            "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+            "line": 249
+          }
+        ],
+        "writes_allowance": [
+          {
+            "detail": "_allowances",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 280
+          }
+        ],
+        "writes_supply": [
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 179
+          },
+          {
+            "detail": "_totalSupply",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 194
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 274
+          },
+          {
+            "detail": "account == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "line": 230
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol",
+        "line": 220
+      },
+      "modifiers": [],
+      "name": "withdraw",
+      "operationType": "Vault withdrawal",
+      "reads": [
+        "_allowances",
+        "_asset",
+        "_balances",
+        "_totalSupply"
+      ],
+      "signals": [
+        "address_parameter",
+        "consumes_allowance",
+        "debits_arbitrary_account",
+        "destroys_tokens",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "external_token_transfer",
+        "external_view_call",
+        "increases_supply",
+        "inherited_from_library",
+        "low_level_call",
+        "modifies_token_state",
+        "no_caller_authorization",
+        "sender_quantity_check",
+        "state_changing",
+        "unguarded_debit",
+        "uses_safe_token_library",
+        "virtual_share_offset",
+        "writes_allowance",
+        "writes_supply",
+        "zero_address_check"
+      ],
+      "signature": "withdraw(uint256,address,address)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_allowances",
+        "_balances",
+        "_totalSupply"
+      ]
     }
   ],
-  "events": [],
-  "modifiers": [],
-  "stateVariables": []
+  "imports": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol"
+  ],
+  "inheritance": [
+    "Ownable",
+    "ERC4626",
+    "IERC4626",
+    "ERC20",
+    "IERC20Errors",
+    "IERC20Metadata",
+    "IERC20",
+    "Context"
+  ],
+  "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport \"@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol\";\nimport \"@openzeppelin/contracts/access/Ownable.sol\";\n\ncontract TokenizedVault4626 is ERC4626, Ownable {\n    constructor(IERC20 asset_) ERC20(\"TokenizedVault\", \"TVLT\") ERC4626(asset_) Ownable(msg.sender) {}\n}\n",
+  "sourceFile": "TokenizedVault4626.sol",
+  "sourceType": "solidity",
+  "stateRoles": {
+    "_allowances": "allowances",
+    "_balances": "balances",
+    "_name": "metadata",
+    "_owner": "access_control",
+    "_symbol": "metadata",
+    "_totalSupply": "supply"
+  },
+  "stateVariables": [
+    {
+      "definedIn": "Ownable",
+      "name": "_owner",
+      "role": "access_control",
+      "type": "address"
+    },
+    {
+      "definedIn": "ERC4626",
+      "name": "_asset",
+      "role": "configuration",
+      "type": "contract IERC20"
+    },
+    {
+      "definedIn": "ERC4626",
+      "name": "_underlyingDecimals",
+      "role": "configuration",
+      "type": "uint8"
+    },
+    {
+      "definedIn": "ERC20",
+      "name": "_balances",
+      "role": "balances",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "definedIn": "ERC20",
+      "name": "_allowances",
+      "role": "allowances",
+      "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+      "definedIn": "ERC20",
+      "name": "_totalSupply",
+      "role": "supply",
+      "type": "uint256"
+    },
+    {
+      "definedIn": "ERC20",
+      "name": "_name",
+      "role": "metadata",
+      "type": "string"
+    },
+    {
+      "definedIn": "ERC20",
+      "name": "_symbol",
+      "role": "metadata",
+      "type": "string"
+    }
+  ]
 }

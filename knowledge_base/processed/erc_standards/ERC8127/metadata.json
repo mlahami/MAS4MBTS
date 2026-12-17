@@ -6,12 +6,17 @@
   "events": [],
   "functions": [],
   "id": "ERC8127",
+  "requires": [
+    "ERC-7930"
+  ],
+  "security_considerations": "- **Misleading aliases**: Aliases are for human readability only and do not provide any security guarantee. Implementations MUST NOT rely on the alias for authentication or authorization, and SHOULD surface the full `<token-id>@<registry>` when making security-relevant decisions. - **Registry trust**: The `registry` component is an [ERC-7930](./eip-7930.md) interoperable address and may point to any contract. Clients SHOULD validate the registry against an allowlist or other trust mechanism before treating an identifier as trusted. - **Parsing and normalization**: Implementations MUST parse identifiers according to this ERC (splitting on `.` and `@` only where specified) and treat aliases as case-insensitive. Incorrect parsing or normalization could cause identifiers to resolve to the wrong token.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8127",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8127.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8127.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC defines a format for identifying tokens in onchain registries using optional human readable aliases. A Token Identifier combines an optional human readable alias, a unique token ID from an onchain registry, and the registry location encoded as an [ERC-7930](./eip-7930.md) interoperable address. This format is useful for NFTs, real-world assets (RWAs), agents, and other tokenized assets. For example, agent registries like [ERC-8004](./eip-8004.md) can use this format to identify agents with human readable names.",
   "title": "Human Readable Token Identifiers"

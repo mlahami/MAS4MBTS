@@ -8,7 +8,7 @@
   "remediation": "- **Encrypt sensitive data:** Encrypt sensitive data before storing it. - **Validate inputs:** Ensure all storage updates are properly validated. - **Test thoroughly:** Conduct extensive testing to ensure storage is secure.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-044.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-044.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

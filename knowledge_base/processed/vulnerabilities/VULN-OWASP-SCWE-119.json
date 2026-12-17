@@ -8,7 +8,7 @@
   "remediation": "- Separate roles: proxy admin under multisig+timelock; logic owner under different multisig. - Use role-based access (e.g., OZ AccessControl) and distinct keys for operational vs. upgrade actions. - Document and monitor role boundaries; rotate keys periodically.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ARCH\\SCWE-119.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ARCH/SCWE-119.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

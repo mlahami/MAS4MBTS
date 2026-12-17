@@ -8,7 +8,7 @@
   "remediation": "- **Validate updates:** Ensure all oracle data updates are properly validated. - **Restrict access:** Restrict update permissions to trusted addresses. - **Implement timelocks:** Add delays to oracle updates to allow for review.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-ORACLE\\SCWE-030.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-ORACLE/SCWE-030.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

@@ -27,12 +27,19 @@
     }
   ],
   "id": "ERC8048",
+  "requires": [
+    "ERC-165",
+    "ERC-7930",
+    "ERC-8119"
+  ],
+  "security_considerations": "This ERC is designed to put metadata onchain, providing security benefits through onchain storage. Implementations that choose to use the optional Diamond Storage pattern should consider the security considerations of [ERC-8042](./eip-8042.md).",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8048",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8048.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8048.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC defines an onchain metadata standard for multi-token and NFT registries including [ERC-721](./eip-721.md), [ERC-1155](./eip-1155.md), and [ERC-6909](./eip-6909.md). The standard provides a key-value store allowing for arbitrary bytes to be stored onchain.",
   "title": "Onchain Metadata for Token Registries"

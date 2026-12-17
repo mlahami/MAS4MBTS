@@ -75,12 +75,19 @@
     }
   ],
   "id": "ERC7621",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-173"
+  ],
+  "security_considerations": "### Reentrancy `contribute`, `withdraw`, and `rebalance` make external calls to [ERC-20](./eip-20.md) token contracts. Implementations MUST use reentrancy guards or follow checks-effects-interactions. The `withdraw` function is especially sensitive; shares MUST be burned before constituent tokens are transferred out. ### First-Contributor Manipulation The first contributor to an empty basket controls the initial share-to-reserve exchange rate and can manipulate it to extract value from subsequent contributors. This is the same inflation attack described in [ERC-4626](./eip-4626.md). Implementations SHOULD mint a minimum amount of shares to a dead address on first contribution, or use virtual shares. ### Rebalancing Front-Running Rebalancing transactions are visible in the mempool and reveal the intended weight changes. If the implementation executes swaps during `rebalance`, those trades will be sandwiched. Implementations that execute swaps during `rebalance` SHOULD use private mempools, commit-reveal schemes, or off-chain routing with signature verification. Enforcing slippage limits on rebalancing swaps is also recommended. ### Owner Trust Share holders trust the basket owner to rebalance responsibly. The owner can change constituents to illiquid or worthless tokens, or trigger rebalancing at unfavorable prices. This trust assumption is inherent to the model. Implementations MAY add timelocks, governance voting, or maximum-slippage constraints to reduce this trust assumption, but these are not required by the standard. ### Donation Attacks Tokens sent directly to the basket contract (outside of `contribute`) can skew the relationship between tracked reserves and actual balances. Implementations SHOULD track reserves via internal accounting rather than relying on `balanceOf(address(this))`, and SHOULD ignore tokens received outside the standard contribution flow. ### Fee-on-Transfer and Rebasing Tokens Baskets that track reserves via internal accounting will desync if a constituent charges transfer fees or rebases. Implementations that allow arbitrary constituents SHOULD check actual received balances after each transfer rather than trusting the transfer amount. ### Poisoned Constituents A constituent token with blacklist, pause, or other transfer-restriction functionality can freeze basket withdrawals entirely. If any single constituent cannot be transferred out, `withdraw` reverts for all holders. Implementations SHOULD consider maintaining an allowlist of acceptable constituent tokens, or implement a partial-withdrawal mechanism that skips non-transferable constituents. ### Preview Function Safety `previewContribute` and `previewWithdraw` are manipulable by altering on-chain state (e.g., donating tokens to the basket). They SHOULD NOT be used as price oracles. Integrators that need manipulation-resistant pricing SHOULD use external oracles or time-weighted calculations.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7621",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7621.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7621.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard defines a multi-asset basket token that extends [ERC-20](./eip-20.md). A basket holds a set of [ERC-20](./eip-20.md) constituent tokens at configurable target weights. The basket contract itself is the share token: holders of the basket's [ERC-20](./eip-20.md) supply have a proportional claim on its underlying reserves. A designated owner, identified via [ERC-173](./eip-173.md), has authority to rebalance the basket's composition.",
   "title": "Basket Token"

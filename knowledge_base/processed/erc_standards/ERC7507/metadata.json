@@ -32,12 +32,17 @@
     }
   ],
   "id": "ERC7507",
+  "requires": [
+    "ERC-721"
+  ],
+  "security_considerations": "No security considerations found.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7507",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7507.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7507.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard is an extension of [ERC-721](./eip-721.md). It proposes a new role `user` in addition to `owner` for a token. A token can have multiple users under separate expiration time. It allows the subscription model where an NFT can be subscribed non-exclusively by different users.",
   "title": "Multi-User NFT Extension"

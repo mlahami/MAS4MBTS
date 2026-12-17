@@ -8,7 +8,7 @@
   "remediation": "- **Use safe math patterns** (Solidity 0.8+ has built-in checks, but logic around them still matters). - Clearly document and test your **rounding strategy**: - Decide whether rounding should favor the protocol or users. - Prove that repeated interactions cannot create \u201cfree value\u201d. - Rely on **well-reviewed math libraries** for complex operations: - Fixed-point math (e.g., 1e18 scaling) - High-precision exponentiation or logarithms - Incorporate **invariant checks**: - E.g., `totalAssets` vs. sum of user balances, or share/value consistency after operations. - Use **fuzz testing and differential testing** to discover edge cases around small/large values and repeated operations.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC07-ArithmeticErrors.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC07-ArithmeticErrors.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

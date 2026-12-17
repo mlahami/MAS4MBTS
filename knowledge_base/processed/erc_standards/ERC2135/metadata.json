@@ -22,12 +22,19 @@
     }
   ],
   "id": "ERC2135",
+  "requires": [
+    "ERC-165",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "security_considerations": "Compliant contracts should pay attention to the balance change when a token is consumed. When the contract is being paused, or the user is being restricted from transferring a token, the consumeability should be consistent with the transferral restriction. Compliant contracts should also carefully define access control, particularly whether any EOA or contract account may or may not initiate a `consume` method in their own use case. Security audits and tests should be used to verify that the access control to the `consume` function behaves as expected.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-2135",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-2135.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-2135.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP defines an interface to mark a digital asset as \"consumable\" and to react to its \"consumption.\"",
   "title": "Consumable Interface (Tickets, etc)"

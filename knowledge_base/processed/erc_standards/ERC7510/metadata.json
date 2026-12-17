@@ -47,12 +47,17 @@
     }
   ],
   "id": "ERC7510",
+  "requires": [
+    "ERC-721"
+  ],
+  "security_considerations": "Parent tokens of an NFT may point to invalid data for two reasons. First, parent tokens could be burned later. Second, a contract implementing `setParentTokens` might not check the validity of `parentTokens` arguments. For security consideration, applications that retrieve parent tokens of an NFT need to verify they exist as valid tokens.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7510",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7510.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7510.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard is an extension of [ERC-721](./eip-721.md). It proposes a way to maintain hierarchical relationship between tokens from different contracts. This standard provides an interface to query the parent tokens of an NFT or whether the parent relation exists between two NFTs.",
   "title": "Cross-Contract Hierarchical NFT"

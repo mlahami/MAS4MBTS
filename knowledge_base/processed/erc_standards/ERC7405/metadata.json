@@ -47,12 +47,18 @@
     }
   ],
   "id": "ERC7405",
+  "requires": [
+    "ERC-191",
+    "ERC-1967"
+  ],
+  "security_considerations": "- Each migration must generate a new, randomly generated migration mnemonic or private key and its corresponding random operator address to prevent replay attacks or malicious signing. - Different wallet implementations must consider the independence of storage layout to avoid conflicts in storage after migration. - To prevent immediate loss of access for the account owner due to malicious migration, we introduce a \"time lock\" to make migrations detectable and reversible. When a malicious operation attempts an immediate migration of an SCA, the account enters a lock state and waits for a lock period. During this time, users can use the original account authentication to cancel the migration and prevent asset loss. Accounts in the lock state **SHOULD NOT** allow the following operations: - Any form of asset transfer operations - Any form of external contract call operations - Any attempts to modify account authentication factors - Any operations that could potentially impact the above three - When performing migration operations, the wallet provider **SHOULD** attempt to notify the account owner of the migration details through all available messaging channels.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7405",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7405.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7405.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Portable Smart Contract Accounts (PSCA) address the lack of portability and compatibility faced by Smart Contract Accounts (SCA) across different wallet providers. Based on [ERC-1967](./eip-1967.md), the PSCA system allows users to easily migrate their SCAs between different wallets using new, randomly generated migration keys. This provides a similar experience to exporting an externally owned account (EOA) with a private key or mnemonic. The system ensures security by employing signatures and time locks, allowing users to verify and cancel migration operations during the lock period, thereby preventing potential malicious actions. PSCA offers a non-intrusive and cost-effective approach, enhancing the interoperability and composability within the Account Abstraction (AA) ecosystem.",
   "title": "Portable Smart Contract Accounts"

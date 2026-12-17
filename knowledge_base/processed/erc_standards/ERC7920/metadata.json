@@ -12,12 +12,18 @@
     }
   ],
   "id": "ERC7920",
+  "requires": [
+    "ERC-20",
+    "ERC-712"
+  ],
+  "security_considerations": "### Replay Protection This ERC focuses on generating composite messages and verifying their signatures. It does not contain mechanisms to prevent replays. Developers **must** ensure their applications can handle receiving the same message twice. ### Partial Message Verification During verification, care **must** be taken to ensure that **both** of these checks pass: 1. EIP-712 signature on the Merkle root is valid 2. Merkle proof is valid against the root ### User Understanding Wallets **must** communicate to users that they are signing multiple messages at once. Wallets **must** display of all message types before signing. To ensure batch signature requests are digestible, it is recommended to limit the maximum number of messages to 10. ### Merkle Tree Construction Merkle tree should be constructed in a consistent manner. 1. The hashing function **must** be `keccak256` 2. To ensure predictable/consistent proof sizes, implementations **must** pad leaves with zero hashes to reach next power of two to ensure balance. Let `n` be the number of messages. Before constructing the tree, compute the smallest `k` such that `2^(k-1) < n \u2264 2^k`. Insert zero hashes into the list of messages until list of messages is equal to `2^k`. 3. To ensure an implicit verification path, pairs **must** be sorted lexicographically before constructing parent hash.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7920",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7920.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7920.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC provides a standard for signing multiple typed-data messages with a single signature by encoding them into a Merkle tree. This allows components to independently verify messages, without requiring full knowledge of the others. It provides a significant UX improvement by reducing the number of signature prompts to one, while preserving the security and flexibility of the [EIP-712](./eip-712.md) standard. This ERC also gives applications the flexibility to verify messages in isolation, or in aggregate. This opens up new verification modalities: for e.g, an application can require that message (`x`) is only valid when signed in combination message (`y`).",
   "title": "Composite EIP-712 Signatures"

@@ -99,12 +99,21 @@
     }
   ],
   "id": "ERC8065",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-721",
+    "ERC-1155",
+    "ERC-6909"
+  ],
+  "security_considerations": "- Double-Remint Prevention: Each remint operation MUST include one or more unique nullifiers (`data.nullifiers`) to prevent double-remint attacks. - Reusing any nullifier MUST revert. - On success, all provided nullifiers MUST be marked as spent. - Over-Minting Protection: The total supply of ZWToken MAY temporarily exceed the supply of the underlying token. However, the surplus represents provably burnt tokens, which are permanently removed from circulation and cannot be redeemed. - Local Proof Generation: Circuits SHOULD remain as small and efficient as possible to enable users to generate zero-knowledge proofs locally (e.g., within browsers or mobile devices). This minimizes reliance on third-party provers that may introduce privacy leakage risks. - Provable Burn Address Security: Provable burn addresses MAY follow different generation schemes (e.g., as proposed in EIP-7503). The essential properties are: - These addresses MUST be non-operable and provably non-correspondent to any externally owned account (EOA) or smart contract. - Only the generator of the burn address MAY deterministically derive it, for instance, through a signature-derived scheme. - Implementations SHOULD prefer zk-friendly hash functions (e.g., Poseidon) in place of keccak256 to improve proof efficiency and reduce circuit size. - Burn and Remint Process Privacy: - Burn amounts SHOULD appear indistinguishable from ordinary transfers to prevent correlation with remint amounts. - Burn and remint events SHOULD be separated in time to reduce linkability. - Each burn operation MUST use a unique Provable Burn Address that can be used only once. - Fully On-Chain Operation: The protocol operates entirely on-chain and requires no trusted backend. It can be directly integrated into wallets or dApps without introducing custodial or centralized dependencies. - Commit Data Privacy: When generating proofs, users SHOULD retrieve as much commitment data as possible to maximize anonymity. Relying on selective or limited data sources may allow inference of the specific commit path being proven, weakening privacy guarantees.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8065",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8065.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8065.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC defines a standard for the Zero Knowledge Token Wrapper, a wrapper that adds privacy to tokens \u2014 including [ERC-20](./eip-20.md), [ERC-721](./eip-721.md), [ERC-1155](./eip-1155.md) and [ERC-6909](./eip-6909.md) \u2014 while preserving all of the tokens' original properties, such as transferability, tradability, and composability. It specifies [EIP-7503](./eip-7503.md)-style provable burn-and-remint flows, enabling users to break on-chain traceability and making privacy a native feature of all tokens on Ethereum.",
   "title": "Zero Knowledge Token Wrapper"

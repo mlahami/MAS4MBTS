@@ -67,12 +67,17 @@
     }
   ],
   "id": "ERC7208",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "The access control is separated into three layers: **Layer 1**: The **Data Point Registry** allocates for **Data Managers** and manages ownership (admin/write rights) of **Data Points**. **Layer 2**: The **Data Index** smart contract implements Access Control by managing Approvals of **Data Managers** to **Data Points**. It uses the **Data Point Registry** to verify who can grant/revoke this access. **Layer 3**: The **DataObject** manages trust relationship between the **DataPoint** and a **DataIndex** implementation and allows a trusted **DataIndex** to execute `write` operations. A common task for a **Data Object** is to store user-related data, while the **Data Manager** implements the logic for managing such data. Both **Data Objects** and **Data Managers** often require the management of user IDs. A **Data Index** can offer logic for user management (i.e. IDs based on `address`) that are independent of any particular implementation, but care must be taken in selecting these identifiers. If chosen improperly, they could hinder a **Data Manager**'s ability to migrate between different **Data Indexes**. No further security considerations are derived specifically from this ERC.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7208",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7208.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7208.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This ERC defines a series of interfaces for the abstraction of storage of on-chain data by implementing the logic functions that govern such data on independent smart contracts. \"On-chain Data Containers\" (ODCs) refer to the separation and indexing of data storage away from data management. We propose that on-chain data can be abstracted and stored in smart contracts called \"Data Objects\" (DO), which answer to external data indexing mechanisms named \"Data Points\" (DP). This data can be accessed and modified by implementing (one or many) separate smart contracts identified as \"Data Managers\" (DM). We introduce two mechanisms for access management: first, through a \"Data Index\" (DI) implementation, the \"Data Managers\" (DM) can be gated from accessing \"Data Objects\" (DO); second, a \"Data Poin",
   "title": "On-Chain Data Containers"

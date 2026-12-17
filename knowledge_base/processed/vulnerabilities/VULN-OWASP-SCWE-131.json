@@ -8,7 +8,7 @@
   "remediation": "- Include explicit domain separation tags in the signed message for every aggregate signature. - Verify domains on-chain and reject signatures from unknown domains. - Use well-reviewed libraries and EIP-712 style typed data for aggregate schemes.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CRYPTO\\SCWE-131.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CRYPTO/SCWE-131.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

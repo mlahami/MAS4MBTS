@@ -6,12 +6,17 @@
   "events": [],
   "functions": [],
   "id": "ERC7588",
+  "requires": [
+    "ERC-4844"
+  ],
+  "security_considerations": "This EIP does not introduce any new security risks or vulnerabilities, as the metadata is only an informational field that does not affect the execution or validity of blob transactions. However, users and applications should be aware of the following potential issues: - The metadata is not verified or enforced by the consensus layer, and therefore it may not be accurate or trustworthy. Users and applications should not rely on the metadata for critical or sensitive operations, and should always verify the contents and sources of the blobs themselves. - The metadata may contain malicious or harmful data, such as spam, phishing, malware, etc. Users and applications should not blindly trust or execute the metadata, and should always scan and sanitize the metadata before using it. - The metadata may increase the gas cost of blob transactions, as more data is included in the data field. Users and applications should balance the benefits and costs of using the metadata, and should optimize the size and format of the metadata to reduce the gas cost.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7588",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7588.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7588.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP introduces a standard for attaching metadata to blobs carried by blob transactions, as outlined in [EIP-4844](./eip-4844.md). The metadata is represented as a JSON object adhering to a predefined schema, and its string representation is placed in the data field of the blob transaction.",
   "title": "Blob Transactions Metadata JSON Schema"

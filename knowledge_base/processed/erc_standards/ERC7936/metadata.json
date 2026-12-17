@@ -51,12 +51,15 @@
     }
   ],
   "id": "ERC7936",
+  "requires": [],
+  "security_considerations": "This EIP is meant to significantly improve the security of the widely used proxy pattern.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7936",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7936.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7936.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "This EIP standardizes an interface for proxy contracts that allows callers to explicitly select which version of an implementation contract they want to interact with. Unlike traditional proxy patterns that only expose the latest implementation, this standard enables backward compatibility by maintaining access to previous implementations while supporting upgrades. The versioned proxy maintains a registry of implementation addresses mapped to version identifiers, allowing callers to specify their desired version at call time.",
   "title": "Versioned Proxy Contract Interface"

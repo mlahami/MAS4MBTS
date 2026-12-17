@@ -8,7 +8,7 @@
   "remediation": "- Impose upper bounds on loop iterations or batch sizes. - Use pagination/iterative processing with checkpoints. - Avoid on-chain iteration over untrusted lists; rely on off-chain aggregation with verifiable proofs (Merkle leaves).",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-DEFI\\SCWE-109.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-DEFI/SCWE-109.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

@@ -39,15 +39,26 @@
       "name": "invalidateNonce",
       "operation_type": "contract_interaction",
       "signature": "invalidateNonce(bytes32)"
+    },
+    {
+      "name": "authorizations",
+      "operation_type": "contract_interaction",
+      "signature": "authorizations(address,bytes32)"
     }
   ],
   "id": "ERC7741",
+  "requires": [
+    "ERC-712",
+    "ERC-1271"
+  ],
+  "security_considerations": "Operators have significant control over users and the signed message can lead to undesired outcomes. The expiration date should be set as short as feasible to reduce the chance of an unused signature leaking at a later point.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7741",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7741.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7741.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "A set of functions to enable meta-transactions and atomic interactions with contracts implementing an operator model, via signatures conforming to the [EIP-712](./eip-712.md) typed message signing specification.",
   "title": "Authorize Operator"

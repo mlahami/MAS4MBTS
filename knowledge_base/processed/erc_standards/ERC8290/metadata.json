@@ -17,12 +17,15 @@
     }
   ],
   "id": "ERC8290",
+  "requires": [],
+  "security_considerations": "Teleportation depends on the soundness of the source membership proof, canonical tree proof, and destination import proof. A failure in any of these checks can allow inflation, theft, or replay. Destination pools MUST ensure that imported value is backed by a source note that is locked, burned, or otherwise made unusable according to the source protocol's rules. If the source protocol does not prevent subsequent spending of a burned note, the destination protocol MUST account for that risk before accepting the source as canonical. The burn secret MUST be private until the teleport proof is generated. Reusing a burn secret across teleports is NOT RECOMMENDED. Destination pools MUST prevent replay by tracking nullifiers. Cross-destination replay MUST be prevented by binding the burn address and authorization message to the destination pool. Adapters MUST preserve the source protocol's exact commitment semantics. Incorrect hasher selection, field reduction, byte ordering, token encoding, or tree depth can make proofs unsound or make valid notes unimportable. Typed-data authorization, if used, MUST be bound to the destination chain, destination contract, canonical root, nullifiers, outputs, and withdrawals. This prevents a proof or signature from being replayed for a different import operation. Privacy can be weakened by timing, small anonymity sets, or canonical root update patterns. Implementations SHOULD batch root updates and user imports where practical.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8290",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8290.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8290.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard defines a method for exporting a shielded note from one UTXO-based privacy protocol and importing it into another without publicly withdrawing and re-depositing the underlying asset. Similar to [EIP-7503](./eip-7503.md), sender creates a note in source pool bound to a destination-specific burn address. A destination protocol imports the note by verifying that the burn commitment is included in a recognized source pool root, that the source root is included in a trusted canonical tree, and that the imported output preserves the source note's asset context.",
   "title": "Shielded Note Teleportation"

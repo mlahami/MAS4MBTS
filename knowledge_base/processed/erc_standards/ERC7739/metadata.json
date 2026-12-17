@@ -12,12 +12,20 @@
     }
   ],
   "id": "ERC7739",
+  "requires": [
+    "ERC-191",
+    "ERC-712",
+    "ERC-1271",
+    "ERC-5267"
+  ],
+  "security_considerations": "### Rejecting invalid `contentsName` Current major implementations of `eth_signTypedData` do not sanitize the names of custom types. A phishing website can craft a `contentsName` with control characters to break out of the `PersonalSign` type encoding, resulting in the wallet client asking the user to sign an opaque hash. Requiring on-chain sanitization of `contentsName` will block this phishing attack vector. ### Impossible to chain multiple signers of this kind An account that uses this method as replay protection for ERC-1271 signatures cannot have a signer that uses the same method. This is because a signature defines a `TypedDataSign` struct type with a member that has the type of the message being signed, and if the message being signed is another `TypedDataSign` struct, the resulting EIP-712 message will contain in its body two separate `TypedDataSign` types with incompatible contents, something that can't be represented in an EIP-712 request.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7739",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7739.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7739.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal defines a standard to prevent signature replays across multiple smart accounts when they are owned by a single Externally Owned Account (EOA). This is achieved through a defensive rehashing scheme for [ERC-1271](./eip-1271.md) verification using specific nested [EIP-712](./eip-712.md) typed structures, which preserves the readability of the signed contents during wallet client signature requests.",
   "title": "Readable Typed Signatures for Smart Accounts"

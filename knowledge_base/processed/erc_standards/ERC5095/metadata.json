@@ -74,15 +74,31 @@
       "name": "maxWithdraw",
       "operation_type": "contract_interaction",
       "signature": "maxWithdraw(address)"
+    },
+    {
+      "name": "underlying",
+      "operation_type": "contract_interaction",
+      "signature": "underlying()"
+    },
+    {
+      "name": "maturity",
+      "operation_type": "contract_interaction",
+      "signature": "maturity()"
     }
   ],
   "id": "ERC5095",
+  "requires": [
+    "ERC-20",
+    "ERC-2612"
+  ],
+  "security_considerations": "Fully permissionless use cases could fall prey to malicious implementations which only conform to the interface in this EIP but not the specification, failing to implement proper custodial functionality but offering the ability to purchase Principal Tokens through secondary markets. It is recommended that all integrators review each implementation for potential ways of losing user deposits before integrating. The `convertToUnderlying` method is an estimate useful for display purposes, and do _not_ have to confer the _exact_ amount of underlying assets their context suggests. As is common across many standards, it is strongly recommended to mirror the underlying token's `decimals` if at all possible, to eliminate possible sources of confusion and simplify integration across front-ends and for other off-chain users.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5095",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5095.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5095.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "Principal tokens represent ownership of an underlying [EIP-20](./eip-20.md) token at a future timestamp. This specification is an extension on the [EIP-20](./eip-20.md) token that provides basic functionality for depositing and withdrawing tokens and reading balances and the [EIP-2612](./eip-2612.md) specification that provides [EIP-712](./eip-712.md) signature based approvals.",
   "title": "Principal Token"

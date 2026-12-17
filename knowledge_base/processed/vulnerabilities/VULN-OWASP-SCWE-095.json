@@ -8,7 +8,7 @@
   "remediation": "- Avoid using `bytes32` to represent addresses when possible; prefer the native `address` type. - If `bytes32` is required for protocol compatibility, validate that the upper 12 bytes are zero before casting: ensure `uint256(destination) >> 160 == 0`. - Centralize the validation and conversion logic in a dedicated helper to prevent inconsistent handling. - Add unit tests and fuzzing to verify that malformed `bytes32` values are rejected.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-095.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-095.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

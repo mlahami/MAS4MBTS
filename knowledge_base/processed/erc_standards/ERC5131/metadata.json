@@ -62,12 +62,19 @@
     }
   ],
   "id": "ERC5131",
+  "requires": [
+    "ERC-137",
+    "ERC-181",
+    "ERC-634"
+  ],
+  "security_considerations": "The core purpose of this EIP is to enhance security and promote a safer way to authenticate wallet control and asset ownership when the main wallet is not needed and assets held by the main wallet do not need to be moved. Consider it a way to do 'read only' authentication.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5131",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5131.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5131.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This EIP links one or more signing wallets via Ethereum Name Service Specification ([EIP-137](./eip-137.md)) to prove control and asset ownership of a main wallet.",
   "title": "SAFE Authentication For ENS"

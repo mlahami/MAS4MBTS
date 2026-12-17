@@ -36,12 +36,15 @@
     }
   ],
   "id": "ERC6327",
+  "requires": [],
+  "security_considerations": "Since the pwdhash is public, it is possible to be crack the password. We estimate the Poseidon hash rate of RTX3090 would be 100Mhash/s, this is the estimate of crack time: 8 chars (number) : 1 secs 8 chars (number + english) : 25 days 8 chars (number + english + symbol) : 594 days 12 chars (number) : 10000 secs 12 chars (number + english) : 1023042 years 12 chars (number + english + symbol) : 116586246 years The crack difficulty of private key is 2^256, the crack difficulty of 40 chars (number + english + symbol) is 92^40, 92^40 > 2^256, so when password is 40 chars , it is more difficult to be crack than private key.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6327",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6327.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6327.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Elastic signature (ES) aims to sign data with a human friendly secret. The secret will be verified fully on-chain and is not stored anywhere. A user can change the secret as often as they need to. The secret does not have a fixed length. The secret will be like a password, which is a better understood concept than private key. This is specifically true for non-technical users. This EIP defines a smart contract interface to verify and authorize operations with ES.",
   "title": "Elastic Signature"

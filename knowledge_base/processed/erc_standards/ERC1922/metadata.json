@@ -17,12 +17,19 @@
     }
   ],
   "id": "ERC1922",
+  "requires": [
+    "ERC-165",
+    "ERC-196",
+    "ERC-197"
+  ],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1922",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1922.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1922.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following standard allows for the implementation of a standard contract API for the verification of zk-SNARKs (\"Zero-Knowledge Succinct Non-Interactive Arguments of Knowledge\"), also known as \"proofs\", \"arguments\", or \"commitments\". This standard provides basic functionality to load all necessary parameters for the verification of any zk-SNARK into a verifier contract, so that the proof may ultimately return a `true` or `false` response; corresponding to whether it has been verified or not verified.",
   "title": "zk-SNARK Verifier Standard"

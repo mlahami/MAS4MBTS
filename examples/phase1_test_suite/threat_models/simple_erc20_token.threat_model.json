@@ -1,839 +1,2842 @@
 {
-  "ercStandard": {
-    "id": "ERC20",
-    "name": "ERC-20",
-    "version": "EIP-20",
-    "description": "Fungible token standard defining transfer, approval, and allowance mechanisms."
-  },
-  "smartContract": {
-    "id": "SC1",
-    "contractName": "SimpleERC20Token",
-    "address": "N/A",
-    "compilerVersion": "^0.8.20"
-  },
   "actors": [
     {
-      "id": "ACT1",
-      "actorName": "Contract owner or admin",
-      "actorType": "Privileged user"
+      "actorName": "Contract administrator",
+      "actorType": "Privileged user",
+      "id": "ACT1"
     },
     {
-      "id": "ACT2",
       "actorName": "Asset holder",
-      "actorType": "External user"
+      "actorType": "External user",
+      "id": "ACT2"
     },
     {
-      "id": "ACT3",
-      "actorName": "Approved operator or spender",
-      "actorType": "Delegated user"
+      "actorName": "Approved delegate",
+      "actorType": "Delegated user",
+      "id": "ACT3"
     },
     {
-      "id": "ACT4",
-      "actorName": "Attacker",
-      "actorType": "Malicious external user"
+      "actorName": "External attacker",
+      "actorType": "Malicious user",
+      "id": "ACT4"
+    },
+    {
+      "actorName": "Compromised administrator",
+      "actorType": "Malicious privileged user",
+      "id": "ACT5"
+    }
+  ],
+  "assets": [
+    {
+      "assetName": "Token balances",
+      "assetType": "contract_state",
+      "criticality": "High",
+      "id": "A1"
+    },
+    {
+      "assetName": "Token allowances",
+      "assetType": "contract_state",
+      "criticality": "High",
+      "id": "A2"
+    },
+    {
+      "assetName": "Total supply",
+      "assetType": "contract_state",
+      "criticality": "High",
+      "id": "A3"
+    },
+    {
+      "assetName": "Ownership and roles",
+      "assetType": "Access control state",
+      "criticality": "High",
+      "id": "A4"
+    }
+  ],
+  "countermeasures": [
+    {
+      "countermeasureName": "Safe allowance update",
+      "description": "Reset the allowance to zero first, or use relative or signature-based updates.",
+      "id": "CM1",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-01.json",
+          "title": "Approval race condition"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-103",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-103.json",
+          "title": "ERC20 Approval Double-Spend (Allowance Race)"
+        },
+        {
+          "documentId": "vulnerability:VULN-SWC-114",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-SWC-114.json",
+          "title": "Transaction Order Dependence"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Supply cap",
+      "description": "Enforce a maximum supply when minting.",
+      "id": "CM2",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-06.json",
+          "title": "Unlimited token inflation by the issuer"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-116",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-116.json",
+          "title": "Missing Supply Cap Enforcement"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Two-step ownership transfer",
+      "description": "Require the pending owner to accept the transfer.",
+      "id": "CM3",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-06.json",
+          "title": "Loss of administrative control by single-step transfer"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-139",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-139.json",
+          "title": "Single-Step Ownership Transfer Without Confirmation"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Recipient validation",
+      "description": "Reject the zero address as a recipient.",
+      "id": "CM4",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-01.json",
+          "title": "Transfer to the zero address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-143",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-143.json",
+          "title": "Critical Address Parameters Not Validated for Zero Address"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Atomic accounting updates",
+      "description": "Update balances and supply together and test the invariant.",
+      "id": "CM5",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-04",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-04.json",
+          "title": "Violation of token accounting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SC02",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SC02.json",
+          "title": "SC02:2026 Business Logic Vulnerabilities"
+        },
+        {
+          "documentId": "vulnerability:VULN-ACCOUNTING-001",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ACCOUNTING-001.json",
+          "title": "Incorrect token accounting"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Multi-signature and timelock",
+      "description": "Hold privileged roles in a multi-signature wallet behind a timelock.",
+      "id": "CM6",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-07",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-07.json",
+          "title": "Administrative key compromise"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-155",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-155.json",
+          "title": "Single Point of Failure in Administrative Key Management"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Allowance verification",
+      "description": "Verify and decrease the caller allowance before moving tokens.",
+      "id": "CM7",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-02",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-02.json",
+          "title": "Delegated transfer without authorization"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Allowance decrease",
+      "description": "Decrease the allowance in the same transaction as the transfer.",
+      "id": "CM8",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-03",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-03.json",
+          "title": "Reuse of an allowance"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SC02",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SC02.json",
+          "title": "SC02:2026 Business Logic Vulnerabilities"
+        },
+        {
+          "documentId": "vulnerability:VULN-ACCOUNTING-001",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ACCOUNTING-001.json",
+          "title": "Incorrect token accounting"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Caller-bound allowance",
+      "description": "Index allowances by msg.sender or verify a signature of the holder.",
+      "id": "CM9",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-05",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-05.json",
+          "title": "Foreign allowance creation"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Role-based minting control",
+      "description": "Restrict token creation to an explicit owner or minter role.",
+      "id": "CM10",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-01.json",
+          "title": "Unauthorized token minting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "quote": "Insufficient authorization occurs when the contract does not verify whether a user has the appropriate permissions to perform specific actions.",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Guarded privilege management",
+      "description": "Protect ownership and role functions with an owner or admin-role check.",
+      "id": "CM11",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-05",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-05.json",
+          "title": "Privilege takeover"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-017",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-017.json",
+          "title": "Privileged Role Mismanagement"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Zero-address validation",
+      "description": "Reject the zero address for critical parameters.",
+      "id": "CM12",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-16",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-16.json",
+          "title": "Assignment of privileges to the zero address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-143",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-143.json",
+          "title": "Critical Address Parameters Not Validated for Zero Address"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Standard event emission",
+      "description": "Emit the transfer event on every movement.",
+      "id": "CM13",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-02",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-02.json",
+          "title": "Unobservable token movement"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-063",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-063.json",
+          "title": "Insecure Event Emission"
+        }
+      ]
+    },
+    {
+      "countermeasureName": "Standard event emission",
+      "description": "Emit the approval event on every change.",
+      "id": "CM14",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-03",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-03.json",
+          "title": "Unobservable approval"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-063",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-063.json",
+          "title": "Insecure Event Emission"
+        }
+      ]
+    }
+  ],
+  "entryPoints": [
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "allowance(address,address)",
+      "id": "EP1",
+      "operationType": "Contract interaction",
+      "stateMutability": "view",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "approve(address,uint256)",
+      "id": "EP2",
+      "operationType": "Approval management",
+      "stateMutability": "nonpayable",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "balanceOf(address)",
+      "id": "EP3",
+      "operationType": "Contract interaction",
+      "stateMutability": "view",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "decimals()",
+      "id": "EP4",
+      "operationType": "Contract interaction",
+      "stateMutability": "view",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "mint(address,uint256)",
+      "id": "EP5",
+      "operationType": "Token minting",
+      "stateMutability": "nonpayable",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "name()",
+      "id": "EP6",
+      "operationType": "Contract interaction",
+      "stateMutability": "view",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "Ownable",
+      "functionName": "owner()",
+      "id": "EP7",
+      "operationType": "Contract interaction",
+      "stateMutability": "view",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "Ownable",
+      "functionName": "renounceOwnership()",
+      "id": "EP8",
+      "operationType": "Contract interaction",
+      "stateMutability": "nonpayable",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "symbol()",
+      "id": "EP9",
+      "operationType": "Contract interaction",
+      "stateMutability": "view",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "totalSupply()",
+      "id": "EP10",
+      "operationType": "Contract interaction",
+      "stateMutability": "view",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "transfer(address,uint256)",
+      "id": "EP11",
+      "operationType": "Token transfer",
+      "stateMutability": "nonpayable",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "SimpleERC20Token",
+      "functionName": "transferFrom(address,address,uint256)",
+      "id": "EP12",
+      "operationType": "Delegated token transfer",
+      "stateMutability": "nonpayable",
+      "visibility": "public"
+    },
+    {
+      "definedIn": "Ownable",
+      "functionName": "transferOwnership(address)",
+      "id": "EP13",
+      "operationType": "Contract interaction",
+      "stateMutability": "nonpayable",
+      "visibility": "public"
+    }
+  ],
+  "ercStandard": {
+    "description": "This standard defines a new way to interact with a token contract while remaining backward compatible with [ERC-20]. It defines advanced features to interact with tokens. Namely, *operators* to send tokens on behalf of another address&mdash;contract or regular account&mdash;and send/receive *hooks* to offer token holders more control over their tokens. It takes advantage of [ERC-1820] to find out whether and where to notify contracts and regular addresses when they receive tokens as well as to allow compatibility with already-deployed contracts.",
+    "id": "ERC777",
+    "name": "ERC-777",
+    "version": "EIP-777"
+  },
+  "generation": {
+    "analysisMethod": "solc-ast",
+    "consideredStandards": [
+      "ERC-777",
+      "ERC-20",
+      "ERC-1820",
+      "ERC-165"
+    ],
+    "mode": "knowledge",
+    "warnings": []
+  },
+  "relations": [
+    {
+      "from": "ERC777",
+      "to": "SC1",
+      "type": "defines"
+    },
+    {
+      "from": "SC1",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "SC1",
+      "to": "A2",
+      "type": "protects"
+    },
+    {
+      "from": "SC1",
+      "to": "A3",
+      "type": "protects"
+    },
+    {
+      "from": "SC1",
+      "to": "A4",
+      "type": "protects"
+    },
+    {
+      "from": "SC1",
+      "to": "EP1",
+      "type": "exposes"
+    },
+    {
+      "from": "EP1",
+      "to": "A2",
+      "type": "accesses"
+    },
+    {
+      "from": "SC1",
+      "to": "EP2",
+      "type": "exposes"
+    },
+    {
+      "from": "EP2",
+      "to": "A2",
+      "type": "modifies"
+    },
+    {
+      "from": "SC1",
+      "to": "EP3",
+      "type": "exposes"
+    },
+    {
+      "from": "EP3",
+      "to": "A1",
+      "type": "accesses"
+    },
+    {
+      "from": "SC1",
+      "to": "EP4",
+      "type": "exposes"
+    },
+    {
+      "from": "SC1",
+      "to": "EP5",
+      "type": "exposes"
+    },
+    {
+      "from": "EP5",
+      "to": "A1",
+      "type": "modifies"
+    },
+    {
+      "from": "EP5",
+      "to": "A3",
+      "type": "modifies"
+    },
+    {
+      "from": "EP5",
+      "to": "A4",
+      "type": "accesses"
+    },
+    {
+      "from": "SC1",
+      "to": "EP6",
+      "type": "exposes"
+    },
+    {
+      "from": "SC1",
+      "to": "EP7",
+      "type": "exposes"
+    },
+    {
+      "from": "EP7",
+      "to": "A4",
+      "type": "accesses"
+    },
+    {
+      "from": "SC1",
+      "to": "EP8",
+      "type": "exposes"
+    },
+    {
+      "from": "EP8",
+      "to": "A4",
+      "type": "modifies"
+    },
+    {
+      "from": "SC1",
+      "to": "EP9",
+      "type": "exposes"
+    },
+    {
+      "from": "SC1",
+      "to": "EP10",
+      "type": "exposes"
+    },
+    {
+      "from": "EP10",
+      "to": "A3",
+      "type": "accesses"
+    },
+    {
+      "from": "SC1",
+      "to": "EP11",
+      "type": "exposes"
+    },
+    {
+      "from": "EP11",
+      "to": "A1",
+      "type": "modifies"
+    },
+    {
+      "from": "SC1",
+      "to": "EP12",
+      "type": "exposes"
+    },
+    {
+      "from": "EP12",
+      "to": "A1",
+      "type": "modifies"
+    },
+    {
+      "from": "EP12",
+      "to": "A2",
+      "type": "modifies"
+    },
+    {
+      "from": "SC1",
+      "to": "EP13",
+      "type": "exposes"
+    },
+    {
+      "from": "EP13",
+      "to": "A4",
+      "type": "modifies"
+    },
+    {
+      "from": "SC1",
+      "to": "ACT1",
+      "type": "interactsWith"
+    },
+    {
+      "from": "ACT1",
+      "to": "TL1",
+      "type": "has"
+    },
+    {
+      "from": "SC1",
+      "to": "ACT2",
+      "type": "interactsWith"
+    },
+    {
+      "from": "ACT2",
+      "to": "TL2",
+      "type": "has"
+    },
+    {
+      "from": "SC1",
+      "to": "ACT3",
+      "type": "interactsWith"
+    },
+    {
+      "from": "ACT3",
+      "to": "TL3",
+      "type": "has"
+    },
+    {
+      "from": "SC1",
+      "to": "ACT4",
+      "type": "interactsWith"
+    },
+    {
+      "from": "ACT4",
+      "to": "TL4",
+      "type": "has"
+    },
+    {
+      "from": "SC1",
+      "to": "ACT5",
+      "type": "interactsWith"
+    },
+    {
+      "from": "ACT5",
+      "to": "TL1",
+      "type": "has"
+    },
+    {
+      "from": "EP2",
+      "to": "T1",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T1",
+      "to": "ACT3",
+      "type": "performedBy"
+    },
+    {
+      "from": "T1",
+      "to": "A2",
+      "type": "targets"
+    },
+    {
+      "from": "SP1",
+      "to": "A2",
+      "type": "protects"
+    },
+    {
+      "from": "T1",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP1",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T1",
+      "to": "V1",
+      "type": "exploits"
+    },
+    {
+      "from": "T1",
+      "to": "CM1",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T1",
+      "to": "SP1",
+      "type": "violates"
+    },
+    {
+      "from": "T1",
+      "to": "TO1",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO1",
+      "to": "SP1",
+      "type": "verifies"
+    },
+    {
+      "from": "EP5",
+      "to": "T2",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T2",
+      "to": "ACT5",
+      "type": "performedBy"
+    },
+    {
+      "from": "T2",
+      "to": "A3",
+      "type": "targets"
+    },
+    {
+      "from": "SP2",
+      "to": "A3",
+      "type": "protects"
+    },
+    {
+      "from": "T2",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP2",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T2",
+      "to": "V2",
+      "type": "exploits"
+    },
+    {
+      "from": "T2",
+      "to": "CM2",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T2",
+      "to": "SP2",
+      "type": "violates"
+    },
+    {
+      "from": "T2",
+      "to": "TO2",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO2",
+      "to": "SP2",
+      "type": "verifies"
+    },
+    {
+      "from": "EP13",
+      "to": "T3",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T3",
+      "to": "ACT1",
+      "type": "performedBy"
+    },
+    {
+      "from": "T3",
+      "to": "A4",
+      "type": "targets"
+    },
+    {
+      "from": "SP3",
+      "to": "A4",
+      "type": "protects"
+    },
+    {
+      "from": "T3",
+      "to": "V3",
+      "type": "exploits"
+    },
+    {
+      "from": "T3",
+      "to": "CM3",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T3",
+      "to": "SP3",
+      "type": "violates"
+    },
+    {
+      "from": "T3",
+      "to": "TO3",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO3",
+      "to": "SP3",
+      "type": "verifies"
+    },
+    {
+      "from": "EP11",
+      "to": "T4",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "EP12",
+      "to": "T4",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T4",
+      "to": "ACT2",
+      "type": "performedBy"
+    },
+    {
+      "from": "T4",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP4",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T4",
+      "to": "V4",
+      "type": "exploits"
+    },
+    {
+      "from": "T4",
+      "to": "CM4",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T4",
+      "to": "SP4",
+      "type": "violates"
+    },
+    {
+      "from": "T4",
+      "to": "TO4",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO4",
+      "to": "SP4",
+      "type": "verifies"
+    },
+    {
+      "from": "EP5",
+      "to": "T5",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "EP11",
+      "to": "T5",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "EP12",
+      "to": "T5",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T5",
+      "to": "ACT4",
+      "type": "performedBy"
+    },
+    {
+      "from": "T5",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP5",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T5",
+      "to": "A3",
+      "type": "targets"
+    },
+    {
+      "from": "SP5",
+      "to": "A3",
+      "type": "protects"
+    },
+    {
+      "from": "T5",
+      "to": "V5",
+      "type": "exploits"
+    },
+    {
+      "from": "T5",
+      "to": "CM5",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T5",
+      "to": "SP5",
+      "type": "violates"
+    },
+    {
+      "from": "T5",
+      "to": "TO5",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO5",
+      "to": "SP5",
+      "type": "verifies"
+    },
+    {
+      "from": "EP5",
+      "to": "T6",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T6",
+      "to": "ACT5",
+      "type": "performedBy"
+    },
+    {
+      "from": "T6",
+      "to": "A4",
+      "type": "targets"
+    },
+    {
+      "from": "SP6",
+      "to": "A4",
+      "type": "protects"
+    },
+    {
+      "from": "T6",
+      "to": "A3",
+      "type": "targets"
+    },
+    {
+      "from": "SP6",
+      "to": "A3",
+      "type": "protects"
+    },
+    {
+      "from": "T6",
+      "to": "V6",
+      "type": "exploits"
+    },
+    {
+      "from": "T6",
+      "to": "CM6",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T6",
+      "to": "SP6",
+      "type": "violates"
+    },
+    {
+      "from": "T6",
+      "to": "TO6",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO6",
+      "to": "SP6",
+      "type": "verifies"
+    },
+    {
+      "from": "EP12",
+      "to": "T7",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T7",
+      "to": "ACT4",
+      "type": "performedBy"
+    },
+    {
+      "from": "T7",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP7",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T7",
+      "to": "A2",
+      "type": "targets"
+    },
+    {
+      "from": "SP7",
+      "to": "A2",
+      "type": "protects"
+    },
+    {
+      "from": "T7",
+      "to": "V7",
+      "type": "exploits"
+    },
+    {
+      "from": "T7",
+      "to": "CM7",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T7",
+      "to": "SP7",
+      "type": "violates"
+    },
+    {
+      "from": "T7",
+      "to": "TO7",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO7",
+      "to": "SP7",
+      "type": "verifies"
+    },
+    {
+      "from": "EP12",
+      "to": "T8",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T8",
+      "to": "ACT3",
+      "type": "performedBy"
+    },
+    {
+      "from": "T8",
+      "to": "A2",
+      "type": "targets"
+    },
+    {
+      "from": "SP8",
+      "to": "A2",
+      "type": "protects"
+    },
+    {
+      "from": "T8",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP8",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T8",
+      "to": "V8",
+      "type": "exploits"
+    },
+    {
+      "from": "T8",
+      "to": "CM8",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T8",
+      "to": "SP8",
+      "type": "violates"
+    },
+    {
+      "from": "T8",
+      "to": "TO8",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO8",
+      "to": "SP8",
+      "type": "verifies"
+    },
+    {
+      "from": "EP2",
+      "to": "T9",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "EP12",
+      "to": "T9",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T9",
+      "to": "ACT4",
+      "type": "performedBy"
+    },
+    {
+      "from": "T9",
+      "to": "A2",
+      "type": "targets"
+    },
+    {
+      "from": "SP9",
+      "to": "A2",
+      "type": "protects"
+    },
+    {
+      "from": "T9",
+      "to": "V9",
+      "type": "exploits"
+    },
+    {
+      "from": "T9",
+      "to": "CM9",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T9",
+      "to": "SP9",
+      "type": "violates"
+    },
+    {
+      "from": "T9",
+      "to": "TO9",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO9",
+      "to": "SP9",
+      "type": "verifies"
+    },
+    {
+      "from": "EP5",
+      "to": "T10",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T10",
+      "to": "ACT4",
+      "type": "performedBy"
+    },
+    {
+      "from": "T10",
+      "to": "A3",
+      "type": "targets"
+    },
+    {
+      "from": "SP10",
+      "to": "A3",
+      "type": "protects"
+    },
+    {
+      "from": "T10",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP10",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T10",
+      "to": "V10",
+      "type": "exploits"
+    },
+    {
+      "from": "T10",
+      "to": "CM10",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T10",
+      "to": "SP10",
+      "type": "violates"
+    },
+    {
+      "from": "T10",
+      "to": "TO10",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO10",
+      "to": "SP10",
+      "type": "verifies"
+    },
+    {
+      "from": "EP8",
+      "to": "T11",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "EP13",
+      "to": "T11",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T11",
+      "to": "ACT4",
+      "type": "performedBy"
+    },
+    {
+      "from": "T11",
+      "to": "A4",
+      "type": "targets"
+    },
+    {
+      "from": "SP11",
+      "to": "A4",
+      "type": "protects"
+    },
+    {
+      "from": "T11",
+      "to": "V11",
+      "type": "exploits"
+    },
+    {
+      "from": "T11",
+      "to": "CM11",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T11",
+      "to": "SP11",
+      "type": "violates"
+    },
+    {
+      "from": "T11",
+      "to": "TO11",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO11",
+      "to": "SP11",
+      "type": "verifies"
+    },
+    {
+      "from": "EP13",
+      "to": "T12",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T12",
+      "to": "ACT1",
+      "type": "performedBy"
+    },
+    {
+      "from": "T12",
+      "to": "A4",
+      "type": "targets"
+    },
+    {
+      "from": "SP12",
+      "to": "A4",
+      "type": "protects"
+    },
+    {
+      "from": "T12",
+      "to": "V12",
+      "type": "exploits"
+    },
+    {
+      "from": "T12",
+      "to": "CM12",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T12",
+      "to": "SP12",
+      "type": "violates"
+    },
+    {
+      "from": "T12",
+      "to": "TO12",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO12",
+      "to": "SP12",
+      "type": "verifies"
+    },
+    {
+      "from": "EP5",
+      "to": "T13",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "EP11",
+      "to": "T13",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "EP12",
+      "to": "T13",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T13",
+      "to": "ACT4",
+      "type": "performedBy"
+    },
+    {
+      "from": "T13",
+      "to": "A1",
+      "type": "targets"
+    },
+    {
+      "from": "SP13",
+      "to": "A1",
+      "type": "protects"
+    },
+    {
+      "from": "T13",
+      "to": "V13",
+      "type": "exploits"
+    },
+    {
+      "from": "T13",
+      "to": "CM13",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T13",
+      "to": "SP13",
+      "type": "violates"
+    },
+    {
+      "from": "T13",
+      "to": "TO13",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO13",
+      "to": "SP13",
+      "type": "verifies"
+    },
+    {
+      "from": "EP2",
+      "to": "T14",
+      "type": "mayTrigger"
+    },
+    {
+      "from": "T14",
+      "to": "ACT3",
+      "type": "performedBy"
+    },
+    {
+      "from": "T14",
+      "to": "A2",
+      "type": "targets"
+    },
+    {
+      "from": "SP14",
+      "to": "A2",
+      "type": "protects"
+    },
+    {
+      "from": "T14",
+      "to": "V14",
+      "type": "exploits"
+    },
+    {
+      "from": "T14",
+      "to": "CM14",
+      "type": "mitigatedBy"
+    },
+    {
+      "from": "T14",
+      "to": "SP14",
+      "type": "violates"
+    },
+    {
+      "from": "T14",
+      "to": "TO14",
+      "type": "validatedBy"
+    },
+    {
+      "from": "TO14",
+      "to": "SP14",
+      "type": "verifies"
+    }
+  ],
+  "securityProperties": [
+    {
+      "description": "Total spending never exceeds the allowance intended by the holder.",
+      "id": "SP1",
+      "knowledgeSources": [
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "set the allowance first to `0` before setting it to another value for the same spender",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        }
+      ],
+      "propertyName": "Allowance bounded spending"
+    },
+    {
+      "description": "Supply never exceeds its declared maximum.",
+      "id": "SP2",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-06.json",
+          "title": "Unlimited token inflation by the issuer"
+        }
+      ],
+      "propertyName": "Bounded supply"
+    },
+    {
+      "description": "Ownership only moves to an account that can exercise it.",
+      "id": "SP3",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-06.json",
+          "title": "Loss of administrative control by single-step transfer"
+        }
+      ],
+      "propertyName": "Ownership continuity"
+    },
+    {
+      "description": "Transfers never credit the zero address.",
+      "id": "SP4",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-01.json",
+          "title": "Transfer to the zero address"
+        }
+      ],
+      "propertyName": "Valid recipient"
+    },
+    {
+      "description": "The sum of balances equals the total supply after every operation.",
+      "id": "SP5",
+      "knowledgeSources": [
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "Returns the total token supply.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        }
+      ],
+      "propertyName": "Supply conservation"
+    },
+    {
+      "description": "No single key can arbitrarily affect token value.",
+      "id": "SP6",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-07",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-07.json",
+          "title": "Administrative key compromise"
+        }
+      ],
+      "propertyName": "Bounded administrative power"
+    },
+    {
+      "description": "Tokens move only with the authorization of their holder.",
+      "id": "SP7",
+      "knowledgeSources": [
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "The function SHOULD `throw` unless the `_from` account has deliberately authorized the sender of the message via some mechanism.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        }
+      ],
+      "propertyName": "Delegated transfer authorization"
+    },
+    {
+      "description": "Each delegated transfer decreases the remaining allowance.",
+      "id": "SP8",
+      "knowledgeSources": [
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "Returns the amount which `_spender` is still allowed to withdraw from `_owner`.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        }
+      ],
+      "propertyName": "Allowance consumption"
+    },
+    {
+      "description": "Only the holder grants allowances on its tokens.",
+      "id": "SP9",
+      "knowledgeSources": [
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "Allows `_spender` to withdraw from your account multiple times, up to the `_value` amount.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        }
+      ],
+      "propertyName": "Allowance ownership"
+    },
+    {
+      "description": "Only authorized actors can create tokens.",
+      "id": "SP10",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-01.json",
+          "title": "Unauthorized token minting"
+        }
+      ],
+      "propertyName": "Mint authorization"
+    },
+    {
+      "description": "Only current administrators can change ownership or roles.",
+      "id": "SP11",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-05",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-05.json",
+          "title": "Privilege takeover"
+        }
+      ],
+      "propertyName": "Privilege assignment integrity"
+    },
+    {
+      "description": "Privileged roles are held by non-zero addresses.",
+      "id": "SP12",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-16",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-16.json",
+          "title": "Assignment of privileges to the zero address"
+        }
+      ],
+      "propertyName": "Valid privileged accounts"
+    },
+    {
+      "description": "Every token movement emits the standard event.",
+      "id": "SP13",
+      "knowledgeSources": [
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "MUST trigger when tokens are transferred, including zero value transfers.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        }
+      ],
+      "propertyName": "Transfer observability"
+    },
+    {
+      "description": "Every approval change emits the standard event.",
+      "id": "SP14",
+      "knowledgeSources": [
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "MUST trigger on any successful call to `approve(address _spender, uint256 _value)`.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        }
+      ],
+      "propertyName": "Approval observability"
+    }
+  ],
+  "smartContract": {
+    "address": "N/A",
+    "compilerVersion": "^0.8.20",
+    "contractName": "SimpleERC20Token",
+    "id": "SC1"
+  },
+  "testObjectives": [
+    {
+      "expectedBehavior": "Reordering an allowance update and a delegated transfer never spends old plus new allowance.",
+      "id": "TO1",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-01.json",
+          "title": "Approval race condition"
+        }
+      ],
+      "objectiveName": "Interleave approve and transferFrom"
+    },
+    {
+      "expectedBehavior": "Minting above the maximum supply reverts.",
+      "id": "TO2",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-06.json",
+          "title": "Unlimited token inflation by the issuer"
+        }
+      ],
+      "objectiveName": "Exceed the cap"
+    },
+    {
+      "expectedBehavior": "Ownership does not change until the new owner accepts it.",
+      "id": "TO3",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-06.json",
+          "title": "Loss of administrative control by single-step transfer"
+        }
+      ],
+      "objectiveName": "Confirm ownership acceptance"
+    },
+    {
+      "expectedBehavior": "Transfers to the zero address revert.",
+      "id": "TO4",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-01.json",
+          "title": "Transfer to the zero address"
+        }
+      ],
+      "objectiveName": "Reject zero recipient"
+    },
+    {
+      "expectedBehavior": "After any sequence of operations the sum of balances equals totalSupply.",
+      "id": "TO5",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-04",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-04.json",
+          "title": "Violation of token accounting"
+        }
+      ],
+      "objectiveName": "Check the supply invariant"
+    },
+    {
+      "expectedBehavior": "The effect of one privileged account is bounded by a cap, delay or multi-signature.",
+      "id": "TO6",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-07",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-07.json",
+          "title": "Administrative key compromise"
+        }
+      ],
+      "objectiveName": "Measure administrator impact"
+    },
+    {
+      "expectedBehavior": "transferFrom reverts when the caller has no allowance.",
+      "id": "TO7",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-02",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-02.json",
+          "title": "Delegated transfer without authorization"
+        }
+      ],
+      "objectiveName": "Reject transfer without allowance"
+    },
+    {
+      "expectedBehavior": "A second transferFrom beyond the remaining allowance reverts.",
+      "id": "TO8",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-03",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-03.json",
+          "title": "Reuse of an allowance"
+        }
+      ],
+      "objectiveName": "Spend an allowance twice"
+    },
+    {
+      "expectedBehavior": "No unprivileged caller can increase the allowance granted by another holder.",
+      "id": "TO9",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-05",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-05.json",
+          "title": "Foreign allowance creation"
+        }
+      ],
+      "objectiveName": "Reject foreign approval"
+    },
+    {
+      "expectedBehavior": "Calling the minting entry point from an unprivileged account reverts and leaves supply and balances unchanged.",
+      "id": "TO10",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-01.json",
+          "title": "Unauthorized token minting"
+        }
+      ],
+      "objectiveName": "Reject unauthorized minting"
+    },
+    {
+      "expectedBehavior": "Ownership and role functions revert for unprivileged callers.",
+      "id": "TO11",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-05",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-05.json",
+          "title": "Privilege takeover"
+        }
+      ],
+      "objectiveName": "Reject unauthorized privilege change"
+    },
+    {
+      "expectedBehavior": "Assigning a role to the zero address reverts.",
+      "id": "TO12",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-16",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-16.json",
+          "title": "Assignment of privileges to the zero address"
+        }
+      ],
+      "objectiveName": "Reject zero address"
+    },
+    {
+      "expectedBehavior": "Each movement emits the event with matching parties and amount.",
+      "id": "TO13",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-02",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-02.json",
+          "title": "Unobservable token movement"
+        }
+      ],
+      "objectiveName": "Observe transfer event"
+    },
+    {
+      "expectedBehavior": "Each approval emits the event with matching parties.",
+      "id": "TO14",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-03",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-03.json",
+          "title": "Unobservable approval"
+        }
+      ],
+      "objectiveName": "Observe approval event"
+    }
+  ],
+  "threats": [
+    {
+      "STRIDECategory": "Tampering",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "approve(address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 37
+            }
+          ],
+          "entryPoint": "approve(address,uint256)",
+          "rationale": [
+            "!contract:relative_allowance_functions"
+          ],
+          "status": "exposed"
+        }
+      ],
+      "description": "A spender orders a transfer before an allowance update and consumes both the old and the new allowance.",
+      "id": "T1",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-01.json",
+          "title": "Approval race condition"
+        },
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "set the allowance first to `0` before setting it to another value for the same spender",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-103",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-103.json",
+          "title": "ERC20 Approval Double-Spend (Allowance Race)"
+        },
+        {
+          "documentId": "vulnerability:VULN-SWC-114",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-SWC-114.json",
+          "title": "Transaction Order Dependence"
+        },
+        {
+          "documentId": "vulnerability:VULN-ORDERING-001",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ORDERING-001.json",
+          "title": "Transaction-ordering dependent allowance update"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-142",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-142.json",
+          "title": "Extractable Value from Predictable Transaction Ordering"
+        }
+      ],
+      "patternId": "TP-ERC20-01",
+      "status": "exposed",
+      "threatName": "Approval race condition"
+    },
+    {
+      "STRIDECategory": "Tampering",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "mint(address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 51
+            }
+          ],
+          "entryPoint": "mint(address,uint256)",
+          "rationale": [
+            "!supply_bound_check"
+          ],
+          "status": "exposed"
+        }
+      ],
+      "description": "The authorized minter creates an unbounded amount of tokens and dilutes holders.",
+      "id": "T2",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-06.json",
+          "title": "Unlimited token inflation by the issuer"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-116",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-116.json",
+          "title": "Missing Supply Cap Enforcement"
+        }
+      ],
+      "patternId": "TP-ERC20-06",
+      "status": "exposed",
+      "threatName": "Unlimited token inflation by the issuer"
+    },
+    {
+      "STRIDECategory": "Denial of Service",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "transferOwnership(address)",
+              "file": "@openzeppelin/contracts/access/Ownable.sol",
+              "line": 84
+            }
+          ],
+          "entryPoint": "transferOwnership(address)",
+          "rationale": [
+            "!contract:two_step_ownership"
+          ],
+          "status": "exposed"
+        }
+      ],
+      "description": "Ownership is transferred in one step to a wrong or uncontrolled address.",
+      "id": "T3",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-06",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-06.json",
+          "title": "Loss of administrative control by single-step transfer"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-139",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-139.json",
+          "title": "Single-Step Ownership Transfer Without Confirmation"
+        }
+      ],
+      "patternId": "TP-GEN-06",
+      "status": "exposed",
+      "threatName": "Loss of administrative control by single-step transfer"
+    },
+    {
+      "STRIDECategory": "Denial of Service",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "transfer(address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 30
+            }
+          ],
+          "entryPoint": "transfer(address,uint256)",
+          "rationale": [
+            "!zero_address_check"
+          ],
+          "status": "exposed"
+        },
+        {
+          "codeEvidence": [
+            {
+              "detail": "transferFrom(address,address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 43
+            }
+          ],
+          "entryPoint": "transferFrom(address,address,uint256)",
+          "rationale": [
+            "!zero_address_check"
+          ],
+          "status": "exposed"
+        }
+      ],
+      "description": "Tokens are sent to the zero address and lost, without the burn being accounted for.",
+      "id": "T4",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-01.json",
+          "title": "Transfer to the zero address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-143",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-143.json",
+          "title": "Critical Address Parameters Not Validated for Zero Address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-095",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-095.json",
+          "title": "Missing Destination Address Size Check"
+        }
+      ],
+      "patternId": "TP-TOK-01",
+      "status": "exposed",
+      "threatName": "Transfer to the zero address"
+    },
+    {
+      "STRIDECategory": "Tampering",
+      "assessments": [
+        {
+          "codeEvidence": [],
+          "entryPoint": "mint(address,uint256)",
+          "rationale": [],
+          "status": "undetermined"
+        },
+        {
+          "codeEvidence": [],
+          "entryPoint": "transfer(address,uint256)",
+          "rationale": [],
+          "status": "undetermined"
+        },
+        {
+          "codeEvidence": [],
+          "entryPoint": "transferFrom(address,address,uint256)",
+          "rationale": [],
+          "status": "undetermined"
+        }
+      ],
+      "description": "An operation breaks the relation between balances and total supply.",
+      "id": "T5",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-04",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-04.json",
+          "title": "Violation of token accounting"
+        },
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "Returns the total token supply.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SC02",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SC02.json",
+          "title": "SC02:2026 Business Logic Vulnerabilities"
+        },
+        {
+          "documentId": "vulnerability:VULN-ACCOUNTING-001",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ACCOUNTING-001.json",
+          "title": "Incorrect token accounting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-110",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-110.json",
+          "title": "Fee-On-Transfer Token Misaccounting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-111",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-111.json",
+          "title": "Rebase Token Balance Drift"
+        }
+      ],
+      "patternId": "TP-ERC20-04",
+      "status": "undetermined",
+      "threatName": "Violation of token accounting"
+    },
+    {
+      "STRIDECategory": "Elevation of Privilege",
+      "assessments": [
+        {
+          "codeEvidence": [],
+          "entryPoint": "mint(address,uint256)",
+          "rationale": [],
+          "status": "undetermined"
+        }
+      ],
+      "description": "The key of the privileged account is compromised and used to create tokens or change privileges.",
+      "id": "T6",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-07",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-07.json",
+          "title": "Administrative key compromise"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-155",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-155.json",
+          "title": "Single Point of Failure in Administrative Key Management"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-129",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-129.json",
+          "title": "Single EOA Admin Without Rotation"
+        }
+      ],
+      "patternId": "TP-GEN-07",
+      "status": "undetermined",
+      "threatName": "Administrative key compromise"
+    },
+    {
+      "STRIDECategory": "Elevation of Privilege",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "allowances",
+              "file": "SimpleERC20Token.sol",
+              "line": 44
+            }
+          ],
+          "entryPoint": "transferFrom(address,address,uint256)",
+          "rationale": [
+            "consumes_allowance"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "A caller transfers the tokens of another account without any allowance.",
+      "id": "T7",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-02",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-02.json",
+          "title": "Delegated transfer without authorization"
+        },
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "The function SHOULD `throw` unless the `_from` account has deliberately authorized the sender of the message via some mechanism.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
+        }
+      ],
+      "patternId": "TP-ERC20-02",
+      "status": "mitigated",
+      "threatName": "Delegated transfer without authorization"
+    },
+    {
+      "STRIDECategory": "Tampering",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "allowances",
+              "file": "SimpleERC20Token.sol",
+              "line": 44
+            }
+          ],
+          "entryPoint": "transferFrom(address,address,uint256)",
+          "rationale": [
+            "consumes_allowance"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "The allowance is verified but not decreased, so the spender can use it repeatedly.",
+      "id": "T8",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-03",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-03.json",
+          "title": "Reuse of an allowance"
+        },
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "Returns the amount which `_spender` is still allowed to withdraw from `_owner`.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SC02",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SC02.json",
+          "title": "SC02:2026 Business Logic Vulnerabilities"
+        },
+        {
+          "documentId": "vulnerability:VULN-ACCOUNTING-001",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ACCOUNTING-001.json",
+          "title": "Incorrect token accounting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-110",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-110.json",
+          "title": "Fee-On-Transfer Token Misaccounting"
+        }
+      ],
+      "patternId": "TP-ERC20-03",
+      "status": "mitigated",
+      "threatName": "Reuse of an allowance"
+    },
+    {
+      "STRIDECategory": "Spoofing",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "approve(address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 37
+            }
+          ],
+          "entryPoint": "approve(address,uint256)",
+          "rationale": [
+            "!writes_foreign_allowance"
+          ],
+          "status": "mitigated"
+        },
+        {
+          "codeEvidence": [
+            {
+              "detail": "transferFrom(address,address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 43
+            }
+          ],
+          "entryPoint": "transferFrom(address,address,uint256)",
+          "rationale": [
+            "!writes_foreign_allowance"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "A caller sets an allowance on the tokens of another account.",
+      "id": "T9",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-ERC20-05",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-ERC20-05.json",
+          "title": "Foreign allowance creation"
+        },
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "Allows `_spender` to withdraw from your account multiple times, up to the `_value` amount.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
+        }
+      ],
+      "patternId": "TP-ERC20-05",
+      "status": "mitigated",
+      "threatName": "Foreign allowance creation"
+    },
+    {
+      "STRIDECategory": "Elevation of Privilege",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "owner() != _msgSender()",
+              "file": "@openzeppelin/contracts/access/Ownable.sol",
+              "line": 64
+            }
+          ],
+          "entryPoint": "mint(address,uint256)",
+          "rationale": [
+            "caller_authorized"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "An actor without the minting privilege creates tokens for an arbitrary account.",
+      "id": "T10",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-01",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-01.json",
+          "title": "Unauthorized token minting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "quote": "Insufficient authorization occurs when the contract does not verify whether a user has the appropriate permissions to perform specific actions.",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
+        }
+      ],
+      "patternId": "TP-GEN-01",
+      "status": "mitigated",
+      "threatName": "Unauthorized token minting"
+    },
+    {
+      "STRIDECategory": "Elevation of Privilege",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "owner() != _msgSender()",
+              "file": "@openzeppelin/contracts/access/Ownable.sol",
+              "line": 64
+            }
+          ],
+          "entryPoint": "renounceOwnership()",
+          "rationale": [
+            "caller_authorized"
+          ],
+          "status": "mitigated"
+        },
+        {
+          "codeEvidence": [
+            {
+              "detail": "owner() != _msgSender()",
+              "file": "@openzeppelin/contracts/access/Ownable.sol",
+              "line": 64
+            }
+          ],
+          "entryPoint": "transferOwnership(address)",
+          "rationale": [
+            "caller_authorized"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "An unprivileged actor modifies ownership or role assignments and gains administrative control.",
+      "id": "T11",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-05",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-05.json",
+          "title": "Privilege takeover"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-017",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-017.json",
+          "title": "Privileged Role Mismanagement"
+        }
+      ],
+      "patternId": "TP-GEN-05",
+      "status": "mitigated",
+      "threatName": "Privilege takeover"
+    },
+    {
+      "STRIDECategory": "Denial of Service",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "newOwner == address(0)",
+              "file": "@openzeppelin/contracts/access/Ownable.sol",
+              "line": 85
+            }
+          ],
+          "entryPoint": "transferOwnership(address)",
+          "rationale": [
+            "zero_address_check"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "A critical role is assigned to the zero address and can no longer be exercised.",
+      "id": "T12",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-GEN-16",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-GEN-16.json",
+          "title": "Assignment of privileges to the zero address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-143",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-143.json",
+          "title": "Critical Address Parameters Not Validated for Zero Address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-145",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-145.json",
+          "title": "Unvalidated Constructor Parameters"
+        }
+      ],
+      "patternId": "TP-GEN-16",
+      "status": "mitigated",
+      "threatName": "Assignment of privileges to the zero address"
+    },
+    {
+      "STRIDECategory": "Repudiation",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "mint(address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 51
+            }
+          ],
+          "entryPoint": "mint(address,uint256)",
+          "rationale": [
+            "emits_transfer_event"
+          ],
+          "status": "mitigated"
+        },
+        {
+          "codeEvidence": [
+            {
+              "detail": "transfer(address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 30
+            }
+          ],
+          "entryPoint": "transfer(address,uint256)",
+          "rationale": [
+            "emits_transfer_event"
+          ],
+          "status": "mitigated"
+        },
+        {
+          "codeEvidence": [
+            {
+              "detail": "transferFrom(address,address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 43
+            }
+          ],
+          "entryPoint": "transferFrom(address,address,uint256)",
+          "rationale": [
+            "emits_transfer_event"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "A token movement emits no transfer event and escapes off-chain monitoring.",
+      "id": "T13",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-02",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-02.json",
+          "title": "Unobservable token movement"
+        },
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "MUST trigger when tokens are transferred, including zero value transfers.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-063",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-063.json",
+          "title": "Insecure Event Emission"
+        }
+      ],
+      "patternId": "TP-TOK-02",
+      "status": "mitigated",
+      "threatName": "Unobservable token movement"
+    },
+    {
+      "STRIDECategory": "Repudiation",
+      "assessments": [
+        {
+          "codeEvidence": [
+            {
+              "detail": "approve(address,uint256)",
+              "file": "SimpleERC20Token.sol",
+              "line": 37
+            }
+          ],
+          "entryPoint": "approve(address,uint256)",
+          "rationale": [
+            "emits_approval_event"
+          ],
+          "status": "mitigated"
+        }
+      ],
+      "description": "An approval emits no event, so holders cannot detect or revoke it.",
+      "id": "T14",
+      "knowledgeSources": [
+        {
+          "documentId": "threat_pattern:TP-TOK-03",
+          "origin": "pattern",
+          "sourcePath": "knowledge_base/processed/threat_patterns/TP-TOK-03.json",
+          "title": "Unobservable approval"
+        },
+        {
+          "documentId": "erc:ERC20",
+          "origin": "curated",
+          "quote": "MUST trigger on any successful call to `approve(address _spender, uint256 _value)`.",
+          "sourcePath": "knowledge_base/processed/erc_standards/ERC20/metadata.json",
+          "title": "ERC-20 Token Standard"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-063",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-063.json",
+          "title": "Insecure Event Emission"
+        }
+      ],
+      "patternId": "TP-TOK-03",
+      "status": "mitigated",
+      "threatName": "Unobservable approval"
     }
   ],
   "trustLevels": [
     {
       "id": "TL1",
-      "levelName": "Trusted administrator",
+      "levelName": "Administrator",
       "permissions": [
-        "manage privileged functions"
+        "call privileged entry points"
       ]
     },
     {
       "id": "TL2",
       "levelName": "Asset holder",
       "permissions": [
-        "transfer owned assets",
-        "approve delegated access"
+        "use owned assets",
+        "grant approvals"
       ]
     },
     {
       "id": "TL3",
       "levelName": "Approved delegate",
       "permissions": [
-        "operate within granted approvals"
+        "act within granted approvals"
       ]
     },
     {
       "id": "TL4",
-      "levelName": "Untrusted external user",
+      "levelName": "Untrusted",
       "permissions": [
-        "call public functions"
+        "call public entry points"
       ]
-    }
-  ],
-  "assets": [
-    {
-      "id": "A1",
-      "assetName": "Token balances",
-      "assetType": "Contract state",
-      "criticality": "High"
-    },
-    {
-      "id": "A2",
-      "assetName": "Token allowances",
-      "assetType": "Contract state",
-      "criticality": "High"
-    },
-    {
-      "id": "A3",
-      "assetName": "Total supply",
-      "assetType": "Contract state",
-      "criticality": "High"
-    },
-    {
-      "id": "A4",
-      "assetName": "Contract ownership or roles",
-      "assetType": "Access control state",
-      "criticality": "High"
-    }
-  ],
-  "entryPoints": [
-    {
-      "id": "EP1",
-      "functionName": "totalSupply()",
-      "visibility": "public",
-      "operationType": "Contract interaction"
-    },
-    {
-      "id": "EP2",
-      "functionName": "balanceOf(address)",
-      "visibility": "public",
-      "operationType": "Contract interaction"
-    },
-    {
-      "id": "EP3",
-      "functionName": "allowance(address,address)",
-      "visibility": "public",
-      "operationType": "Contract interaction"
-    },
-    {
-      "id": "EP4",
-      "functionName": "transfer(address,uint256)",
-      "visibility": "public",
-      "operationType": "Token transfer"
-    },
-    {
-      "id": "EP5",
-      "functionName": "approve(address,uint256)",
-      "visibility": "public",
-      "operationType": "Approval management"
-    },
-    {
-      "id": "EP6",
-      "functionName": "transferFrom(address,address,uint256)",
-      "visibility": "public",
-      "operationType": "Delegated token transfer"
-    },
-    {
-      "id": "EP7",
-      "functionName": "mint(address,uint256)",
-      "visibility": "public",
-      "operationType": "Token minting"
     }
   ],
   "vulnerabilities": [
     {
-      "id": "V1",
-      "vulnerabilityName": "Transaction-ordering dependent allowance update",
-      "category": "Transaction ordering",
-      "severity": "Medium",
       "CWE": "CWE-362",
+      "OWASP": "SCWE-103",
       "SWC": "SWC-114",
+      "category": "Transaction ordering",
+      "id": "V1",
       "knowledgeSources": [
         {
-          "chunkId": "threat_pattern:TP-ERC20-ALLOWANCE-001#chunk:001",
-          "documentId": "threat_pattern:TP-ERC20-ALLOWANCE-001",
-          "title": "ERC-20 approval race condition",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ERC20-ALLOWANCE-001.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-103#chunk:001",
           "documentId": "vulnerability:VULN-OWASP-SCWE-103",
-          "title": "ERC20 Approval Double-Spend (Allowance Race)",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-103.json"
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-103.json",
+          "title": "ERC20 Approval Double-Spend (Allowance Race)"
         },
         {
-          "chunkId": "vulnerability:VULN-ORDERING-001#chunk:001",
+          "documentId": "vulnerability:VULN-SWC-114",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-SWC-114.json",
+          "title": "Transaction Order Dependence"
+        },
+        {
           "documentId": "vulnerability:VULN-ORDERING-001",
-          "title": "Transaction-ordering dependent allowance update",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-ORDERING-001.json"
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ORDERING-001.json",
+          "title": "Transaction-ordering dependent allowance update"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-142",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-142.json",
+          "title": "Extractable Value from Predictable Transaction Ordering"
         }
-      ]
+      ],
+      "severity": "Medium",
+      "vulnerabilityName": "Transaction-order dependent allowance update"
     },
     {
-      "id": "V2",
-      "vulnerabilityName": "Incorrect accounting",
-      "category": "Business logic",
-      "severity": "High",
-      "CWE": "CWE-682",
+      "CWE": "CWE-693",
+      "OWASP": "SCWE-116",
       "SWC": "N/A",
+      "category": "Business logic",
+      "id": "V2",
       "knowledgeSources": [
         {
-          "chunkId": "vulnerability:VULN-OWASP-SC02#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SC02",
-          "title": "SC02:2026 Business Logic Vulnerabilities",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SC02.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SC10#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SC10",
-          "title": "SC10:2026 Proxy & Upgradeability Vulnerabilities",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SC10.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-035#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SCWE-035",
-          "title": "Insecure Delegatecall Usage",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-035.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SC01#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SC01",
-          "title": "SC01:2026 Access Control Vulnerabilities",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SC01.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-097#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SCWE-097",
-          "title": "Missing Explicit Function Visibility",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-097.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-103#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SCWE-103",
-          "title": "ERC20 Approval Double-Spend (Allowance Race)",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-103.json"
-        },
-        {
-          "chunkId": "threat_pattern:TP-ACCOUNTING-001#chunk:001",
-          "documentId": "threat_pattern:TP-ACCOUNTING-001",
-          "title": "Token accounting invariant violation",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ACCOUNTING-001.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-ACCOUNTING-001#chunk:001",
-          "documentId": "vulnerability:VULN-ACCOUNTING-001",
-          "title": "Incorrect token accounting",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-ACCOUNTING-001.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-137#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SCWE-137",
-          "title": "Read-Only Reentrancy via View Function State Staleness",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-137.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-005#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SCWE-005",
-          "title": "Insecure Upgradeable Proxy Design",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-005.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-SWC-100#chunk:001",
-          "documentId": "vulnerability:VULN-SWC-100",
-          "title": "Please note, this content is no longer actively maintained.",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-SWC-100.json"
-        },
-        {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-116#chunk:001",
           "documentId": "vulnerability:VULN-OWASP-SCWE-116",
-          "title": "Missing Supply Cap Enforcement",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-116.json"
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-116.json",
+          "title": "Missing Supply Cap Enforcement"
         }
-      ]
+      ],
+      "severity": "Low",
+      "vulnerabilityName": "Missing supply cap"
     },
     {
+      "CWE": "CWE-670",
+      "OWASP": "SCWE-139",
+      "SWC": "N/A",
+      "category": "Access control",
       "id": "V3",
-      "vulnerabilityName": "Missing access control",
-      "category": "Authorization",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-139",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-139.json",
+          "title": "Single-Step Ownership Transfer Without Confirmation"
+        }
+      ],
+      "severity": "Low",
+      "vulnerabilityName": "Single-step ownership transfer"
+    },
+    {
+      "CWE": "CWE-20",
+      "OWASP": "SCWE-143",
+      "SWC": "N/A",
+      "category": "Input validation",
+      "id": "V4",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-143",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-143.json",
+          "title": "Critical Address Parameters Not Validated for Zero Address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-095",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-095.json",
+          "title": "Missing Destination Address Size Check"
+        }
+      ],
+      "severity": "Low",
+      "vulnerabilityName": "Recipient address not validated"
+    },
+    {
+      "CWE": "CWE-682",
+      "OWASP": "SC02",
+      "SWC": "N/A",
+      "category": "Business logic",
+      "id": "V5",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SC02",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SC02.json",
+          "title": "SC02:2026 Business Logic Vulnerabilities"
+        },
+        {
+          "documentId": "vulnerability:VULN-ACCOUNTING-001",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ACCOUNTING-001.json",
+          "title": "Incorrect token accounting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-110",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-110.json",
+          "title": "Fee-On-Transfer Token Misaccounting"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-111",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-111.json",
+          "title": "Rebase Token Balance Drift"
+        }
+      ],
       "severity": "High",
+      "vulnerabilityName": "Inconsistent token accounting"
+    },
+    {
       "CWE": "CWE-284",
-      "SWC": "SWC-105",
+      "OWASP": "SCWE-155",
+      "SWC": "N/A",
+      "category": "Governance",
+      "id": "V6",
       "knowledgeSources": [
         {
-          "chunkId": "vulnerability:VULN-OWASP-SCWE-097#chunk:001",
-          "documentId": "vulnerability:VULN-OWASP-SCWE-097",
-          "title": "Missing Explicit Function Visibility",
-          "kind": "vulnerability",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-097.json"
+          "documentId": "vulnerability:VULN-OWASP-SCWE-155",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-155.json",
+          "title": "Single Point of Failure in Administrative Key Management"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-129",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-129.json",
+          "title": "Single EOA Admin Without Rotation"
         }
-      ]
-    }
-  ],
-  "threats": [
+      ],
+      "severity": "Medium",
+      "vulnerabilityName": "Single point of failure in privileged account"
+    },
     {
-      "id": "T1",
-      "threatName": "Approval Race Condition",
-      "description": "A spender exploits transaction ordering around approve() to consume more allowance than intended.",
-      "STRIDECategory": "Tampering",
+      "CWE": "CWE-862",
+      "OWASP": "SCWE-016",
+      "SWC": "N/A",
+      "category": "Access control",
+      "id": "V7",
       "knowledgeSources": [
         {
-          "chunkId": "threat_pattern:TP-ERC20-ALLOWANCE-001#chunk:001",
-          "documentId": "threat_pattern:TP-ERC20-ALLOWANCE-001",
-          "title": "ERC-20 approval race condition",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ERC20-ALLOWANCE-001.json"
-        },
-        {
-          "chunkId": "threat_pattern:TP-ACCOUNTING-001#chunk:001",
-          "documentId": "threat_pattern:TP-ACCOUNTING-001",
-          "title": "Token accounting invariant violation",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ACCOUNTING-001.json"
-        },
-        {
-          "chunkId": "threat_pattern:TP-REENTRANCY-001#chunk:001",
-          "documentId": "threat_pattern:TP-REENTRANCY-001",
-          "title": "Reentrancy during value or token transfer",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-REENTRANCY-001.json"
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
         }
-      ]
+      ],
+      "severity": "Critical",
+      "vulnerabilityName": "Missing allowance verification"
     },
     {
-      "id": "T2",
-      "threatName": "Balance or Supply Invariant Violation",
-      "description": "A token operation incorrectly updates balances or total supply.",
-      "STRIDECategory": "Tampering",
+      "CWE": "CWE-682",
+      "OWASP": "SC02",
+      "SWC": "N/A",
+      "category": "Business logic",
+      "id": "V8",
       "knowledgeSources": [
         {
-          "chunkId": "threat_pattern:TP-ERC20-ALLOWANCE-001#chunk:001",
-          "documentId": "threat_pattern:TP-ERC20-ALLOWANCE-001",
-          "title": "ERC-20 approval race condition",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ERC20-ALLOWANCE-001.json"
+          "documentId": "vulnerability:VULN-OWASP-SC02",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SC02.json",
+          "title": "SC02:2026 Business Logic Vulnerabilities"
         },
         {
-          "chunkId": "threat_pattern:TP-ACCOUNTING-001#chunk:001",
-          "documentId": "threat_pattern:TP-ACCOUNTING-001",
-          "title": "Token accounting invariant violation",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ACCOUNTING-001.json"
+          "documentId": "vulnerability:VULN-ACCOUNTING-001",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-ACCOUNTING-001.json",
+          "title": "Incorrect token accounting"
         },
         {
-          "chunkId": "threat_pattern:TP-REENTRANCY-001#chunk:001",
-          "documentId": "threat_pattern:TP-REENTRANCY-001",
-          "title": "Reentrancy during value or token transfer",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-REENTRANCY-001.json"
+          "documentId": "vulnerability:VULN-OWASP-SCWE-110",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-110.json",
+          "title": "Fee-On-Transfer Token Misaccounting"
         }
-      ]
+      ],
+      "severity": "Critical",
+      "vulnerabilityName": "Allowance not consumed"
     },
     {
-      "id": "T3",
-      "threatName": "Unauthorized Minting",
-      "description": "An unauthorized actor calls mint() to create tokens.",
-      "STRIDECategory": "Elevation of Privilege"
-    }
-  ],
-  "countermeasures": [
-    {
-      "id": "CM1",
-      "countermeasureName": "Safe allowance update pattern",
-      "description": "Use increase/decrease allowance or require resetting allowance to zero before changing it.",
+      "CWE": "CWE-862",
+      "OWASP": "SCWE-016",
+      "SWC": "N/A",
+      "category": "Access control",
+      "id": "V9",
       "knowledgeSources": [
         {
-          "chunkId": "threat_pattern:TP-ERC20-ALLOWANCE-001#chunk:001",
-          "documentId": "threat_pattern:TP-ERC20-ALLOWANCE-001",
-          "title": "ERC-20 approval race condition",
-          "kind": "threat_pattern",
-          "sourcePath": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ERC20-ALLOWANCE-001.json"
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
         }
-      ]
+      ],
+      "severity": "Critical",
+      "vulnerabilityName": "Missing owner check on allowance"
     },
     {
-      "id": "CM2",
-      "countermeasureName": "Accounting invariant checks",
-      "description": "Preserve balance and total-supply invariants across transfer, mint, and burn operations."
+      "CWE": "CWE-862",
+      "OWASP": "SCWE-016",
+      "SWC": "N/A",
+      "category": "Access control",
+      "id": "V10",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-016",
+          "origin": "curated",
+          "quote": "Insufficient authorization occurs when the contract does not verify whether a user has the appropriate permissions to perform specific actions.",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-016.json",
+          "title": "Insufficient Authorization Checks"
+        }
+      ],
+      "severity": "Critical",
+      "vulnerabilityName": "Missing authorization on token creation"
     },
     {
-      "id": "CM3",
-      "countermeasureName": "Role-based access control",
-      "description": "Restrict minting to the owner or an authorized minter role."
-    }
-  ],
-  "securityProperties": [
-    {
-      "id": "SP1",
-      "propertyName": "Allowance consistency",
-      "description": "Allowance updates must not allow unintended double spending."
+      "CWE": "CWE-269",
+      "OWASP": "SCWE-017",
+      "SWC": "N/A",
+      "category": "Access control",
+      "id": "V11",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-017",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-017.json",
+          "title": "Privileged Role Mismanagement"
+        }
+      ],
+      "severity": "Critical",
+      "vulnerabilityName": "Unprotected privilege assignment"
     },
     {
-      "id": "SP2",
-      "propertyName": "Token accounting integrity",
-      "description": "Token operations must preserve balances and total-supply invariants."
+      "CWE": "CWE-20",
+      "OWASP": "SCWE-143",
+      "SWC": "N/A",
+      "category": "Input validation",
+      "id": "V12",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-143",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-143.json",
+          "title": "Critical Address Parameters Not Validated for Zero Address"
+        },
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-145",
+          "origin": "retrieved",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-145.json",
+          "title": "Unvalidated Constructor Parameters"
+        }
+      ],
+      "severity": "Low",
+      "vulnerabilityName": "Critical address not validated"
     },
     {
-      "id": "SP3",
-      "propertyName": "Mint authorization",
-      "description": "Only authorized actors can mint new tokens."
-    }
-  ],
-  "testObjectives": [
-    {
-      "id": "TO1",
-      "objectiveName": "Allowance race-condition test",
-      "expectedBehavior": "approve() cannot be exploited to spend both old and new allowances."
+      "CWE": "CWE-778",
+      "OWASP": "SCWE-063",
+      "SWC": "N/A",
+      "category": "Logging",
+      "id": "V13",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-063",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-063.json",
+          "title": "Insecure Event Emission"
+        }
+      ],
+      "severity": "Low",
+      "vulnerabilityName": "Missing transfer event"
     },
     {
-      "id": "TO2",
-      "objectiveName": "Accounting invariant test",
-      "expectedBehavior": "transfer, mint, and burn operations preserve expected token accounting."
-    },
-    {
-      "id": "TO3",
-      "objectiveName": "Unauthorized minting test",
-      "expectedBehavior": "mint() reverts when called by an unauthorized actor."
-    }
-  ],
-  "relations": [
-    {
-      "type": "defines",
-      "from": "ERC20",
-      "to": "SC1"
-    },
-    {
-      "type": "exposes",
-      "from": "SC1",
-      "to": "EP1"
-    },
-    {
-      "type": "exposes",
-      "from": "SC1",
-      "to": "EP2"
-    },
-    {
-      "type": "exposes",
-      "from": "SC1",
-      "to": "EP3"
-    },
-    {
-      "type": "exposes",
-      "from": "SC1",
-      "to": "EP4"
-    },
-    {
-      "type": "exposes",
-      "from": "SC1",
-      "to": "EP5"
-    },
-    {
-      "type": "exposes",
-      "from": "SC1",
-      "to": "EP6"
-    },
-    {
-      "type": "exposes",
-      "from": "SC1",
-      "to": "EP7"
-    },
-    {
-      "type": "mayTrigger",
-      "from": "EP5",
-      "to": "T1"
-    },
-    {
-      "type": "targets",
-      "from": "T1",
-      "to": "A2"
-    },
-    {
-      "type": "exploits",
-      "from": "T1",
-      "to": "V1"
-    },
-    {
-      "type": "mitigatedBy",
-      "from": "T1",
-      "to": "CM1"
-    },
-    {
-      "type": "violates",
-      "from": "T1",
-      "to": "SP1"
-    },
-    {
-      "type": "validatedBy",
-      "from": "T1",
-      "to": "TO1"
-    },
-    {
-      "type": "mayTrigger",
-      "from": "EP4",
-      "to": "T2"
-    },
-    {
-      "type": "targets",
-      "from": "T2",
-      "to": "A1"
-    },
-    {
-      "type": "targets",
-      "from": "T2",
-      "to": "A3"
-    },
-    {
-      "type": "exploits",
-      "from": "T2",
-      "to": "V2"
-    },
-    {
-      "type": "mitigatedBy",
-      "from": "T2",
-      "to": "CM2"
-    },
-    {
-      "type": "violates",
-      "from": "T2",
-      "to": "SP2"
-    },
-    {
-      "type": "validatedBy",
-      "from": "T2",
-      "to": "TO2"
-    },
-    {
-      "type": "mayTrigger",
-      "from": "EP7",
-      "to": "T3"
-    },
-    {
-      "type": "targets",
-      "from": "T3",
-      "to": "A3"
-    },
-    {
-      "type": "targets",
-      "from": "T3",
-      "to": "A4"
-    },
-    {
-      "type": "exploits",
-      "from": "T3",
-      "to": "V3"
-    },
-    {
-      "type": "mitigatedBy",
-      "from": "T3",
-      "to": "CM3"
-    },
-    {
-      "type": "violates",
-      "from": "T3",
-      "to": "SP3"
-    },
-    {
-      "type": "validatedBy",
-      "from": "T3",
-      "to": "TO3"
-    }
-  ],
-  "knowledgeSources": [
-    {
-      "id": "vulnerability:VULN-OWASP-SC02#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SC02",
-      "kind": "vulnerability",
-      "title": "SC02:2026 Business Logic Vulnerabilities",
-      "cwe": "N/A",
-      "swc": "N/A",
-      "owasp": "SC02",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SC02.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.031024531024531024,
-        "sparse_score": 8.234838156159103,
-        "dense_score": 0.14716771567578696
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SC10#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SC10",
-      "kind": "vulnerability",
-      "title": "SC10:2026 Proxy & Upgradeability Vulnerabilities",
-      "cwe": "N/A",
-      "swc": "N/A",
-      "owasp": "SC10",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SC10.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.031009615384615385,
-        "sparse_score": 7.1066457606571625,
-        "dense_score": 0.1481917147269897
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SCWE-035#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SCWE-035",
-      "kind": "vulnerability",
-      "title": "Insecure Delegatecall Usage",
-      "cwe": "CWE-250",
-      "swc": "N/A",
-      "owasp": "SCWE-035",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-035.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.029709507042253523,
-        "sparse_score": 6.239143500467517,
-        "dense_score": 0.16314711653683206
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SC01#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SC01",
-      "kind": "vulnerability",
-      "title": "SC01:2026 Access Control Vulnerabilities",
-      "cwe": "N/A",
-      "swc": "N/A",
-      "owasp": "SC01",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SC01.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.029437229437229435,
-        "sparse_score": 6.872770659170281,
-        "dense_score": 0.11394230915544755
-      }
-    },
-    {
-      "id": "erc:ERC20#chunk:001",
-      "document_id": "erc:ERC20",
-      "kind": "erc_standard",
-      "title": "ERC-20 Token Standard",
-      "cwe": "N/A",
-      "swc": "N/A",
-      "owasp": "N/A",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\erc_standards\\ERC20\\metadata.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.03278688524590164,
-        "sparse_score": 33.1948612017795,
-        "dense_score": 0.3252243195291524
-      }
-    },
-    {
-      "id": "threat_pattern:TP-ERC20-ALLOWANCE-001#chunk:001",
-      "document_id": "threat_pattern:TP-ERC20-ALLOWANCE-001",
-      "kind": "threat_pattern",
-      "title": "ERC-20 approval race condition",
-      "cwe": "CWE-362",
-      "swc": "SWC-114",
-      "owasp": "Smart Contract Transaction Order Dependence",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ERC20-ALLOWANCE-001.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.03225806451612903,
-        "sparse_score": 23.989897407539672,
-        "dense_score": 0.2491800767468914
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SCWE-097#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SCWE-097",
-      "kind": "vulnerability",
-      "title": "Missing Explicit Function Visibility",
-      "cwe": "CWE-284",
-      "swc": "N/A",
-      "owasp": "SCWE-097",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-097.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.030776515151515152,
-        "sparse_score": 10.671524566188406,
-        "dense_score": 0.14464394177469586
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SCWE-103#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SCWE-103",
-      "kind": "vulnerability",
-      "title": "ERC20 Approval Double-Spend (Allowance Race)",
-      "cwe": "CWE-362",
-      "swc": "N/A",
-      "owasp": "SCWE-103",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-103.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.03007688828584351,
-        "sparse_score": 9.846397384556468,
-        "dense_score": 0.12929913477618468
-      }
-    },
-    {
-      "id": "threat_pattern:TP-ACCOUNTING-001#chunk:001",
-      "document_id": "threat_pattern:TP-ACCOUNTING-001",
-      "kind": "threat_pattern",
-      "title": "Token accounting invariant violation",
-      "cwe": "CWE-682",
-      "swc": "N/A",
-      "owasp": "Smart Contract Business Logic Errors",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ACCOUNTING-001.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.031754032258064516,
-        "sparse_score": 15.886173606280916,
-        "dense_score": 0.18574538408502883
-      }
-    },
-    {
-      "id": "threat_pattern:TP-REENTRANCY-001#chunk:001",
-      "document_id": "threat_pattern:TP-REENTRANCY-001",
-      "kind": "threat_pattern",
-      "title": "Reentrancy during value or token transfer",
-      "cwe": "CWE-841",
-      "swc": "SWC-107",
-      "owasp": "Smart Contract Reentrancy",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-REENTRANCY-001.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.031754032258064516,
-        "sparse_score": 17.889283871311093,
-        "dense_score": 0.16986780181124228
-      }
-    },
-    {
-      "id": "vulnerability:VULN-ACCOUNTING-001#chunk:001",
-      "document_id": "vulnerability:VULN-ACCOUNTING-001",
-      "kind": "vulnerability",
-      "title": "Incorrect token accounting",
-      "cwe": "CWE-682",
-      "swc": "N/A",
-      "owasp": "Smart Contract Business Logic Errors",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-ACCOUNTING-001.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.028985507246376812,
-        "sparse_score": 11.95243521281159,
-        "dense_score": 0.14370799697276374
-      }
-    },
-    {
-      "id": "auxiliary:AUX-RISK-CVSS-001#chunk:001",
-      "document_id": "auxiliary:AUX-RISK-CVSS-001",
-      "kind": "auxiliary",
-      "title": "CVSS",
-      "cwe": "N/A",
-      "swc": "N/A",
-      "owasp": "N/A",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\auxiliary\\AUX-RISK-CVSS-001.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.02928692699490662,
-        "sparse_score": 10.960388825083486,
-        "dense_score": 0.09574749827023765
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SCWE-137#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SCWE-137",
-      "kind": "vulnerability",
-      "title": "Read-Only Reentrancy via View Function State Staleness",
-      "cwe": "CWE-367",
-      "swc": "N/A",
-      "owasp": "SCWE-137",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-137.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.027364110201042444,
-        "sparse_score": 3.4069978788310245,
-        "dense_score": 0.12034498197507312
-      }
-    },
-    {
-      "id": "auxiliary:AUX-NIST-001#chunk:001",
-      "document_id": "auxiliary:AUX-NIST-001",
-      "kind": "auxiliary",
-      "title": "NIST SP 800-53 mitigation guidance",
-      "cwe": "N/A",
-      "swc": "N/A",
-      "owasp": "N/A",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\auxiliary\\AUX-NIST-001.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.03028233151183971,
-        "sparse_score": 14.510981421662105,
-        "dense_score": 0.10632696304385332
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SCWE-005#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SCWE-005",
-      "kind": "vulnerability",
-      "title": "Insecure Upgradeable Proxy Design",
-      "cwe": "CWE-668",
-      "swc": "N/A",
-      "owasp": "SCWE-005",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-005.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.027106227106227107,
-        "sparse_score": 3.705456222514406,
-        "dense_score": 0.11638287479252926
-      }
-    },
-    {
-      "id": "vulnerability:VULN-ORDERING-001#chunk:001",
-      "document_id": "vulnerability:VULN-ORDERING-001",
-      "kind": "vulnerability",
-      "title": "Transaction-ordering dependent allowance update",
-      "cwe": "CWE-362",
-      "swc": "SWC-114",
-      "owasp": "Smart Contract Transaction Order Dependence",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-ORDERING-001.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.031544957774465976,
-        "sparse_score": 6.777793971136019,
-        "dense_score": 0.2038642798875755
-      }
-    },
-    {
-      "id": "vulnerability:VULN-SWC-100#chunk:001",
-      "document_id": "vulnerability:VULN-SWC-100",
-      "kind": "vulnerability",
-      "title": "Please note, this content is no longer actively maintained.",
-      "cwe": "CWE-710",
-      "swc": "SWC-100",
-      "owasp": "N/A",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-SWC-100.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.028850145288501453,
-        "sparse_score": 4.325509406696263,
-        "dense_score": 0.16849678689051908
-      }
-    },
-    {
-      "id": "vulnerability:VULN-OWASP-SCWE-116#chunk:001",
-      "document_id": "vulnerability:VULN-OWASP-SCWE-116",
-      "kind": "vulnerability",
-      "title": "Missing Supply Cap Enforcement",
-      "cwe": "CWE-693",
-      "swc": "N/A",
-      "owasp": "SCWE-116",
-      "source_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-OWASP-SCWE-116.json",
-      "retrieval": {
-        "mode": "hybrid_bm25_dense_hash_rrf",
-        "fused_score": 0.02712049508554787,
-        "sparse_score": 3.5940214974869984,
-        "dense_score": 0.16795700850802872
-      }
+      "CWE": "CWE-778",
+      "OWASP": "SCWE-063",
+      "SWC": "N/A",
+      "category": "Logging",
+      "id": "V14",
+      "knowledgeSources": [
+        {
+          "documentId": "vulnerability:VULN-OWASP-SCWE-063",
+          "origin": "curated",
+          "sourcePath": "knowledge_base/processed/vulnerabilities/VULN-OWASP-SCWE-063.json",
+          "title": "Insecure Event Emission"
+        }
+      ],
+      "severity": "Low",
+      "vulnerabilityName": "Missing approval event"
     }
   ]
 }

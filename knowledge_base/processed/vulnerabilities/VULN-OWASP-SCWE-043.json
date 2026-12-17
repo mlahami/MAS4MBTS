@@ -8,7 +8,7 @@
   "remediation": "- **Restrict logic execution in fallback functions**: Avoid placing critical execution logic inside fallback functions unless necessary. - **Separate Ether reception**: Use `receive()` explicitly to handle Ether transfers instead of overloading `fallback()`. - **Validate calls**: Ensure fallback functions do not execute unintended behavior. If required, use access control for specific use cases (e.g., controlled proxy calls). - **Use explicit function definitions**: Instead of relying on fallback functions for critical operations, define explicit functions with proper access control.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-043.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-043.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

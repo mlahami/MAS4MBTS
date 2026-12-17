@@ -8,7 +8,7 @@
   "remediation": "- **Use Solidity 0.8.0 or later:** Leverage the compiler\u2019s built-in overflow and underflow checks. - **Apply SafeMath libraries:** Use libraries like OpenZeppelin\u2019s `SafeMath` for versions before 0.8.0.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-047.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-047.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

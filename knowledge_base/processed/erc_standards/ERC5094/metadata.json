@@ -6,12 +6,18 @@
   "events": [],
   "functions": [],
   "id": "ERC5094",
+  "requires": [
+    "ERC-681",
+    "ERC-831"
+  ],
+  "security_considerations": "URLs can be malformed to deceive users. Users SHOULD confirm source of URL before using any links. As well as checking source and transaction details before confirming any transactions. Applications SHOULD display network config, prior to network addition, such that users can confirm the validity of the network configuration being added.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5094",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5094.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5094.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This standard includes all needed information for adding a network to a wallet via URL, by including parameters such as `chainId`, `rpc_url`, `chain_name` and others, such that the network configuration is provided through the URL itself.",
   "title": "URL Format for Ethereum Network Switching"

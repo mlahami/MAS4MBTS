@@ -1,0 +1,69 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "vault_assets",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Consume the share allowance when the caller is not the owner.",
+    "name": "Share allowance check"
+  },
+  "cwe": "CWE-862",
+  "description": "A caller burns the shares of another owner and receives the assets.",
+  "evidence": [
+    {
+      "document": "erc:ERC4626",
+      "quote": "SHOULD check `msg.sender` can spend owner funds"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_debit",
+      "!consumes_allowance",
+      "!sender_quantity_check"
+    ]
+  ],
+  "id": "TP-VLT-02",
+  "mitigated_if": [
+    [
+      "consumes_allowance"
+    ],
+    [
+      "caller_authorized"
+    ],
+    [
+      "debits_caller",
+      "!debits_arbitrary_account"
+    ]
+  ],
+  "name": "Withdrawal without owner authorization",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Shares are redeemed only by their owner or with its allowance.",
+    "name": "Withdrawal authorization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "withdraw and redeem revert for callers without allowance on the shares of the owner.",
+    "name": "Reject foreign redemption"
+  },
+  "trigger": {
+    "names": "^(withdraw|redeem)$",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing withdrawal authorization",
+    "severity": "Critical"
+  }
+}

@@ -7,9 +7,9 @@
       "description": "A privileged function can be executed by an unauthorized actor.",
       "severity": "high",
       "cwe": "CWE-284",
-      "swc": "SWC-105",
-      "owasp": "Smart Contract Access Control",
-      "source": {"source_id": "swc_registry", "note": "Historical SWC label complemented by OWASP/CWE."}
+      "swc": "N/A",
+      "owasp": "SC01",
+      "source": {"source_id": "owasp_smart_contract_security", "note": "SWC-105 only covers unprotected Ether withdrawal."}
     },
     {
       "id": "VULN-REENTRANCY-001",

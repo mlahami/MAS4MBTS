@@ -6,12 +6,15 @@
   "events": [],
   "functions": [],
   "id": "ERC2680",
+  "requires": [],
+  "security_considerations": "Locations for wallet stores are defined to be within each user's personal space, reducing the possibility of accidental exposure of information. It is, however, still possible for permissions to be set such that this data is world-readable, and applications implementing this EIP should attempt to set, and reset, permissions to ensure that only the relevant user has access to the information. The names for both wallet and key stores are UUIDs, ensuring that no data is leaked from the metadata.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-2680",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-2680.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-2680.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "Ethereum wallets have no standards for their layout in persistent storage, making different wallet implementations incompatible. This defines a standard for the placement of Ethereum walletstores and keystores, making it possible for different software to work with the same wallets and keys.",
   "title": "Ethereum 2 wallet layout"

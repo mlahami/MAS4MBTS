@@ -8,7 +8,7 @@
   "remediation": "- Define immutable max supply and enforce it on every mint path. - Separate minting roles with multi-sig and timelock; emit events for mint changes. - Include cap checks in upgrades and cross-chain minting/bridging logic.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-DEFI\\SCWE-116.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-DEFI/SCWE-116.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

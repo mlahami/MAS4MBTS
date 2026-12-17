@@ -1,0 +1,67 @@
+{
+  "actor": "approved_delegate",
+  "applicable_to": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "allowances",
+    "token_approvals",
+    "operator_approvals"
+  ],
+  "countermeasure": {
+    "description": "Emit the approval event on every change.",
+    "name": "Standard event emission"
+  },
+  "cwe": "CWE-778",
+  "description": "An approval emits no event, so holders cannot detect or revoke it.",
+  "evidence": [
+    {
+      "document": "erc:ERC20",
+      "quote": "MUST trigger on any successful call to `approve(address _spender, uint256 _value)`."
+    },
+    {
+      "document": "erc:ERC1155",
+      "quote": "MUST emit the ApprovalForAll event on success."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-063"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!emits_approval_event"
+    ]
+  ],
+  "id": "TP-TOK-03",
+  "mitigated_if": [
+    [
+      "emits_approval_event"
+    ]
+  ],
+  "name": "Unobservable approval",
+  "owasp": "SCWE-063",
+  "security_property": {
+    "description": "Every approval change emits the standard event.",
+    "name": "Approval observability"
+  },
+  "stride": "Repudiation",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Each approval emits the event with matching parties.",
+    "name": "Observe approval event"
+  },
+  "trigger": {
+    "names": "^(approve|setApprovalForAll|permit)$",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Logging",
+    "name": "Missing approval event",
+    "severity": "Low"
+  }
+}

@@ -57,12 +57,15 @@
     }
   ],
   "id": "ERC7566",
+  "requires": [],
+  "security_considerations": "<!-- TODO: Needs discussion. -->",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7566",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7566.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7566.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal introduces a multiplayer game communication (MGC) interface, using `room` to match and group players, and using `message` to process actions between players. This allows one smart contract to handle multiple players playing games on the chain, preventing centralized servers from affecting the fairness of the game.",
   "title": "Multiplayer Game Communication"

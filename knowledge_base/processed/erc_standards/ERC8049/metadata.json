@@ -27,12 +27,17 @@
     }
   ],
   "id": "ERC8049",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "This ERC is designed to put metadata onchain, providing security benefits through onchain storage. Implementations that choose to use the optional Diamond Storage pattern should consider the security considerations of [ERC-8042](./eip-8042.md).",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8049",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8049.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8049.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC defines a standard for storing contract-level metadata onchain. It extends [ERC-7572](./eip-7572.md)'s contract-level metadata concept by providing onchain storage. Contracts MAY optionally use [ERC-8042](./eip-8042.md)'s Diamond Storage pattern for predictable storage locations, enabling cross-chain compatibility and supporting upgradable contracts.",
   "title": "Contract-Level Onchain Metadata"

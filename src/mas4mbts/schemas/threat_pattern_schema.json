@@ -8,26 +8,221 @@
     "name",
     "description",
     "applicable_to",
-    "related_entry_points",
+    "trigger",
+    "exposed_if",
+    "mitigated_if",
     "stride",
+    "actor",
+    "assets",
     "vulnerability",
+    "cwe",
+    "swc",
+    "owasp",
     "security_property",
     "test_objective",
-    "countermeasure"
+    "countermeasure",
+    "evidence"
   ],
+  "additionalProperties": false,
   "properties": {
-    "id": {"type": "string"},
-    "name": {"type": "string"},
-    "description": {"type": "string"},
-    "applicable_to": {"type": "array", "items": {"type": "string"}},
-    "related_entry_points": {"type": "array", "items": {"type": "string"}},
-    "stride": {"type": "string"},
-    "vulnerability": {"type": "string"},
-    "cwe": {"type": "string"},
-    "swc": {"type": "string"},
-    "owasp": {"type": "string"},
-    "security_property": {"type": "string"},
-    "test_objective": {"type": "string"},
-    "countermeasure": {"type": "string"}
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "applicable_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "trigger": {
+      "type": "object",
+      "required": [
+        "names",
+        "signals_any",
+        "signals_all"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "names": {
+          "type": "string",
+          "description": "Case-insensitive regular expression on the entry point name."
+        },
+        "signals_any": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "signals_all": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exposed_if": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "mitigated_if": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "stride": {
+      "enum": [
+        "Spoofing",
+        "Tampering",
+        "Repudiation",
+        "Information Disclosure",
+        "Denial of Service",
+        "Elevation of Privilege"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "vulnerability": {
+      "type": "object",
+      "required": [
+        "name",
+        "category",
+        "severity"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "Low",
+            "Medium",
+            "High",
+            "Critical"
+          ]
+        }
+      }
+    },
+    "cwe": {
+      "type": "string",
+      "pattern": "^CWE-\\d+$"
+    },
+    "swc": {
+      "type": "string",
+      "pattern": "^(SWC-\\d+|N/A)$"
+    },
+    "owasp": {
+      "type": "string",
+      "pattern": "^(SCWE-\\d+|SC\\d+)$"
+    },
+    "security_property": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "test_objective": {
+      "type": "object",
+      "required": [
+        "name",
+        "expected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "countermeasure": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "document"
+        ],
+        "properties": {
+          "document": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
   }
 }

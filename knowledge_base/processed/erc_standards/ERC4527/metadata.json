@@ -6,12 +6,15 @@
   "events": [],
   "functions": [],
   "id": "ERC4527",
+  "requires": [],
+  "security_considerations": "The offline signer should decode all the data from `eth-sign-request` and show them to the user for confirmation prior to signing. It is recommended to provide an address field in the `eth-sign-request`. If provided, the offline signer should verify the address being the same one as the address associated with the signing key.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-4527",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-4527.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-4527.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The purpose of this EIP is to provide a process and data transmission protocol via QR Code between offline signers and watch-only wallets.",
   "title": "QR Code transmission protocol for wallets"

@@ -1,71 +1,1137 @@
 {
+  "address": "N/A",
+  "analysisMethod": "solc-ast",
+  "compilerVersion": "^0.8.20",
+  "contractName": "CollectibleNFT",
+  "contractSignals": [
+    "has_privileged_functions",
+    "transferable_privilege"
+  ],
   "ercStandard": "ERC-721",
   "ercStandards": [
-    "ERC-721"
-  ],
-  "contractName": "CollectibleNFT",
-  "address": "N/A",
-  "compilerVersion": "^0.8.20",
-  "sourceType": "solidity",
-  "inheritance": [
-    "ERC721",
-    "Ownable"
-  ],
-  "imports": [
-    "@openzeppelin/contracts/token/ERC721/ERC721.sol",
-    "@openzeppelin/contracts/access/Ownable.sol"
+    "ERC-721",
+    "ERC-165"
   ],
   "functions": [
     {
+      "definedIn": "ERC721",
+      "emits": [
+        "Approval"
+      ],
+      "evidence": {
+        "absence_check": [
+          {
+            "detail": "auth != address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 389
+          }
+        ],
+        "caller_authorized": [
+          {
+            "detail": "owner != auth",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 389
+          },
+          {
+            "detail": "isApprovedForAll(owner, auth)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 389
+          }
+        ],
+        "writes_token_approval": [
+          {
+            "detail": "_tokenApprovals",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 398
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 428
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 93
+      },
+      "modifiers": [],
+      "name": "approve",
+      "operationType": "Approval management",
+      "reads": [
+        "_operatorApprovals",
+        "_owners"
+      ],
+      "signals": [
+        "absence_check",
+        "address_parameter",
+        "caller_authorized",
+        "emits_approval_event",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_token_approval",
+        "zero_address_check"
+      ],
+      "signature": "approve(address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_tokenApprovals"
+      ]
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 54
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 53
+      },
+      "modifiers": [],
+      "name": "balanceOf",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_balances"
+      ],
+      "signals": [
+        "address_parameter",
+        "inherited_from_library",
+        "zero_address_check"
+      ],
+      "signature": "balanceOf(address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 428
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 98
+      },
+      "modifiers": [],
+      "name": "getApproved",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owners",
+        "_tokenApprovals"
+      ],
+      "signals": [
+        "inherited_from_library",
+        "zero_address_check"
+      ],
+      "signature": "getApproved(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 110
+      },
+      "modifiers": [],
+      "name": "isApprovedForAll",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_operatorApprovals"
+      ],
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
+      "signature": "isApprovedForAll(address,address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 66
+      },
+      "modifiers": [],
+      "name": "name",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_name"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "name()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "CollectibleNFT",
+      "emits": [],
+      "evidence": {},
+      "inherited": false,
+      "location": {
+        "file": "CollectibleNFT.sol",
+        "line": 8
+      },
+      "modifiers": [],
+      "name": "nextTokenId",
+      "operationType": "Contract interaction",
+      "reads": [
+        "nextTokenId"
+      ],
+      "signals": [],
+      "signature": "nextTokenId()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 56
+      },
+      "modifiers": [],
+      "name": "owner",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "owner()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 428
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 61
+      },
+      "modifiers": [],
+      "name": "ownerOf",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owners"
+      ],
+      "signals": [
+        "inherited_from_library",
+        "zero_address_check"
+      ],
+      "signature": "ownerOf(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 76
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "renounceOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control"
+      ],
+      "signature": "renounceOwnership()",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
+    },
+    {
+      "definedIn": "CollectibleNFT",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "absence_check": [
+          {
+            "detail": "previousOwner != address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 264
+          }
+        ],
+        "call_to_caller_supplied_target": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "clears_token_approval": [
+          {
+            "detail": "_tokenApprovals",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 398
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          },
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "receiver_hook_call": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "writes_configuration": [
+          {
+            "detail": "nextTokenId",
+            "file": "CollectibleNFT.sol",
+            "line": 15
+          }
+        ],
+        "writes_token_ownership": [
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 260
+          }
+        ]
+      },
+      "inherited": false,
+      "location": {
+        "file": "CollectibleNFT.sol",
+        "line": 13
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
       "name": "safeMint",
+      "operationType": "Safe token minting",
+      "reads": [
+        "_balances",
+        "_owner",
+        "_owners",
+        "nextTokenId"
+      ],
+      "signals": [
+        "absence_check",
+        "address_parameter",
+        "call_to_caller_supplied_target",
+        "caller_authorized",
+        "clears_token_approval",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "modifies_token_state",
+        "moves_tokens",
+        "receiver_hook_call",
+        "state_changing",
+        "writes_configuration",
+        "writes_token_ownership",
+        "zero_address_check"
+      ],
       "signature": "safeMint(address)",
-      "visibility": "public",
       "stateMutability": "nonpayable",
-      "modifiers": [
-        "onlyOwner"
-      ],
-      "operationType": "Safe token minting"
+      "visibility": "public",
+      "writes": [
+        "_balances",
+        "_owners",
+        "_tokenApprovals",
+        "nextTokenId"
+      ]
     },
     {
-      "name": "setBaseURI",
-      "signature": "setBaseURI(string)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [
-        "onlyOwner"
+      "definedIn": "ERC721",
+      "emits": [
+        "Transfer"
       ],
-      "operationType": "Contract interaction"
-    },
-    {
-      "name": "transferFrom",
-      "signature": "transferFrom(address,address,uint256)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
+      "evidence": {
+        "call_to_caller_supplied_target": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "caller_authorized": [
+          {
+            "detail": "_isAuthorized(owner, spender, tokenId)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 180
+          }
+        ],
+        "clears_token_approval": [
+          {
+            "detail": "_tokenApprovals",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 398
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          },
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "receiver_hook_call": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "writes_token_ownership": [
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 116
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 128
+      },
       "modifiers": [],
-      "operationType": "Delegated token transfer"
-    },
-    {
       "name": "safeTransferFrom",
+      "operationType": "Safe token transfer",
+      "reads": [
+        "_balances",
+        "_operatorApprovals",
+        "_owners",
+        "_tokenApprovals"
+      ],
+      "signals": [
+        "address_parameter",
+        "call_to_caller_supplied_target",
+        "caller_authorized",
+        "clears_token_approval",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "inherited_from_library",
+        "modifies_token_state",
+        "moves_tokens",
+        "receiver_hook_call",
+        "state_changing",
+        "writes_token_ownership",
+        "zero_address_check"
+      ],
       "signature": "safeTransferFrom(address,address,uint256)",
-      "visibility": "public",
       "stateMutability": "nonpayable",
-      "modifiers": [],
-      "operationType": "Safe token transfer"
+      "visibility": "public",
+      "writes": [
+        "_balances",
+        "_owners",
+        "_tokenApprovals"
+      ]
     },
     {
-      "name": "setApprovalForAll",
-      "signature": "setApprovalForAll(address,bool)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
+      "definedIn": "ERC721",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "call_to_caller_supplied_target": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "caller_authorized": [
+          {
+            "detail": "_isAuthorized(owner, spender, tokenId)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 180
+          }
+        ],
+        "clears_token_approval": [
+          {
+            "detail": "_tokenApprovals",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 398
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          },
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "receiver_hook_call": [
+          {
+            "detail": "IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)",
+            "file": "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "line": 33
+          }
+        ],
+        "writes_token_ownership": [
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 116
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 133
+      },
       "modifiers": [],
-      "operationType": "Operator approval management"
+      "name": "safeTransferFrom",
+      "operationType": "Safe token transfer",
+      "reads": [
+        "_balances",
+        "_operatorApprovals",
+        "_owners",
+        "_tokenApprovals"
+      ],
+      "signals": [
+        "address_parameter",
+        "call_to_caller_supplied_target",
+        "caller_authorized",
+        "clears_token_approval",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "inherited_from_library",
+        "modifies_token_state",
+        "moves_tokens",
+        "receiver_hook_call",
+        "state_changing",
+        "writes_token_ownership",
+        "zero_address_check"
+      ],
+      "signature": "safeTransferFrom(address,address,uint256,bytes)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_balances",
+        "_owners",
+        "_tokenApprovals"
+      ]
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [
+        "ApprovalForAll"
+      ],
+      "evidence": {
+        "writes_operator_approval": [
+          {
+            "detail": "_operatorApprovals",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 416
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "operator == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 413
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 105
+      },
+      "modifiers": [],
+      "name": "setApprovalForAll",
+      "operationType": "Operator approval management",
+      "reads": [],
+      "signals": [
+        "address_parameter",
+        "emits_approval_event",
+        "emits_event",
+        "inherited_from_library",
+        "no_caller_authorization",
+        "state_changing",
+        "writes_operator_approval",
+        "zero_address_check"
+      ],
+      "signature": "setApprovalForAll(address,bool)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_operatorApprovals"
+      ]
+    },
+    {
+      "definedIn": "CollectibleNFT",
+      "emits": [],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_configuration": [
+          {
+            "detail": "baseTokenURI",
+            "file": "CollectibleNFT.sol",
+            "line": 20
+          }
+        ]
+      },
+      "inherited": false,
+      "location": {
+        "file": "CollectibleNFT.sol",
+        "line": 19
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "setBaseURI",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "caller_authorized",
+        "state_changing",
+        "writes_configuration"
+      ],
+      "signature": "setBaseURI(string)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "baseTokenURI"
+      ]
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 45
+      },
+      "modifiers": [],
+      "name": "supportsInterface",
+      "operationType": "Contract interaction",
+      "reads": [],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "supportsInterface(bytes4)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 71
+      },
+      "modifiers": [],
+      "name": "symbol",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_symbol"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "symbol()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [],
+      "evidence": {
+        "zero_address_check": [
+          {
+            "detail": "owner == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 428
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 76
+      },
+      "modifiers": [],
+      "name": "tokenURI",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owners"
+      ],
+      "signals": [
+        "inherited_from_library",
+        "zero_address_check"
+      ],
+      "signature": "tokenURI(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "ERC721",
+      "emits": [
+        "Transfer"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "_isAuthorized(owner, spender, tokenId)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 180
+          }
+        ],
+        "clears_token_approval": [
+          {
+            "detail": "_tokenApprovals",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 398
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 230
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 236
+          },
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "writes_token_ownership": [
+          {
+            "detail": "_owners",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 240
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "line": 116
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "line": 115
+      },
+      "modifiers": [],
+      "name": "transferFrom",
+      "operationType": "Delegated token transfer",
+      "reads": [
+        "_balances",
+        "_operatorApprovals",
+        "_owners",
+        "_tokenApprovals"
+      ],
+      "signals": [
+        "address_parameter",
+        "caller_authorized",
+        "clears_token_approval",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "inherited_from_library",
+        "modifies_token_state",
+        "moves_tokens",
+        "state_changing",
+        "writes_token_ownership",
+        "zero_address_check"
+      ],
+      "signature": "transferFrom(address,address,uint256)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_balances",
+        "_owners",
+        "_tokenApprovals"
+      ]
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "newOwner == address(0)",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 85
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 84
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "transferOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "address_parameter",
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control",
+        "zero_address_check"
+      ],
+      "signature": "transferOwnership(address)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
     }
   ],
-  "events": [],
-  "modifiers": [],
+  "imports": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC721/ERC721.sol"
+  ],
+  "inheritance": [
+    "Ownable",
+    "ERC721",
+    "IERC721Errors",
+    "IERC721Metadata",
+    "IERC721",
+    "ERC165",
+    "IERC165",
+    "Context"
+  ],
+  "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport \"@openzeppelin/contracts/token/ERC721/ERC721.sol\";\nimport \"@openzeppelin/contracts/access/Ownable.sol\";\n\ncontract CollectibleNFT is ERC721, Ownable {\n    uint256 public nextTokenId;\n    string private baseTokenURI;\n\n    constructor() ERC721(\"CollectibleNFT\", \"CNFT\") Ownable(msg.sender) {}\n\n    function safeMint(address to) public onlyOwner {\n        uint256 tokenId = nextTokenId;\n        nextTokenId = tokenId + 1;\n        _safeMint(to, tokenId);\n    }\n\n    function setBaseURI(string memory newBaseURI) public onlyOwner {\n        baseTokenURI = newBaseURI;\n    }\n}\n",
+  "sourceFile": "CollectibleNFT.sol",
+  "sourceType": "solidity",
+  "stateRoles": {
+    "_balances": "balances",
+    "_name": "metadata",
+    "_operatorApprovals": "operator_approvals",
+    "_owner": "access_control",
+    "_owners": "ownership",
+    "_symbol": "metadata",
+    "_tokenApprovals": "token_approvals"
+  },
   "stateVariables": [
-    "baseTokenURI",
-    "nextTokenId",
-    "tokenId"
+    {
+      "definedIn": "CollectibleNFT",
+      "name": "nextTokenId",
+      "role": "configuration",
+      "type": "uint256"
+    },
+    {
+      "definedIn": "CollectibleNFT",
+      "name": "baseTokenURI",
+      "role": "configuration",
+      "type": "string"
+    },
+    {
+      "definedIn": "Ownable",
+      "name": "_owner",
+      "role": "access_control",
+      "type": "address"
+    },
+    {
+      "definedIn": "ERC721",
+      "name": "_name",
+      "role": "metadata",
+      "type": "string"
+    },
+    {
+      "definedIn": "ERC721",
+      "name": "_symbol",
+      "role": "metadata",
+      "type": "string"
+    },
+    {
+      "definedIn": "ERC721",
+      "name": "_owners",
+      "role": "ownership",
+      "type": "mapping(uint256 => address)"
+    },
+    {
+      "definedIn": "ERC721",
+      "name": "_balances",
+      "role": "balances",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "definedIn": "ERC721",
+      "name": "_tokenApprovals",
+      "role": "token_approvals",
+      "type": "mapping(uint256 => address)"
+    },
+    {
+      "definedIn": "ERC721",
+      "name": "_operatorApprovals",
+      "role": "operator_approvals",
+      "type": "mapping(address => mapping(address => bool))"
+    }
   ]
 }

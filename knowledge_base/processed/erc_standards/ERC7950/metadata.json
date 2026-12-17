@@ -6,12 +6,17 @@
   "events": [],
   "functions": [],
   "id": "ERC7950",
+  "requires": [
+    "ERC-155"
+  ],
+  "security_considerations": "This EIP does not introduce direct security risks. It is up to the external service providers (such as wallet developers and blockchain explorers) to decide how and if they want to incorporate this EIP.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7950",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7950.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7950.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This standard proposes a way to encode the combination of a chain ID and a transaction hash into one string.",
   "title": "Encode chain id with transaction hash"

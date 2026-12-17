@@ -8,7 +8,7 @@
   "remediation": "- Bind every inbound message to an expected source chain/domain and trusted sender. - Include `chainId`/domain separators in signed payloads and verify them before execution. - Maintain replay protection (nonces) per (sourceChain, sourceSender).",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-COMM\\SCWE-107.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-COMM/SCWE-107.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

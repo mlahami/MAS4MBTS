@@ -11,12 +11,18 @@
   ],
   "functions": [],
   "id": "ERC7774",
+  "requires": [
+    "ERC-5219",
+    "ERC-6944"
+  ],
+  "security_considerations": "Stale content will be served during the delay between a user transaction emitting a cache clearing event, and the `web3://` client picking and processing the event. For each cached page, websites must properly implement cache invalidation events; otherwise, stale content will be served indefinitely. In the event of a chain reorganization, the `web3://` client must roll back its caching state, or reverted content will be served until the next cache clearing event.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7774",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7774.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7774.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "In the context of the [ERC-6860](./eip-6860.md) `web3://` standard, this ERC extends the [ERC-6944](./eip-6944.md) resolve mode. It introduces mechanisms to address limitations that prevent the use of standard [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) HTTP caching.",
   "title": "Cache invalidation in ERC-5219 mode Web3 URL"

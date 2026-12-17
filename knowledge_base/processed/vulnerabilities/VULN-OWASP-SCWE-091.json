@@ -8,7 +8,7 @@
   "remediation": "- **Validate transfer amounts:** Ensure `amount > 0` before calling `transfer`/`transferFrom`. - **Treat zero as a no\u2011op if acceptable:** Early\u2011return when `amount == 0` rather than calling token methods. - **Use robust token wrappers:** Centralize token operations (e.g., via OpenZeppelin `SafeERC20`) and standardize zero\u2011value handling. - **Integration testing:** Include zero\u2011value cases for all integrated tokens (especially known non\u2011standard tokens like LEND). - **Input sanitization:** Validate and sanitize externally supplied amounts prior to token interactions.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-091.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-091.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

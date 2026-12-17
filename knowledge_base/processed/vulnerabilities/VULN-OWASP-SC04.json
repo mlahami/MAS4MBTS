@@ -8,7 +8,7 @@
   "remediation": "- **Assume flash loans exist**: design economic and accounting logic on the assumption that arbitrarily large, transient capital is available to attackers. - **Rate limit sensitive operations**: - Per-block or per-epoch limits on rebasing, rebalancing, or high-impact state transitions. - Dynamic fees that increase with the magnitude/frequency of actions. - **Cap exposure per interaction**: - Set maximum slippage, max position sizes, and borrowing caps. - Limit how much state can change in a single transaction. - **Simulate flash loan scenarios**: - Include flash-loan-style tests in QA and audits. - Use fuzzing to discover profitable multi-call sequences. - **Combine with strong oracles and logic**: - Flash loans are usually the *multiplier*; underlying issues (SC02, SC03, SC07) must be fixed at the root.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC04-FlashLoanAttacks.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC04-FlashLoanAttacks.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

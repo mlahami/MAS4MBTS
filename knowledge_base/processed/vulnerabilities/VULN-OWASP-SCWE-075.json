@@ -8,7 +8,7 @@
   "remediation": "- **Use `address(this).balance`** instead of manually tracking Ether balance. - **Prevent external Ether deposits** by disabling the fallback function unless explicitly needed. - **Ensure proper accounting** by always reconciling balances before allowing withdrawals.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-075.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-075.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

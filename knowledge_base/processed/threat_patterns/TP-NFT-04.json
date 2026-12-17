@@ -1,0 +1,51 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-721"
+  ],
+  "assets": [
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Reject identifiers that already have an owner.",
+    "name": "Existence check"
+  },
+  "cwe": "CWE-754",
+  "description": "An existing token identifier is minted again and changes owner.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-083"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-NFT-04",
+  "mitigated_if": [
+    [
+      "absence_check"
+    ]
+  ],
+  "name": "Duplicate NFT minting",
+  "owasp": "SCWE-083",
+  "security_property": {
+    "description": "Each token identifier has a single owner and is created once.",
+    "name": "NFT uniqueness"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Minting an existing identifier reverts.",
+    "name": "Mint twice"
+  },
+  "trigger": {
+    "names": "mint",
+    "signals_all": [
+      "writes_token_ownership"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Missing token existence check",
+    "severity": "High"
+  }
+}

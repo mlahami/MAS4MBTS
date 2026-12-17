@@ -1,0 +1,157 @@
+# CLAUDE.md — MAS4MBTS
+
+Ce fichier sert à deux choses : donner le contexte du projet à Claude, et suivre l'avancement du travail en cours. **Mettre à jour la section « Suivi » et le journal à la fin de chaque session de travail.**
+
+---
+
+## 1. Le projet en bref
+
+MAS4MBTS (*Multi-Agent System for Model-Based Security Testing*) automatise le test de sécurité basé sur les modèles des smart contracts ERC. Seule la **phase 1** est développée : à partir d'un contrat Solidity, un agent produit un modèle de menaces, instance du métamodèle **ETM** (*ERC Threat Metamodel* : 11 classes, 15 associations, 23 contraintes OCL).
+
+Chaîne visée : modèle de menaces (phase 1) → arbres d'attaque (phase 2) → tests exécutables (phase 3) → exécution et raffinement (phase 4).
+
+**Objectif courant : le premier article, limité à la phase 1.**
+
+Références détaillées : [README.md](README.md) (usage, base de connaissances, limites) et `docs/MAS4MBTS_synthese_pour_HDR.md` (motivation, contributions, évaluation prévue). Le dossier `docs/` est local (ignoré par git).
+
+## 2. Commandes
+
+Environnement : Windows, PowerShell, Python 3.10 dans `.venv`, Node.js (solc-js 0.8.x et OpenZeppelin v5 via `npm install`).
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tests.test_phase1          # 21 tests, ~75 s
+.\.venv\Scripts\python.exe -m tools.run_phase1_suite              # régénère examples/phase1_test_suite
+.\.venv\Scripts\python.exe -m src.mas4mbts.knowledge.build_knowledge_base   # reconstruit l'index (hors ligne)
+.\.venv\Scripts\python.exe -m src.mas4mbts.agents.erc_threat_model_agent --solidity <f.sol> --output <out.json> [--mode llm --variant llm|llm+rag]
+.\.venv\Scripts\python.exe -m src.mas4mbts.agents.etm_consistency_checker --model <model.json> --context <context.json>
+```
+
+Le mode LLM utilise Groq (`gpt-oss-120b`), clé `GROQ_API_KEY` dans `.env`. Il envoie le code source du contrat au fournisseur.
+
+## 3. Règles et décisions à respecter
+
+- **Périmètre LLM de l'article 1 : variantes `llm` et `llm+rag` uniquement.** `llm+etm` et `llm+etm+rag` sont implémentées mais non exécutées (erreur 413, quota gratuit Groq de 8 000 tokens/min). Ne pas proposer de les relancer ni de changer de fournisseur sans demande explicite. L'apport de l'ETM au LLM est présenté comme une perspective.
+- **Le générateur `knowledge` ne contient aucune connaissance métier** : toute menace vient d'un pattern de `knowledge_base/seeds/threat_patterns/`. Ne pas coder de règle de sécurité en dur dans `etm_builder.py` ou `threat_patterns.py`.
+- **Traçabilité** : les citations ERC sont vérifiées mot pour mot, et chaque identifiant CWE/SWC/OWASP d'un pattern doit figurer dans une fiche citée. Toute modification de la base doit garder `tests/test_phase1.py` au vert.
+- **Ne jamais inventer de résultats expérimentaux** dans les textes (article, HDR). Aucun résultat d'évaluation n'existe encore.
+- `mitigated` signifie « protection reconnue », pas « prouvée correcte ».
+- Textes de l'article en anglais (LaTeX) ; échanges et documents de suivi en français.
+
+## 4. Organisation du code
+
+```text
+src/mas4mbts/agents/      solidity_walker, solidity_ast_analyzer (analyse AST solc)
+                          etm_builder, threat_patterns (mode knowledge)
+                          llm_threat_model_generator (mode llm, boucle de réparation)
+                          etm_consistency_checker (schéma + 23 contraintes), etm_output_comparator
+                          erc_threat_model_agent (CLI)
+src/mas4mbts/knowledge/   collecte, normalisation, index, recherche hybride BM25 + bge-small
+src/mas4mbts/schemas/     etm_schema.json, etm_constraints.ocl, schémas des fiches
+knowledge_base/           raw/, seeds/, processed/, index/
+examples/phase1_test_suite/  4 contrats OZ v5 (ERC-20, 721, 1155, 4626) et leurs sorties
+outputs/                  sorties locales (ignoré) : llm_smoke/, archive_phase1_v1/, cache/
+```
+
+---
+
+## 5. Suivi de l'avancement
+
+Légende : `[x]` fait · `[~]` en cours · `[ ]` à faire · `[-]` reporté.
+Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues du calcul).
+
+### Vue d'ensemble (au 2026-12-17)
+
+| Jalon | Objet | Progression |
+|---|---|---|
+| A | Outil phase 1 (ETM, base, deux modes) | ██████████░ 9/10 |
+| B | Jeu de contrats et vérité terrain (QR2) | ░░░░░░░░░░ 0/6 |
+| C | Outillage d'évaluation (métriques) | █░░░░░░░░░ 1/7 |
+| D | Campagnes d'expériences (QR1 à QR4) | ░░░░░░░░░░ 0/7 |
+| E | Rédaction de l'article 1 | ██░░░░░░░░ 2/10 |
+| F | Perspectives (hors article 1) | reportées |
+
+### A. Outil phase 1 — quasi terminé
+
+- [x] Métamodèle ETM : schéma JSON + 23 contraintes OCL vérifiées automatiquement
+- [x] Base de connaissances : 601 ERC, 207 fiches de vulnérabilités, 47 patterns de menaces, connaissances auxiliaires (MITRE, DREAD, CVSS, NIST)
+- [x] Recherche hybride BM25 + embeddings (fastembed, `bge-small-en-v1.5`)
+- [x] Analyse AST solc (héritage, modificateurs, appels internes, rôles des variables d'état)
+- [x] Mode `knowledge` : statuts `exposed` / `mitigated` / `undetermined` avec preuves (fichier, ligne) et sources
+- [x] Mode `llm` (4 variantes) + boucle de réparation
+- [x] 21 tests automatisés, dont 14 mutants (vérifié le 2026-12-17 : OK)
+- [x] Suite d'exemples (4 contrats OZ v5), toutes contraintes respectées
+- [x] Essai de bout en bout `llm` et `llm+rag` sur le contrat ERC-20 (`outputs/llm_smoke/`)
+- [~] Pousser la branche `phase1-step-a` (poussée le 2026-12-17) et la fusionner dans `main` (PR #1 ouverte, à fusionner)
+
+Points à clarifier :
+- [ ] Statut des artefacts `operator_token_777` : contexte et modèle ignorés par git, pas de `.sol` (ERC-777 absent d'OZ v5). Garder comme exemple de repli ou supprimer ?
+- [ ] Dans `outputs/llm_smoke/llm.state.json`, le LLM affirme que le contrat « se dit ERC-777 » alors que `SimpleERC20Token.sol` ne mentionne pas 777 : vérifier l'entrée envoyée ; sinon, c'est un exemple d'hallucination à garder pour QR4.
+- [ ] `docs/roadmap.md` et `docs/agent_design.md` décrivent l'ancienne version (profils, LangGraph) : à mettre à jour ou à archiver.
+
+### B. Jeu de contrats et vérité terrain (QR2) — travail le plus long
+
+- [ ] Choisir 30 à 40 contrats (échantillon SC-Bench + contrats réels), répartis sur ERC-20, 721, 1155, 4626
+- [ ] Gérer les compilateurs non 0.8.x (`--soljson`) ou documenter les contrats exclus
+- [ ] Rédiger le guide d'annotation (unité = couple menace × point d'entrée, statut attendu)
+- [ ] Annotation indépendante par deux personnes
+- [ ] Calcul de l'accord (kappa de Cohen) et résolution des désaccords
+- [ ] Geler la vérité terrain (fichier versionné, format JSON défini)
+
+### C. Outillage d'évaluation
+
+- [x] Comparateur de sorties ETM (`etm_output_comparator.py`) — à adapter aux besoins ci-dessous
+- [ ] Règle d'appariement menace prédite ↔ menace attendue (par pattern, CWE/SWC, point d'entrée)
+- [ ] Script précision / rappel / F1 par mode et par standard (QR2, QR3)
+- [ ] Métriques d'hallucination : point d'entrée inexistant, document inconnu, citation non littérale, CWE/SWC inconnu (QR4)
+- [ ] Mesure de stabilité sur N exécutions LLM (QR4)
+- [ ] Couverture des catalogues OWASP/SWC par les patterns (QR1)
+- [ ] Script unique de campagne (`tools/run_evaluation.py`) qui produit tableaux CSV/LaTeX
+
+### D. Campagnes d'expériences
+
+- [ ] QR1 : instanciation de l'ETM sur les 4 standards (tableau de synthèse)
+- [ ] QR1 : questionnaire d'évaluation de l'ETM, 3 à 5 experts
+- [ ] QR2 : mode `knowledge` sur tout le jeu de contrats
+- [ ] QR3 : variantes `llm` et `llm+rag` sur tout le jeu (vérifier que le quota gratuit tient)
+- [ ] QR3 : comparaison `knowledge` / `llm` / `llm+rag`
+- [ ] QR4 : hallucinations et pertinence des citations
+- [ ] QR4 : stabilité (≥ 3 exécutions par contrat et par variante)
+- [-] Variantes `llm+etm` et `llm+etm+rag` (offre payante Groq, seulement si l'article le demande)
+
+### E. Rédaction de l'article 1
+
+- [x] État de l'art : modélisation des menaces blockchain (`docs/related_work_full_section.tex`)
+- [x] État de l'art : ontologies et métamodèles + bibliographie
+- [ ] Introduction et contributions
+- [ ] Section ETM (classes, associations, contraintes OCL, exemple ERC-20)
+- [ ] Section base de connaissances (mettre à jour `knowledge_base_section.tex` avec les chiffres actuels)
+- [ ] Section approche : **réécrire** `knowledge_guided_approach.tex` (décrit une version antérieure)
+- [ ] Section implémentation (deux modes, analyse AST, boucle de réparation)
+- [ ] Section évaluation (QR1 à QR4) — dépend de D
+- [ ] Menaces à la validité, limites, perspectives (ETM pour le LLM, phases 2 à 4)
+- [ ] Résumé, relecture, choix de la revue ou conférence
+
+### F. Perspectives (hors article 1)
+
+- [-] Phase 2 : arbres d'attaque dérivés des menaces ETM
+- [-] Phase 3 : génération de tests (Foundry, Echidna) depuis les objectifs de test
+- [-] Phase 4 : exécution et raffinement du modèle
+- [-] Extension de la base (ERC-777, 2612, 4337, EthTrust)
+
+### Prochaines actions (dans l'ordre)
+
+1. Fusionner la PR #1 (`phase1-step-a` → `main`).
+2. Trancher les trois points à clarifier du jalon A.
+3. Démarrer B : sélection des contrats et guide d'annotation.
+4. En parallèle : réécrire la section approche (E), qui ne dépend pas des résultats.
+
+---
+
+## 6. Journal
+
+Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
+
+- **2026-12-17** — Revue de l'état du projet, création de ce fichier. 21 tests OK. Outil phase 1 complet ; évaluation non commencée. Branche `phase1-step-a` poussée, PR #1 ouverte, `gh` installé et connecté.
+- **2026-12-03** — Décision : article 1 limité aux variantes `llm` et `llm+rag` (quota Groq). Synthèse HDR rédigée.
+- **2026-12-02** — Essais `llm` et `llm+rag` sur le contrat ERC-20.
+- **2026-07-22** — État de l'art (menaces blockchain, ontologies et métamodèles) rédigé.

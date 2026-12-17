@@ -1,0 +1,66 @@
+{
+  "actor": "asset_holder",
+  "applicable_to": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "balances",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Reject the zero address as a recipient.",
+    "name": "Recipient validation"
+  },
+  "cwe": "CWE-20",
+  "description": "Tokens are sent to the zero address and lost, without the burn being accounted for.",
+  "evidence": [
+    {
+      "document": "erc:ERC721",
+      "quote": "Throws if `_to` is the zero address."
+    },
+    {
+      "document": "erc:ERC1155",
+      "quote": "MUST revert if `_to` is the zero address."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-143"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!zero_address_check"
+    ]
+  ],
+  "id": "TP-TOK-01",
+  "mitigated_if": [
+    [
+      "zero_address_check"
+    ]
+  ],
+  "name": "Transfer to the zero address",
+  "owasp": "SCWE-143",
+  "security_property": {
+    "description": "Transfers never credit the zero address.",
+    "name": "Valid recipient"
+  },
+  "stride": "Denial of Service",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Transfers to the zero address revert.",
+    "name": "Reject zero recipient"
+  },
+  "trigger": {
+    "names": "^(transfer|transferFrom|safeTransferFrom|safeBatchTransferFrom)$",
+    "signals_all": [
+      "modifies_token_state"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Input validation",
+    "name": "Recipient address not validated",
+    "severity": "Low"
+  }
+}

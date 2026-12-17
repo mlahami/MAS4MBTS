@@ -12,12 +12,15 @@
     }
   ],
   "id": "ERC4430",
+  "requires": [],
+  "security_considerations": "### Escaping Text Wallets must be careful when displaying text provided by contracts and proper efforts must be taken to sanitize it, for example, be sure to consider: - HTML could be embedded to attempt to trick web-based wallets into executing code using the script tag (possibly uploading any private keys to a server) - In general, extreme care must be used when rendering HTML; consider the ENS names `<span style=\"display:none\">not-</span>ricmoo.eth` or `&thinsp;ricmoo.eth`, which if rendered without care would appear as `ricmoo.eth`, which it is not - Other marks which require escaping could be included, such as quotes (`\"`), formatting (`\\n` (new line), `\\f` (form feed), `\\t` (tab), any of many non-standard whitespaces), back-slassh (`\\`) - UTF-8 has had bugs in the past which could allow arbitrary code execution and crashing renderers; consider using the UTF-8 replacement character (or *something*) for code-points outside common planes or common sub-sets within planes - Homoglyphs attacks - Right-to-left mark may affect rendering - Many other things, deplnding on your environment",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-4430",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-4430.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-4430.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "Use a contract method to provide *virtual functions* which can generate a human-readable description at the same time as the machine-readable bytecode, allowing the user to agree to the human-readable component in a UI while the machine can execute the bytecode once accepted.",
   "title": "Described Transactions"

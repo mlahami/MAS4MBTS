@@ -8,7 +8,7 @@
   "remediation": "- **Validate all external inputs**, including: - Function parameters (amounts, addresses, configuration values) - Off-chain-signed data and calldata payloads - Cross-chain messages and bridge payloads - Enforce **tight invariants**: - Ranges for fees, interest rates, leverage, and collateral factors. - Non-zero requirements for key addresses and limits. - Use **custom errors** and explicit checks to keep validation clear and gas-efficient. - Treat **admin and governance inputs** as untrusted until validated\u2014misconfiguration can be as damaging as explicit exploits. - Include **negative tests** for invalid inputs (fuzzing, property tests) to ensure unexpected values are rejected.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC05-LackOfInputValidation.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC05-LackOfInputValidation.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

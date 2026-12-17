@@ -1,0 +1,54 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "balances",
+    "supply",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Keep compiler checks, or prove bounds before unchecked blocks.",
+    "name": "Checked arithmetic"
+  },
+  "cwe": "CWE-190",
+  "description": "An unchecked computation wraps around and corrupts balances or supply.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-047"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-101"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-GEN-20",
+  "mitigated_if": [],
+  "name": "Arithmetic wrap-around in unchecked code",
+  "owasp": "SCWE-047",
+  "security_property": {
+    "description": "Computations never wrap around.",
+    "name": "Arithmetic correctness"
+  },
+  "stride": "Tampering",
+  "swc": "SWC-101",
+  "test_objective": {
+    "expected": "Boundary values revert or produce exact results.",
+    "name": "Exercise arithmetic bounds"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "unchecked_arithmetic_write"
+    ]
+  },
+  "vulnerability": {
+    "category": "Arithmetic",
+    "name": "Integer overflow or underflow",
+    "severity": "High"
+  }
+}

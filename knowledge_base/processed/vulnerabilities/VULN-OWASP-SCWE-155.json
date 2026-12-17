@@ -8,7 +8,7 @@
   "remediation": "- Use multisig wallets (e.g., Gnosis Safe) for administrative actions. - Implement timelocks for sensitive operations (SCWE-020). - Plan for key rotation or recovery mechanisms.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-AUTH\\SCWE-155.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-AUTH/SCWE-155.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

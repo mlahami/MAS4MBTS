@@ -6,12 +6,21 @@
   "events": [],
   "functions": [],
   "id": "ERC5375",
+  "requires": [
+    "ERC-55",
+    "ERC-155",
+    "ERC-712",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "security_considerations": "### Attacks A potential attack that exploits this EIP involves tricking authors into signing authorship consent messages against their wishes. For this reason, authors MUST verify that all signature fields match the required ones. A more subtle approach involves not adding important fields to `metadataFields`. By doing so, the author signature might be valid even if the minter changes critical information. ### Deprecated Features `ERC5375AuthorInfoSchema` also originally included a field to specify a human-readable name for the author (without any kind of verification). This was scrapped due to the high risk of author spoofing, i.e.: - Alice mints an NFT using Bob's name and Alice's address - Charlie does not check the address and instead relies on the provided name - Charlie buys Alice's NFT while believing that it was created by Bob For this reason, smart contract developers SHOULD NOT add support for unverifiable information to the JSON document. We believe that the most secure way to provide complex authorship information (e.g. the name of the author) is to prove that the information is associated with the _author's address_, instead of with the NFT itself. ### Replay Attack Resistance The chain id, the contract address and the token id uniquely identify an NFT; for this reason, there is no need to implement additional replay attack countermeasures (e.g. a nonce system).",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5375",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5375.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5375.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP standardizes a JSON format for storing off-chain information about NFT authors. Specifically, it adds a new field which provides a list of author names, addresses, and proofs of _authorship consent_: proofs that the authors have agreed to be named as authors. Note that a proof of authorship _consent_ is not a proof of authorship: an address can consent without having authored the NFT.",
   "title": "NFT Author Information and Consent"

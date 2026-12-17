@@ -73,12 +73,15 @@
     }
   ],
   "id": "ERC6960",
+  "requires": [],
+  "security_considerations": "### Allowance Race Condition The dual-layer allowance system inherits the same approve/transferFrom race condition present in [ERC-20](./eip-20.md). If an owner changes an allowance from N to M, the spender may be able to spend both N and M. Implementers SHOULD provide `increaseAllowance` and `decreaseAllowance` helper functions or use the check-set pattern where the owner first sets allowance to zero before setting the new value. ### Receiver Callback Reentrancy The `safeTransferFrom` function calls `onDLTReceived` on the recipient contract after updating balances. This follows the checks-effects-interactions pattern, but implementers extending the base contract SHOULD be aware that the recipient callback executes with updated state. Contracts that override `_beforeTokenTransfer` or `_afterTokenTransfer` hooks must not introduce external calls that could create reentrancy paths. ### Batch Operation Gas Limits `safeBatchTransferFrom` and `balanceOfBatch` iterate over unbounded arrays. Callers MUST ensure the array lengths do not exceed block gas limits. Implementations MAY impose an upper bound on array length to prevent out-of-gas failures in on-chain contexts. ### Integer Overflow in Balance Aggregation While individual `subBalance` values are tracked per `(mainId, subId)` pair, any aggregation of balances across sub-IDs (e.g., computing a total `mainBalance`) must account for potential overflow when summing multiple `uint256` values. The reference implementation tracks main balances separately to avoid this.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6960",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6960.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6960.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "The dual-layer token combines the functionalities of [ERC-20](./eip-20.md), [ERC-721](./eip-721.md), and [ERC-1155](./eip-1155.md) while adding a classification layer that uses `mainId` as the main asset type identifier and `subId` as the unique attributes or variations of the main asset. ![Dual Layer Token](../assets/eip-6960/eip-6960-dual-layer-token-dlt.png) The proposed token aims to offer more granularity in token management, facilitating a well-organized token ecosystem and simplifying the process of tracking tokens within a contract. This standard is particularly useful for tokenizing and enabling the fractional ownership of Real World Assets (RWAs). It also allows for efficient and flexible management of both fungible and non-fungible assets. The following are examples of assets th",
   "title": "Dual Layer Token"

@@ -84,12 +84,20 @@
     }
   ],
   "id": "ERC8001",
+  "requires": [
+    "ERC-712",
+    "ERC-1271",
+    "ERC-2098",
+    "ERC-5267"
+  ],
+  "security_considerations": "- **Replay**: EIP-712 domain binding and monotonic nonces prevent cross-contract replay. - **Malleability**: Low-s enforcement and 64/65-byte signature support are required. - **Equivocation**: A participant can sign conflicting intents. Mitigate with module-level slashing or reputation. - **Liveness**: Enforce TTL on both intent and acceptances. Executors should ensure enough time remains. - **MEV**: If `coordinationData` reveals strategy, use a Privacy module with commit-reveal or encryption.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8001",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8001.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8001.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "[ERC-8001](./eip-8001.md) defines a minimal, single-chain primitive for **multi-party agent coordination**. An initiator posts an intent and each participant provides a verifiable acceptance attestation. Once the required set of acceptances is present and fresh, the intent is executable. The standard specifies typed data, lifecycle, mandatory events, and verification rules compatible with [EIP-712], [ERC-1271], [EIP-2098], and [EIP-5267]. [ERC-8001](./eip-8001.md) omits privacy, reputation, threshold policies, bonding, and cross-chain semantics. Those are expected as optional modules that reference this specification.",
   "title": "Agent Coordination Framework"

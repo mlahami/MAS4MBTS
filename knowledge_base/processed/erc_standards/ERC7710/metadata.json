@@ -12,12 +12,18 @@
     }
   ],
   "id": "ERC7710",
+  "requires": [
+    "ERC-1271",
+    "ERC-7579"
+  ],
+  "security_considerations": "The introduction of customizable authorization terms requires careful consideration of how authorization data is structured and interpreted. Potential security risks include the misinterpretation of authorization terms and unauthorized actions being taken if the interface is not properly implemented. It is recommended that applications implementing this interface undergo thorough security audits to ensure that authorization terms are handled securely. ### Permission Verification dApps MUST NOT assume that having received a delegation in the past guarantees future execution rights. Delegations can be revoked, expire, or become invalid due to state changes. To ensure reliable operation: 1. Always simulate delegation redemptions before submitting them on-chain 2. Handle simulation failures gracefully by requesting new permissions when needed 3. Consider implementing retry logic with escalating permission requests 4. Be prepared for delegations to become invalid between simulation and execution Needs discussion. <!-- TODO -->",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7710",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7710.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7710.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This proposal introduces a standard way for smart contracts to delegate capabilities to other smart contracts or Externally Owned Accounts (EOAs). The delegating contract (delegator) must be able to authorize a `DelegationManager` contract to call the delegator to execute the desired action. This framework empowers a delegating contract with the ability to delegate any actions it has the authority to perform, thereby enabling more flexible and scalable contract interactions. This standard outlines the minimal interface necessary to facilitate such delegation. Additionally, this proposal is compatible with [ERC-4337](./eip-4337.md), although its implementation does not necessitate [ERC-4337](./eip-4337.md).",
   "title": "Smart Contract Delegation"

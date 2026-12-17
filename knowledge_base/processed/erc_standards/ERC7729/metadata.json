@@ -12,12 +12,17 @@
     }
   ],
   "id": "ERC7729",
+  "requires": [
+    "ERC-20"
+  ],
+  "security_considerations": "The metadata URI could be manipulated to point to malicious content or phishing sites. Off-chain indexers should perform validation checks to ensure the security and integrity of the metadata URIs for users.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7729",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7729.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7729.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard extends the [ERC-20](./eip-20.md) standard to include a `metadata` function interface and a JSON schema for metadata.",
   "title": "Token with Metadata"

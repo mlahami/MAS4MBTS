@@ -27,12 +27,17 @@
     }
   ],
   "id": "ERC7632",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "This proposal assumes that both `tokenName` and `tokenId` are unique amongst all tokens. If token names are not normalized, two distinct token names may confuse users as they look alike. Contract developers shall declare a normalization mechanism if non-unique `tokenName` is allowed using `IERC_NamedTokenExtension`.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7632",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7632.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7632.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "Extends tokens using `uint256 tokenId` to support `tokenName` of type `string` and to convert back to `tokenId`.",
   "title": "Interfaces for Named Token"

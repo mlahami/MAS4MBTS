@@ -1,0 +1,62 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-721"
+  ],
+  "assets": [
+    "token_approvals",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Require the owner or an operator before writing the approval.",
+    "name": "Owner or operator check"
+  },
+  "cwe": "CWE-862",
+  "description": "A caller that does not control an NFT approves itself on it.",
+  "evidence": [
+    {
+      "document": "erc:ERC721",
+      "quote": "Throws unless `msg.sender` is the current NFT owner, or an authorized operator of the current owner."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_token_approval"
+    ]
+  ],
+  "id": "TP-NFT-02",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Unauthorized NFT approval",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Only the owner or its operators approve an NFT.",
+    "name": "NFT approval authorization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "approve reverts for callers that are neither owner nor operator.",
+    "name": "Reject unauthorized NFT approval"
+  },
+  "trigger": {
+    "names": "^approve$",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "writes_token_approval"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing NFT approval authorization",
+    "severity": "Critical"
+  }
+}

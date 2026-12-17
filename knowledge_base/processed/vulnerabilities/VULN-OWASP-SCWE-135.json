@@ -8,7 +8,7 @@
   "remediation": "- Normalize share price on every deposit/mint using current `totalAssets`. - Optionally block unsolicited donations by reverting on direct transfers or sweeping them into reserves before new share mints. - Add tests for donation and price-per-share edge cases.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-COMP\\SCWE-135.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-COMP/SCWE-135.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

@@ -22,12 +22,19 @@
     }
   ],
   "id": "ERC5216",
+  "requires": [
+    "ERC-20",
+    "ERC-165",
+    "ERC-1155"
+  ],
+  "security_considerations": "Users of this ERC must thoroughly consider the amount of tokens they give permission to `operators`, and should revoke unused authorizations.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5216",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5216.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5216.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Last Call",
   "summary": "This ERC defines standard functions for granular approval of [ERC-1155](./eip-1155.md) tokens by both `id` and `amount`. This ERC extends [ERC-1155](./eip-1155.md).",
   "title": "ERC-1155 Allowance Extension"

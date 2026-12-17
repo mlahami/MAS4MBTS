@@ -116,12 +116,19 @@
     }
   ],
   "id": "ERC8034",
+  "requires": [
+    "ERC-165",
+    "ERC-712",
+    "ERC-5521"
+  ],
+  "security_considerations": "- Access Control: `setReferenceRoyalty` MUST be restricted to authorized roles (e.g., via AccessControl). - Total Royalty Cap (Primary Level): The 10% (1000 bps) cap applies to the primary-level configured `royaltyFractions`. Propagated/reference-level flows are governed separately by `REFERRED_ROYALTY_FRACTION` and `referenceDepth`. - Gas Limits: `referenceDepth` MUST be capped (e.g., \u2264 3) to avoid high gas costs. - Input Validation: Ensure non-zero addresses and valid royalty fractions. - Interface Signaling: Ensure supportsInterface forwards properly to parents. - Signature Replay: Use a per-signer-per-(rNFTContract, tokenId) nonce, and increment after successful verification. Implementations MUST document the chosen scope.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8034",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8034.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8034.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This ERC proposes Royalty Distribution, a standalone royalty distribution for Referable Non-Fungible Tokens (rNFTs). It enables royalty distribution to multiple recipients at the primary level and referenced NFTs in the directed acyclic graph (DAG), with a single depth limit to control propagation. The standard is independent of [ERC-2981](./eip-2981.md). and token-standard-agnostic, but expects [ERC-5521](./eip-5521.md) rNFTs, which in practice build on [ERC-721](./eip-721.md) ownership semantics. It includes a function to query fixed royalty amounts (in basis points) for transparency. Royalties are voluntary, transparent, and configurable on-chain, supporting collaborative ecosystems and fair compensation.",
   "title": "Referable NFT Royalties"

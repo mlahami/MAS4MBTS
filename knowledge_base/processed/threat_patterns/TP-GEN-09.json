@@ -1,0 +1,70 @@
+{
+  "actor": "malicious_contract",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "balances",
+    "ether"
+  ],
+  "countermeasure": {
+    "description": "Update state before external calls, or use a reentrancy guard.",
+    "name": "Checks-effects-interactions or reentrancy guard"
+  },
+  "cwe": "CWE-841",
+  "description": "The callee of an external call re-enters the contract before its state is finalized.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-102"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-107",
+      "quote": "One of the major dangers of calling external contracts is that they can take over the control flow."
+    }
+  ],
+  "exposed_if": [
+    [
+      "state_write_after_external_call",
+      "!reentrancy_guard"
+    ]
+  ],
+  "id": "TP-GEN-09",
+  "mitigated_if": [
+    [
+      "reentrancy_guard"
+    ],
+    [
+      "!state_write_after_external_call"
+    ]
+  ],
+  "name": "Reentrancy through value transfer or external call",
+  "owasp": "SCWE-102",
+  "security_property": {
+    "description": "State is final before control leaves the contract.",
+    "name": "Reentrancy resistance"
+  },
+  "stride": "Tampering",
+  "swc": "SWC-107",
+  "test_objective": {
+    "expected": "A re-entering callee cannot obtain more value than a single call grants.",
+    "name": "Resist reentrant caller"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "external_call",
+      "!receiver_hook_call",
+      "!uses_safe_token_library"
+    ],
+    "signals_any": [
+      "sends_ether",
+      "low_level_call",
+      "call_to_caller_supplied_target"
+    ]
+  },
+  "vulnerability": {
+    "category": "External call",
+    "name": "State update after external call",
+    "severity": "High"
+  }
+}

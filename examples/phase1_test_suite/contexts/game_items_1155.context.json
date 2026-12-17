@@ -1,99 +1,740 @@
 {
+  "address": "N/A",
+  "analysisMethod": "solc-ast",
+  "compilerVersion": "^0.8.20",
+  "contractName": "GameItems1155",
+  "contractSignals": [
+    "has_privileged_functions",
+    "transferable_privilege"
+  ],
   "ercStandard": "ERC-1155",
   "ercStandards": [
-    "ERC-1155"
-  ],
-  "contractName": "GameItems1155",
-  "address": "N/A",
-  "compilerVersion": "^0.8.20",
-  "sourceType": "solidity",
-  "inheritance": [
-    "ERC1155",
-    "Ownable"
-  ],
-  "imports": [
-    "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
-    "@openzeppelin/contracts/access/Ownable.sol"
+    "ERC-1155",
+    "ERC-165"
   ],
   "functions": [
     {
-      "name": "uri",
-      "signature": "uri(uint256)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "string",
-        "memory"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
+      "definedIn": "ERC1155",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 60
+      },
+      "modifiers": [],
       "name": "balanceOf",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_balances"
+      ],
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
       "signature": "balanceOf(address,uint256)",
-      "visibility": "public",
       "stateMutability": "view",
-      "modifiers": [
-        "uint256"
-      ],
-      "operationType": "Contract interaction"
+      "visibility": "public",
+      "writes": []
     },
     {
+      "definedIn": "ERC1155",
+      "emits": [],
+      "evidence": {
+        "length_check": [
+          {
+            "detail": "accounts.length != ids.length",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 75
+          }
+        ],
+        "unbounded_loop": [
+          {
+            "detail": "bounded by caller-supplied array",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 81
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 71
+      },
+      "modifiers": [],
       "name": "balanceOfBatch",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_balances"
+      ],
+      "signals": [
+        "array_parameter",
+        "inherited_from_library",
+        "length_check",
+        "multiple_array_parameters",
+        "unbounded_loop"
+      ],
       "signature": "balanceOfBatch(address[],uint256[])",
-      "visibility": "public",
       "stateMutability": "view",
-      "modifiers": [
-        "uint256[]",
-        "memory"
-      ],
-      "operationType": "Contract interaction"
-    },
-    {
-      "name": "setApprovalForAll",
-      "signature": "setApprovalForAll(address,bool)",
       "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [],
-      "operationType": "Operator approval management"
+      "writes": []
     },
     {
+      "definedIn": "ERC1155",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 94
+      },
+      "modifiers": [],
       "name": "isApprovedForAll",
-      "signature": "isApprovedForAll(address,address)",
-      "visibility": "public",
-      "stateMutability": "view",
-      "modifiers": [
-        "bool"
+      "operationType": "Contract interaction",
+      "reads": [
+        "_operatorApprovals"
       ],
-      "operationType": "Contract interaction"
+      "signals": [
+        "address_parameter",
+        "inherited_from_library"
+      ],
+      "signature": "isApprovedForAll(address,address)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
     },
     {
-      "name": "safeTransferFrom",
-      "signature": "safeTransferFrom(address,address,uint256,uint256,bytes)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [],
-      "operationType": "Safe token transfer"
-    },
-    {
-      "name": "safeBatchTransferFrom",
-      "signature": "safeBatchTransferFrom(address,address,uint256[],uint256[],bytes)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
-      "modifiers": [],
-      "operationType": "Batch token transfer"
-    },
-    {
-      "name": "mintBatch",
-      "signature": "mintBatch(address,uint256[],uint256[],bytes)",
-      "visibility": "public",
-      "stateMutability": "nonpayable",
+      "definedIn": "GameItems1155",
+      "emits": [
+        "TransferBatch",
+        "TransferSingle"
+      ],
+      "evidence": {
+        "call_to_caller_supplied_target": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155BatchReceived(operator, from, ids, values, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 69
+          }
+        ],
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 160
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155BatchReceived(operator, from, ids, values, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 69
+          }
+        ],
+        "length_check": [
+          {
+            "detail": "ids.length != values.length",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 138
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 160
+          }
+        ],
+        "receiver_hook_call": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155BatchReceived(operator, from, ids, values, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 69
+          }
+        ],
+        "unbounded_loop": [
+          {
+            "detail": "bounded by caller-supplied array",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 144
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 330
+          }
+        ]
+      },
+      "inherited": false,
+      "location": {
+        "file": "GameItems1155.sol",
+        "line": 10
+      },
       "modifiers": [
         "onlyOwner"
       ],
-      "operationType": "Contract interaction"
+      "name": "mintBatch",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_balances",
+        "_owner"
+      ],
+      "signals": [
+        "address_parameter",
+        "array_parameter",
+        "call_to_caller_supplied_target",
+        "caller_authorized",
+        "creates_tokens",
+        "credits_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "length_check",
+        "modifies_token_state",
+        "multiple_array_parameters",
+        "receiver_hook_call",
+        "state_changing",
+        "unbounded_loop",
+        "zero_address_check"
+      ],
+      "signature": "mintBatch(address,uint256[],uint256[],bytes)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_balances"
+      ]
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 56
+      },
+      "modifiers": [],
+      "name": "owner",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "owner()",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 76
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "renounceOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control"
+      ],
+      "signature": "renounceOwnership()",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
+    },
+    {
+      "definedIn": "ERC1155",
+      "emits": [
+        "TransferBatch",
+        "TransferSingle"
+      ],
+      "evidence": {
+        "call_to_caller_supplied_target": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155BatchReceived(operator, from, ids, values, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 69
+          }
+        ],
+        "caller_authorized": [
+          {
+            "detail": "owner != operator",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 118
+          },
+          {
+            "detail": "isApprovedForAll(owner, operator)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 118
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 160
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 155
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155BatchReceived(operator, from, ids, values, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 69
+          }
+        ],
+        "length_check": [
+          {
+            "detail": "ids.length != values.length",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 138
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 155
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 160
+          }
+        ],
+        "receiver_hook_call": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155BatchReceived(operator, from, ids, values, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 69
+          }
+        ],
+        "unbounded_loop": [
+          {
+            "detail": "bounded by caller-supplied array",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 144
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 266
+          },
+          {
+            "detail": "from == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 269
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 105
+      },
+      "modifiers": [],
+      "name": "safeBatchTransferFrom",
+      "operationType": "Batch token transfer",
+      "reads": [
+        "_balances",
+        "_operatorApprovals"
+      ],
+      "signals": [
+        "address_parameter",
+        "array_parameter",
+        "call_to_caller_supplied_target",
+        "caller_authorized",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "inherited_from_library",
+        "length_check",
+        "modifies_token_state",
+        "moves_tokens",
+        "multiple_array_parameters",
+        "receiver_hook_call",
+        "state_changing",
+        "unbounded_loop",
+        "zero_address_check"
+      ],
+      "signature": "safeBatchTransferFrom(address,address,uint256[],uint256[],bytes)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_balances"
+      ]
+    },
+    {
+      "definedIn": "ERC1155",
+      "emits": [
+        "TransferBatch",
+        "TransferSingle"
+      ],
+      "evidence": {
+        "call_to_caller_supplied_target": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155Received(operator, from, id, value, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 34
+          }
+        ],
+        "caller_authorized": [
+          {
+            "detail": "owner != operator",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 118
+          },
+          {
+            "detail": "isApprovedForAll(owner, operator)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 118
+          }
+        ],
+        "credits_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 160
+          }
+        ],
+        "debits_arbitrary_account": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 155
+          }
+        ],
+        "external_call": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155Received(operator, from, id, value, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 34
+          }
+        ],
+        "length_check": [
+          {
+            "detail": "ids.length != values.length",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 138
+          }
+        ],
+        "modifies_token_state": [
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 155
+          },
+          {
+            "detail": "_balances",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 160
+          }
+        ],
+        "receiver_hook_call": [
+          {
+            "detail": "IERC1155Receiver(to).onERC1155Received(operator, from, id, value, data)",
+            "file": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+            "line": 34
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "to == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 238
+          },
+          {
+            "detail": "from == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 241
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 99
+      },
+      "modifiers": [],
+      "name": "safeTransferFrom",
+      "operationType": "Safe token transfer",
+      "reads": [
+        "_balances",
+        "_operatorApprovals"
+      ],
+      "signals": [
+        "address_parameter",
+        "call_to_caller_supplied_target",
+        "caller_authorized",
+        "credits_account",
+        "debits_arbitrary_account",
+        "emits_event",
+        "emits_transfer_event",
+        "external_call",
+        "inherited_from_library",
+        "length_check",
+        "modifies_token_state",
+        "moves_tokens",
+        "receiver_hook_call",
+        "state_changing",
+        "zero_address_check"
+      ],
+      "signature": "safeTransferFrom(address,address,uint256,uint256,bytes)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_balances"
+      ]
+    },
+    {
+      "definedIn": "ERC1155",
+      "emits": [
+        "ApprovalForAll"
+      ],
+      "evidence": {
+        "writes_operator_approval": [
+          {
+            "detail": "_operatorApprovals",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 389
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "operator == address(0)",
+            "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+            "line": 386
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 89
+      },
+      "modifiers": [],
+      "name": "setApprovalForAll",
+      "operationType": "Operator approval management",
+      "reads": [],
+      "signals": [
+        "address_parameter",
+        "emits_approval_event",
+        "emits_event",
+        "inherited_from_library",
+        "no_caller_authorization",
+        "state_changing",
+        "writes_operator_approval",
+        "zero_address_check"
+      ],
+      "signature": "setApprovalForAll(address,bool)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_operatorApprovals"
+      ]
+    },
+    {
+      "definedIn": "ERC1155",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 38
+      },
+      "modifiers": [],
+      "name": "supportsInterface",
+      "operationType": "Contract interaction",
+      "reads": [],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "supportsInterface(bytes4)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
+    },
+    {
+      "definedIn": "Ownable",
+      "emits": [
+        "OwnershipTransferred"
+      ],
+      "evidence": {
+        "caller_authorized": [
+          {
+            "detail": "owner() != _msgSender()",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 64
+          }
+        ],
+        "writes_access_control": [
+          {
+            "detail": "_owner",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 97
+          }
+        ],
+        "zero_address_check": [
+          {
+            "detail": "newOwner == address(0)",
+            "file": "@openzeppelin/contracts/access/Ownable.sol",
+            "line": 85
+          }
+        ]
+      },
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/access/Ownable.sol",
+        "line": 84
+      },
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "name": "transferOwnership",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_owner"
+      ],
+      "signals": [
+        "address_parameter",
+        "caller_authorized",
+        "emits_event",
+        "inherited_from_library",
+        "state_changing",
+        "writes_access_control",
+        "zero_address_check"
+      ],
+      "signature": "transferOwnership(address)",
+      "stateMutability": "nonpayable",
+      "visibility": "public",
+      "writes": [
+        "_owner"
+      ]
+    },
+    {
+      "definedIn": "ERC1155",
+      "emits": [],
+      "evidence": {},
+      "inherited": true,
+      "location": {
+        "file": "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
+        "line": 55
+      },
+      "modifiers": [],
+      "name": "uri",
+      "operationType": "Contract interaction",
+      "reads": [
+        "_uri"
+      ],
+      "signals": [
+        "inherited_from_library"
+      ],
+      "signature": "uri(uint256)",
+      "stateMutability": "view",
+      "visibility": "public",
+      "writes": []
     }
   ],
-  "events": [],
-  "modifiers": [],
-  "stateVariables": []
+  "imports": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC1155/ERC1155.sol"
+  ],
+  "inheritance": [
+    "Ownable",
+    "ERC1155",
+    "IERC1155Errors",
+    "IERC1155MetadataURI",
+    "IERC1155",
+    "ERC165",
+    "IERC165",
+    "Context"
+  ],
+  "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport \"@openzeppelin/contracts/token/ERC1155/ERC1155.sol\";\nimport \"@openzeppelin/contracts/access/Ownable.sol\";\n\ncontract GameItems1155 is ERC1155, Ownable {\n    constructor() ERC1155(\"ipfs://game-items/{id}.json\") Ownable(msg.sender) {}\n\n    function mintBatch(address to, uint256[] memory ids, uint256[] memory amounts, bytes memory data) public onlyOwner {\n        _mintBatch(to, ids, amounts, data);\n    }\n}\n",
+  "sourceFile": "GameItems1155.sol",
+  "sourceType": "solidity",
+  "stateRoles": {
+    "_balances": "balances",
+    "_operatorApprovals": "operator_approvals",
+    "_owner": "access_control",
+    "_uri": "metadata"
+  },
+  "stateVariables": [
+    {
+      "definedIn": "Ownable",
+      "name": "_owner",
+      "role": "access_control",
+      "type": "address"
+    },
+    {
+      "definedIn": "ERC1155",
+      "name": "_balances",
+      "role": "balances",
+      "type": "mapping(uint256 => mapping(address => uint256))"
+    },
+    {
+      "definedIn": "ERC1155",
+      "name": "_operatorApprovals",
+      "role": "operator_approvals",
+      "type": "mapping(address => mapping(address => bool))"
+    },
+    {
+      "definedIn": "ERC1155",
+      "name": "_uri",
+      "role": "metadata",
+      "type": "string"
+    }
+  ]
 }

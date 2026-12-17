@@ -1,0 +1,60 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "ether",
+    "balances",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Remove selfdestruct, or restrict it to governance.",
+    "name": "Remove or guard selfdestruct"
+  },
+  "cwe": "CWE-732",
+  "description": "An attacker triggers selfdestruct and makes tokens or funds unavailable.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-050"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-106"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_selfdestruct"
+    ]
+  ],
+  "id": "TP-GEN-12",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Unauthorized contract destruction",
+  "owasp": "SCWE-050",
+  "security_property": {
+    "description": "The contract cannot be destroyed by unprivileged actors.",
+    "name": "Contract availability"
+  },
+  "stride": "Denial of Service",
+  "swc": "SWC-106",
+  "test_objective": {
+    "expected": "The destruction entry point reverts for unprivileged callers.",
+    "name": "Reject unauthorized destruction"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [],
+    "signals_any": [
+      "selfdestruct"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Unprotected selfdestruct",
+    "severity": "Critical"
+  }
+}

@@ -3,15 +3,68 @@
   "category": "ERC",
   "eip": "EIP-6229",
   "erc": "ERC-6229",
-  "events": [],
-  "functions": [],
+  "events": [
+    {
+      "name": "ScheduleDeposit",
+      "signature": "ScheduleDeposit(address,uint256,uint256)"
+    },
+    {
+      "name": "ScheduleRedeem",
+      "signature": "ScheduleRedeem(address,uint256,uint2)"
+    },
+    {
+      "name": "SettleDeposits",
+      "signature": "SettleDeposits(address,uint256,uint256)"
+    },
+    {
+      "name": "SettleRedemptions",
+      "signature": "SettleRedemptions(address,uint256,uint256,uint256)"
+    }
+  ],
+  "functions": [
+    {
+      "name": "scheduleDeposit",
+      "operation_type": "contract_interaction",
+      "signature": "scheduleDeposit(uint256)"
+    },
+    {
+      "name": "scheduleRedeem",
+      "operation_type": "contract_interaction",
+      "signature": "scheduleRedeem(uint256)"
+    },
+    {
+      "name": "settleDeposits",
+      "operation_type": "contract_interaction",
+      "signature": "settleDeposits()"
+    },
+    {
+      "name": "settleRedemptions",
+      "operation_type": "contract_interaction",
+      "signature": "settleRedemptions()"
+    },
+    {
+      "name": "getScheduledDeposits",
+      "operation_type": "contract_interaction",
+      "signature": "getScheduledDeposits()"
+    },
+    {
+      "name": "getScheduledRedemptions",
+      "operation_type": "contract_interaction",
+      "signature": "getScheduledRedemptions()"
+    }
+  ],
   "id": "ERC6229",
+  "requires": [
+    "ERC-4626"
+  ],
+  "security_considerations": "Implementors need to be aware of unsettled scheduled deposits and redemptions. If a user has scheduled a deposit or redemption but does not settle when the `isLocked` is false, and then settles it after several rounds, the vault will process it with an incorrect share price. We didn\u2019t specify the solution in the standard since there are many possible ways to solve this issue and we think implementors should decide the solution according to their use cases. For example: - Not allow the `isLocked` to become true if there is any unsettled scheduled deposit or redemption - Force settling the scheduled deposits or redemptions when the `isLocked` becomes true - Memorize the ending share price for each round and let the users settle according to the share prices",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-6229",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-6229.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-6229.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard extends [EIP-4626](./eip-4626.md) to support lock-in periods.",
   "title": "Tokenized Vaults with Lock-in Period"

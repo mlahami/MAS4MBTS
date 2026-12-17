@@ -8,7 +8,7 @@
   "remediation": "- Instead of using `delete mappingVariable;`, explicitly set each key\u2019s value to zero where necessary. - Consider additional data structures (e.g., arrays or linked lists) to track mapping keys if deletion is required. - Ensure mapping deletions do not leave residual data that can be accessed unexpectedly.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-053.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-053.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

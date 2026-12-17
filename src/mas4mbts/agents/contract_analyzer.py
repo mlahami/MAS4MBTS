@@ -1,8 +1,8 @@
 """Contract context extraction for ERC threat modeling.
 
-The analyzer is intentionally lightweight and offline. It does not compile
-Solidity; it extracts enough structure from Solidity source or ABI files to
-feed the ETM threat-model agent.
+Solidity sources are compiled and analyzed on the solc AST. When compilation is
+not possible, a regular-expression fallback extracts the visible structure and
+the context is marked ``regex-fallback``: no code signals are available then.
 """
 
 from __future__ import annotations
@@ -13,6 +13,9 @@ import re
 from pathlib import Path
 from typing import Any
 
+from src.mas4mbts.agents.solidity_ast_analyzer import analyze_contract
+from src.mas4mbts.agents.solidity_walker import SolidityCompilationError
+
 
 COMMENT_RE = re.compile(r"//.*?$|/\*.*?\*/", re.DOTALL | re.MULTILINE)
 PRAGMA_RE = re.compile(r"pragma\s+solidity\s+([^;]+);")
@@ -22,7 +25,7 @@ FUNCTION_RE = re.compile(r"\bfunction\s+(\w+)\s*\((.*?)\)\s*([^;{]*)([;{])", re.
 EVENT_RE = re.compile(r"\bevent\s+(\w+)\s*\((.*?)\)\s*;")
 MODIFIER_DEF_RE = re.compile(r"\bmodifier\s+(\w+)\s*\(")
 STATE_VAR_RE = re.compile(
-    r"^\s*(?:mapping\s*\([^;]+?\)|[A-Za-z_][A-Za-z0-9_<>\[\].]*)\s+"
+    r"^\s*(?!return\b|emit\b|delete\b)(?:mapping\s*\([^;]+?\)|[A-Za-z_][A-Za-z0-9_<>\[\].]*)\s+"
     r"(?:public|private|internal|constant|immutable|override|\s)*\s*"
     r"([A-Za-z_][A-Za-z0-9_]*)\s*(?:=|;)",
     re.MULTILINE,
@@ -194,7 +197,7 @@ def extract_functions(contract_body: str) -> list[dict[str, Any]]:
         name = match.group(1)
         parameters = " ".join(match.group(2).split())
         tail = " ".join(match.group(3).split())
-        tokens = tail.replace("(", " ").replace(")", " ").split()
+        tokens = re.sub(r"\breturns\s*\(.*?\)", " ", tail).replace("(", " ").replace(")", " ").split()
         visibility = next((token for token in tokens if token in VISIBILITIES), "public")
         mutability = next((token for token in tokens if token in STATE_MUTABILITY), "nonpayable")
         modifiers = [
@@ -256,7 +259,9 @@ def infer_erc_standards(
         if len(overlap) >= threshold:
             add(standard)
 
-    return standards
+    # The most specific standard comes first: a vault is also an ERC-20 token.
+    priority = ["ERC-4626", "ERC-1155", "ERC-721", "ERC-777", "ERC-20"]
+    return sorted(standards, key=lambda s: priority.index(s) if s in priority else len(priority))
 
 
 def compiler_version_from_source(source: str) -> str:
@@ -281,6 +286,7 @@ def analyze_solidity_source(source: str, contract_name: str | None = None) -> di
         "address": "N/A",
         "compilerVersion": compiler_version_from_source(clean_source),
         "sourceType": "solidity",
+        "analysisMethod": "regex-fallback",
         "inheritance": inheritance,
         "imports": imports,
         "functions": functions,
@@ -331,6 +337,7 @@ def analyze_abi_data(data: Any, contract_name: str = "UnknownContract") -> dict[
         "address": "N/A",
         "compilerVersion": "N/A",
         "sourceType": "abi",
+        "analysisMethod": "abi",
         "inheritance": [],
         "imports": [],
         "functions": functions,
@@ -340,8 +347,27 @@ def analyze_abi_data(data: Any, contract_name: str = "UnknownContract") -> dict[
     }
 
 
-def analyze_contract_file(path: Path, contract_name: str | None = None) -> dict[str, Any]:
-    return analyze_solidity_source(path.read_text(encoding="utf-8"), contract_name=contract_name)
+def analyze_contract_file(path: Path, contract_name: str | None = None, soljson: Path | None = None) -> dict[str, Any]:
+    source = path.read_text(encoding="utf-8")
+    try:
+        analysis = analyze_contract(path, contract_name=contract_name, soljson=soljson)
+    except SolidityCompilationError as exc:
+        context = analyze_solidity_source(source, contract_name=contract_name)
+        context["analysisWarnings"] = [f"AST analysis unavailable: {str(exc).splitlines()[0][:300]}"]
+    else:
+        standards = infer_erc_standards(strip_comments(source), analysis["imports"], analysis["inheritance"], analysis["functions"])
+        context = {
+            "ercStandard": standards[0] if standards else "UNKNOWN",
+            "ercStandards": standards,
+            "address": "N/A",
+            "sourceType": "solidity",
+            **analysis,
+        }
+        for function in context["functions"]:
+            function["operationType"] = OPERATION_TYPES.get(function["name"], "Contract interaction")
+    context["sourceFile"] = path.name
+    context["source"] = source
+    return context
 
 
 def analyze_abi_file(path: Path, contract_name: str = "UnknownContract") -> dict[str, Any]:

@@ -6,12 +6,18 @@
   "events": [],
   "functions": [],
   "id": "ERC8113",
+  "requires": [
+    "ERC-4626",
+    "ERC-7540"
+  ],
+  "security_considerations": "The fee calculation for yield bearing vaults can be complex as there can be multiple fixed and variable charges applied before performance fee. This can cause mismatch from expected and realised fee collections. Protocols must be careful and thoroughly analyze the accounting resulting from their implementations to ensure they match expectations, and should provide clear documentation of all fee calculations.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8113",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8113.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8113.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "The following standard formalizes the Series Accounting Method for [ERC-7540](./eip-7540.md) and [ERC-4626](./eip-4626.md) type vaults, enabling them to collect performance fees on yields without introducing the free-rider problem. It defines the necessary architectural specification for implementing Series Accounting by requiring an independent Series to track each batch of claimed deposit requests within the vault with its unique `totalAssets`, `totalShares`, `sharesOf` and `highwaterMark` values.",
   "title": "Series Accounting for Incentivized Vaults"

@@ -229,12 +229,18 @@
     }
   ],
   "id": "ERC2615",
+  "requires": [
+    "ERC-165",
+    "ERC-721"
+  ],
+  "security_considerations": "Since the external contract will control lien or tenant rights, flaws within the external contract directly lead to the standard's unexpected behavior.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-2615",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-2615.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-2615.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "This standard is an extension of ERC721. It proposes additional roles, the right of tenants to enable rentals, and the right of lien. With ERC2615, NFT owners will be able to rent out their NFTs and take out a mortgage by collateralizing their NFTs. For example, this standard can apply to: - Virtual items (in-game assets, virtual artwork, etc.) - Physical items (houses, automobiles, etc.) - Intellectual property rights - DAO membership tokens NFT developers are also able to easily integrate ERC2615 since it is fully backwards-compatible with the ERC721 standard. One notable point is that the person who has the right to use an application is not the owner but the user (i.e. tenant). Application developers must implement this specification into their applications.",
   "title": "Non-Fungible Token with mortgage and rental functions"

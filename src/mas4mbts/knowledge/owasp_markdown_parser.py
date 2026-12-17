@@ -6,6 +6,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from src.mas4mbts.knowledge.paths import relative_path
+
 
 FRONT_MATTER_RE = re.compile(r"^---\s*\n(?P<body>.*?)\n---\s*", re.DOTALL)
 CWE_RE = re.compile(r"CWE-(\d+):?\s*([^\]\n]+)?", re.IGNORECASE)
@@ -82,7 +84,7 @@ def parse_owasp_markdown(path: Path) -> dict[str, Any]:
         "owasp": record_id,
         "source": {
             "source_id": "owasp_smart_contract_security",
-            "raw_path": str(path),
+            "raw_path": relative_path(path),
             "record_family": "sctop10" if "sctop10" in str(path).lower() else "scwe",
         },
         "remediation": compact_markdown(remediation),

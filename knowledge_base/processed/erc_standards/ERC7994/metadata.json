@@ -41,12 +41,18 @@
     }
   ],
   "id": "ERC7994",
+  "requires": [
+    "ERC-20",
+    "ERC-7291"
+  ],
+  "security_considerations": "Condition-checking mechanisms (e.g., Merkle roots, timestamps) must be secure against tampering. The `claim()` function must ensure atomic verification of all conditions. Replay attacks must be mitigated using unique binding IDs and expiration fields.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7994",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7994.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7994.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This ERC extends the concept introduced in [ERC-7291] by enabling [ERC-20]-compatible tokens to carry multi-condition unlocking constraints, combining temporal, identity, and usage restrictions into a programmable structure. It aims to support controlled disbursement of tokens where funds are only accessible under predefined, auditable, and verifiable conditions.",
   "title": "Purpose-Bound ERC-20 with Conditional Unlock"

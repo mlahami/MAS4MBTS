@@ -8,7 +8,7 @@
   "remediation": "Robust access control starts with using battle\u2011tested primitives such as OpenZeppelin\u2019s `Ownable` and `AccessControl` rather than bespoke role systems. Privileged roles should be few, clearly documented, and ideally held by well\u2011secured multisigs or governance modules instead of EOAs. Initialization routines for upgradeable contracts must be locked after first use, with `initializer`/`reinitializer` guards and explicit versioning to prevent re\u2011initialization attacks. Upgrade paths for proxies and core components should be tightly controlled and observable, with events emitted for every privilege change or upgrade so that off\u2011chain monitoring can quickly detect abuse. Finally, access control policies should be encoded in tests, fuzzing properties, and, where possible, formal specifications, verifying properties such as \u201cno unprivileged address can ever drain funds or seize admin control.\u201d",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\sctop10\\SC01-AccessControlVulnerabilities.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/sctop10/SC01-AccessControlVulnerabilities.md",
     "record_family": "sctop10",
     "source_id": "owasp_smart_contract_security"
   },

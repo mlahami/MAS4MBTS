@@ -3,84 +3,299 @@
     {
       "id": "ERC1155",
       "kind": "erc_standard",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\erc_standards\\ERC1155\\metadata.json"
+      "path": "knowledge_base/processed/erc_standards/ERC1155/metadata.json"
     },
     {
       "id": "ERC20",
       "kind": "erc_standard",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\erc_standards\\ERC20\\metadata.json"
+      "path": "knowledge_base/processed/erc_standards/ERC20/metadata.json"
     },
     {
       "id": "ERC4626",
       "kind": "erc_standard",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\erc_standards\\ERC4626\\metadata.json"
+      "path": "knowledge_base/processed/erc_standards/ERC4626/metadata.json"
     },
     {
       "id": "ERC721",
       "kind": "erc_standard",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\erc_standards\\ERC721\\metadata.json"
+      "path": "knowledge_base/processed/erc_standards/ERC721/metadata.json"
     },
     {
       "id": "VULN-ACCESS-001",
       "kind": "vulnerability",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-ACCESS-001.json"
+      "path": "knowledge_base/processed/vulnerabilities/VULN-ACCESS-001.json"
     },
     {
       "id": "VULN-REENTRANCY-001",
       "kind": "vulnerability",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-REENTRANCY-001.json"
+      "path": "knowledge_base/processed/vulnerabilities/VULN-REENTRANCY-001.json"
     },
     {
       "id": "VULN-ORDERING-001",
       "kind": "vulnerability",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-ORDERING-001.json"
+      "path": "knowledge_base/processed/vulnerabilities/VULN-ORDERING-001.json"
     },
     {
       "id": "VULN-ACCOUNTING-001",
       "kind": "vulnerability",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\vulnerabilities\\VULN-ACCOUNTING-001.json"
+      "path": "knowledge_base/processed/vulnerabilities/VULN-ACCOUNTING-001.json"
     },
     {
-      "id": "TP-ACCESS-001",
+      "id": "TP-ERC20-01",
       "kind": "threat_pattern",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ACCESS-001.json"
+      "path": "knowledge_base/processed/threat_patterns/TP-ERC20-01.json"
     },
     {
-      "id": "TP-ERC20-ALLOWANCE-001",
+      "id": "TP-ERC20-02",
       "kind": "threat_pattern",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ERC20-ALLOWANCE-001.json"
+      "path": "knowledge_base/processed/threat_patterns/TP-ERC20-02.json"
     },
     {
-      "id": "TP-REENTRANCY-001",
+      "id": "TP-ERC20-03",
       "kind": "threat_pattern",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-REENTRANCY-001.json"
+      "path": "knowledge_base/processed/threat_patterns/TP-ERC20-03.json"
     },
     {
-      "id": "TP-ACCOUNTING-001",
+      "id": "TP-ERC20-04",
       "kind": "threat_pattern",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\threat_patterns\\TP-ACCOUNTING-001.json"
+      "path": "knowledge_base/processed/threat_patterns/TP-ERC20-04.json"
+    },
+    {
+      "id": "TP-ERC20-05",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-ERC20-05.json"
+    },
+    {
+      "id": "TP-ERC20-06",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-ERC20-06.json"
+    },
+    {
+      "id": "TP-TOK-01",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-TOK-01.json"
+    },
+    {
+      "id": "TP-TOK-02",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-TOK-02.json"
+    },
+    {
+      "id": "TP-TOK-03",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-TOK-03.json"
+    },
+    {
+      "id": "TP-NFT-01",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-NFT-01.json"
+    },
+    {
+      "id": "TP-NFT-02",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-NFT-02.json"
+    },
+    {
+      "id": "TP-NFT-03",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-NFT-03.json"
+    },
+    {
+      "id": "TP-NFT-04",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-NFT-04.json"
+    },
+    {
+      "id": "TP-OPR-01",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-OPR-01.json"
+    },
+    {
+      "id": "TP-RCV-01",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-RCV-01.json"
+    },
+    {
+      "id": "TP-RCV-02",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-RCV-02.json"
+    },
+    {
+      "id": "TP-MT-01",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-MT-01.json"
+    },
+    {
+      "id": "TP-MT-02",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-MT-02.json"
+    },
+    {
+      "id": "TP-VLT-01",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-01.json"
+    },
+    {
+      "id": "TP-VLT-02",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-02.json"
+    },
+    {
+      "id": "TP-VLT-03",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-03.json"
+    },
+    {
+      "id": "TP-VLT-04",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-04.json"
+    },
+    {
+      "id": "TP-VLT-05",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-05.json"
+    },
+    {
+      "id": "TP-VLT-06",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-06.json"
+    },
+    {
+      "id": "TP-VLT-07",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-07.json"
+    },
+    {
+      "id": "TP-VLT-08",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-08.json"
+    },
+    {
+      "id": "TP-VLT-09",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-VLT-09.json"
+    },
+    {
+      "id": "TP-GEN-01",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-01.json"
+    },
+    {
+      "id": "TP-GEN-02",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-02.json"
+    },
+    {
+      "id": "TP-GEN-03",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-03.json"
+    },
+    {
+      "id": "TP-GEN-04",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-04.json"
+    },
+    {
+      "id": "TP-GEN-05",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-05.json"
+    },
+    {
+      "id": "TP-GEN-06",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-06.json"
+    },
+    {
+      "id": "TP-GEN-07",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-07.json"
+    },
+    {
+      "id": "TP-GEN-08",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-08.json"
+    },
+    {
+      "id": "TP-GEN-09",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-09.json"
+    },
+    {
+      "id": "TP-GEN-10",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-10.json"
+    },
+    {
+      "id": "TP-GEN-11",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-11.json"
+    },
+    {
+      "id": "TP-GEN-12",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-12.json"
+    },
+    {
+      "id": "TP-GEN-13",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-13.json"
+    },
+    {
+      "id": "TP-GEN-14",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-14.json"
+    },
+    {
+      "id": "TP-GEN-15",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-15.json"
+    },
+    {
+      "id": "TP-GEN-16",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-16.json"
+    },
+    {
+      "id": "TP-GEN-17",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-17.json"
+    },
+    {
+      "id": "TP-GEN-18",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-18.json"
+    },
+    {
+      "id": "TP-GEN-19",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-19.json"
+    },
+    {
+      "id": "TP-GEN-20",
+      "kind": "threat_pattern",
+      "path": "knowledge_base/processed/threat_patterns/TP-GEN-20.json"
     },
     {
       "id": "AUX-MITRE-001",
       "kind": "auxiliary",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\auxiliary\\AUX-MITRE-001.json"
+      "path": "knowledge_base/processed/auxiliary/AUX-MITRE-001.json"
     },
     {
       "id": "AUX-NIST-001",
       "kind": "auxiliary",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\auxiliary\\AUX-NIST-001.json"
+      "path": "knowledge_base/processed/auxiliary/AUX-NIST-001.json"
     },
     {
       "id": "AUX-RISK-DREAD-001",
       "kind": "auxiliary",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\auxiliary\\AUX-RISK-DREAD-001.json"
+      "path": "knowledge_base/processed/auxiliary/AUX-RISK-DREAD-001.json"
     },
     {
       "id": "AUX-RISK-CVSS-001",
       "kind": "auxiliary",
-      "path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\processed\\auxiliary\\AUX-RISK-CVSS-001.json"
+      "path": "knowledge_base/processed/auxiliary/AUX-RISK-CVSS-001.json"
     }
   ],
-  "last_run": "2026-07-08T11:00:31+00:00",
+  "last_run": "2026-12-02T07:51:37+00:00",
   "mode": "offline_seed"
 }

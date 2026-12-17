@@ -1,0 +1,59 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-721"
+  ],
+  "assets": [
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Require owner, approved address or operator before moving the NFT.",
+    "name": "Owner or approval check"
+  },
+  "cwe": "CWE-862",
+  "description": "A caller that is neither owner, approved address nor operator moves an NFT.",
+  "evidence": [
+    {
+      "document": "erc:ERC721",
+      "quote": "Throws unless `msg.sender` is the current owner, an authorized operator, or the approved address for this NFT."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_ownership_write"
+    ]
+  ],
+  "id": "TP-NFT-01",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Unauthorized NFT transfer",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Only the owner or its delegates transfer an NFT.",
+    "name": "NFT transfer authorization"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Transfers by unrelated callers revert and ownerOf is unchanged.",
+    "name": "Reject unauthorized NFT transfer"
+  },
+  "trigger": {
+    "names": "^(transferFrom|safeTransferFrom|transfer)$",
+    "signals_all": [
+      "writes_token_ownership"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Missing NFT transfer authorization",
+    "severity": "Critical"
+  }
+}

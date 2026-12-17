@@ -1,0 +1,49 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "share_price"
+  ],
+  "countermeasure": {
+    "description": "Use time-weighted values for pricing.",
+    "name": "Time-weighted conversion"
+  },
+  "cwe": "CWE-20",
+  "description": "An integrator relies on preview values that an attacker manipulates within a transaction.",
+  "evidence": [
+    {
+      "document": "erc:ERC4626",
+      "quote": "are not always safe to be used as price oracles"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-028"
+    }
+  ],
+  "exposed_if": [],
+  "id": "TP-VLT-07",
+  "mitigated_if": [],
+  "name": "Misuse of share price as an oracle",
+  "owasp": "SCWE-028",
+  "security_property": {
+    "description": "Price sources cannot be moved within a transaction.",
+    "name": "Manipulation-resistant price"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "A large deposit, donation or withdrawal does not move the value used by integrators.",
+    "name": "Move price in one transaction"
+  },
+  "trigger": {
+    "names": "^preview(Deposit|Mint|Withdraw|Redeem)$",
+    "signals_all": [],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Oracle",
+    "name": "Manipulable price source",
+    "severity": "High"
+  }
+}

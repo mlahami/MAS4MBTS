@@ -8,7 +8,7 @@
   "remediation": "- Enforce a minimum quorum (e.g., percentage of total supply or voting power) before allowing execution. - Require both vote majority and quorum to be satisfied; revert execution if quorum is not met. - Consider time-weighted or participation-based quorum to prevent last-block manipulation.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-100.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-100.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

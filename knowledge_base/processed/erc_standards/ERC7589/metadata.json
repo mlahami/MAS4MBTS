@@ -103,12 +103,18 @@
     }
   ],
   "id": "ERC7589",
+  "requires": [
+    "ERC-165",
+    "ERC-1155"
+  ],
+  "security_considerations": "Developers integrating with Semi-Fungible Token Roles should consider the points below on their implementations: Ensure proper access control is in place to prevent unauthorized role assignments or revocations. This is especially important in `commitTokens` and `releaseTokens`, as they might freeze or transfer balances. Consider potential attack vectors such as reentrancy and ensure appropriate safeguards are in place. Always check the expiration date before allowing users to utilize a role assignment.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7589",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7589.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7589.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard introduces role management for SFTs (Semi-Fungible Tokens). Each role assignment is granted to a single user (grantee) and expires automatically. Roles are defined as `bytes32` and feature a custom `_data` field of arbitrary size to allow customization.",
   "title": "Semi-Fungible Token Roles"

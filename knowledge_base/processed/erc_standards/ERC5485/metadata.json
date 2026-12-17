@@ -22,12 +22,17 @@
     }
   ],
   "id": "ERC5485",
+  "requires": [
+    "ERC-5247"
+  ],
+  "security_considerations": "Similar to a real-world scenario, when observing a jurisdiction practically gives the contract the ability to enforce rules on the contract's behavior. Similar to \"Ownable\" ([ERC-173](./eip-173.md)) or \"AccessControl\", implementations MUST be aware of the security implications of this: the security of a contract is compromised if the jurisdiction is compromised.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5485",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5485.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5485.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "Defines a standard interface for smart contracts to declare their sovereignty status, observed jurisdiction, accreditation within that jurisdiction, and the mechanisms by which they may receive, and record enforcement actions.",
   "title": "Jurisdiction, Accreditation, and Enforcement"

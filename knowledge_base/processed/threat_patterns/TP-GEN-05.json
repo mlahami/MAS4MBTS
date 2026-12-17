@@ -1,0 +1,59 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "access_control"
+  ],
+  "countermeasure": {
+    "description": "Protect ownership and role functions with an owner or admin-role check.",
+    "name": "Guarded privilege management"
+  },
+  "cwe": "CWE-269",
+  "description": "An unprivileged actor modifies ownership or role assignments and gains administrative control.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-017"
+    }
+  ],
+  "exposed_if": [
+    [
+      "unguarded_access_control_write",
+      "!signature_check",
+      "!tx_origin_auth"
+    ]
+  ],
+  "id": "TP-GEN-05",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Privilege takeover",
+  "owasp": "SCWE-017",
+  "security_property": {
+    "description": "Only current administrators can change ownership or roles.",
+    "name": "Privilege assignment integrity"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Ownership and role functions revert for unprivileged callers.",
+    "name": "Reject unauthorized privilege change"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "writes_access_control"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Unprotected privilege assignment",
+    "severity": "Critical"
+  }
+}

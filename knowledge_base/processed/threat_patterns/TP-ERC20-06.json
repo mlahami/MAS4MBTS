@@ -1,0 +1,60 @@
+{
+  "actor": "compromised_administrator",
+  "applicable_to": [
+    "ERC-20"
+  ],
+  "assets": [
+    "supply",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Enforce a maximum supply when minting.",
+    "name": "Supply cap"
+  },
+  "cwe": "CWE-693",
+  "description": "The authorized minter creates an unbounded amount of tokens and dilutes holders.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-116"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!supply_bound_check"
+    ]
+  ],
+  "id": "TP-ERC20-06",
+  "mitigated_if": [
+    [
+      "supply_bound_check"
+    ]
+  ],
+  "name": "Unlimited token inflation by the issuer",
+  "owasp": "SCWE-116",
+  "security_property": {
+    "description": "Supply never exceeds its declared maximum.",
+    "name": "Bounded supply"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Minting above the maximum supply reverts.",
+    "name": "Exceed the cap"
+  },
+  "trigger": {
+    "names": "mint",
+    "signals_all": [
+      "creates_tokens",
+      "caller_authorized",
+      "!external_token_transfer"
+    ],
+    "signals_any": [
+      "creates_tokens"
+    ]
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Missing supply cap",
+    "severity": "Low"
+  }
+}

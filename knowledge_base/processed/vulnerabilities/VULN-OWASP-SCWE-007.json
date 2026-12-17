@@ -8,7 +8,7 @@
   "remediation": "- **Remove Unused Variables:** Ensure that any variables that are not required for the contract\u2019s functionality are removed. - **Code Review and Refactoring:** Regularly review and refactor the code to eliminate dead or unnecessary variables. - **Automated Static Analysis Tools:** Use static analysis tools to detect unused variables and other unnecessary code patterns.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-007.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-007.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

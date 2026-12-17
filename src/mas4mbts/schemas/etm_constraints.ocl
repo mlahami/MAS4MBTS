@@ -1,0 +1,56 @@
+-- Well-formedness constraints of the ERC Threat Metamodel (ETM).
+-- Each constraint is implemented in agents/etm_consistency_checker.py under the same identifier.
+
+context SmartContract inv C01_HasEntryPoint:
+  self.exposes->notEmpty()
+
+context EntryPoint inv C02_ExposedOnce:
+  SmartContract.allInstances()->select(c | c.exposes->includes(self))->size() = 1
+
+context Threat inv C03_HasTrigger:
+  self.mayTrigger->notEmpty()              -- inverse role: triggering entry points
+
+context Threat inv C04_HasActor:
+  self.performedBy->notEmpty()
+
+context Threat inv C05_TargetsAsset:
+  self.targets->notEmpty()
+
+context Threat inv C06_ExploitsOneVulnerability:
+  self.exploits->size() = 1
+
+context Threat inv C07_HasCountermeasure:
+  self.mitigatedBy->notEmpty()
+
+context Threat inv C08_ViolatesProperty:
+  self.violates->notEmpty()
+
+context Threat inv C09_HasTestObjective:
+  self.validatedBy->notEmpty()
+
+context Actor inv C10_OneTrustLevel:
+  self.has->size() = 1
+
+context TestObjective inv C11_VerifiesProperty:
+  self.verifies->notEmpty()
+
+context Threat inv C12_ObjectiveVerifiesViolatedProperty:
+  self.validatedBy->forAll(o | o.verifies->intersection(self.violates)->notEmpty())
+
+context SecurityProperty inv C13_ProtectsAsset:
+  self.protects->notEmpty()
+
+context Threat inv C14_ViolatedPropertyProtectsTarget:
+  self.violates->exists(p | p.protects->intersection(self.targets)->notEmpty())
+
+-- C15_RelationTyping: both ends of every relation exist and have the classes declared in the metamodel.
+-- C16_UniqueIdentifiers: identifiers are unique in the model.
+
+-- Constraints relating the model to its inputs
+-- C17_GroundedEntryPoints: every entry point is a function of the analyzed contract.
+-- C18_CompleteEntryPoints: every function of the analyzed contract is an entry point of the model.
+-- C19_StandardMatch: the standard of the model is the one detected in the contract.
+-- C20_KnownSources: every cited document exists in the knowledge base.
+-- C21_VerbatimQuotes: every quote occurs verbatim in the cited document.
+-- C22_KnownIdentifiers: every CWE, SWC and OWASP identifier occurs in the knowledge base.
+-- C23_Traceability: every threat and vulnerability cites at least one source.

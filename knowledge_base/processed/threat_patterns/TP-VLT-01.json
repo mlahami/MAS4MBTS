@@ -1,0 +1,63 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-4626"
+  ],
+  "assets": [
+    "share_price",
+    "vault_assets",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Use virtual shares and assets, internal accounting, or a locked initial deposit.",
+    "name": "Virtual shares or seed deposit"
+  },
+  "cwe": "CWE-682",
+  "description": "The first depositor donates assets to the vault so that later deposits are rounded to zero shares.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-135"
+    },
+    {
+      "document": "erc:ERC4626",
+      "quote": "they are manipulable by altering the on-chain conditions"
+    }
+  ],
+  "exposed_if": [
+    [
+      "contract:assets_from_token_balance",
+      "!contract:virtual_shares"
+    ]
+  ],
+  "id": "TP-VLT-01",
+  "mitigated_if": [
+    [
+      "contract:virtual_shares"
+    ]
+  ],
+  "name": "Share inflation by donation",
+  "owasp": "SCWE-135",
+  "security_property": {
+    "description": "Asset donations cannot make depositors lose value.",
+    "name": "Share price integrity"
+  },
+  "stride": "Tampering",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "After a donation by the first depositor, the next depositor recovers its assets up to rounding.",
+    "name": "Simulate donation attack"
+  },
+  "trigger": {
+    "names": "^(deposit|mint)$",
+    "signals_all": [
+      "creates_tokens",
+      "external_token_transfer"
+    ],
+    "signals_any": []
+  },
+  "vulnerability": {
+    "category": "Business logic",
+    "name": "Share price manipulable by donation",
+    "severity": "High"
+  }
+}

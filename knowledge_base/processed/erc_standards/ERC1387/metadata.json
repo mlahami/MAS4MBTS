@@ -12,12 +12,15 @@
     }
   ],
   "id": "ERC1387",
+  "requires": [],
+  "security_considerations": "",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-1387",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-1387.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-1387.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "",
   "title": "Merkle Tree Attestations with Privacy enabled"

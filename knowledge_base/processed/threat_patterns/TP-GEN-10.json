@@ -1,0 +1,66 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "balances",
+    "ether",
+    "vault_assets"
+  ],
+  "countermeasure": {
+    "description": "Check returned values or use a safe token library.",
+    "name": "Checked calls"
+  },
+  "cwe": "CWE-252",
+  "description": "A failed external call or token transfer is ignored and the contract continues with inconsistent state.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-048"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-104"
+    },
+    {
+      "document": "erc:ERC20",
+      "quote": "Callers MUST handle `false` from `returns (bool success)`."
+    }
+  ],
+  "exposed_if": [
+    [
+      "unchecked_call_return"
+    ]
+  ],
+  "id": "TP-GEN-10",
+  "mitigated_if": [
+    [
+      "!unchecked_call_return"
+    ]
+  ],
+  "name": "Silent failure of external call",
+  "owasp": "SCWE-048",
+  "security_property": {
+    "description": "State changes only when the external call succeeded.",
+    "name": "Call outcome consistency"
+  },
+  "stride": "Tampering",
+  "swc": "SWC-104",
+  "test_objective": {
+    "expected": "The entry point reverts when the external call fails or returns false.",
+    "name": "Handle failing callee"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [],
+    "signals_any": [
+      "low_level_call",
+      "external_token_transfer",
+      "unchecked_call_return"
+    ]
+  },
+  "vulnerability": {
+    "category": "External call",
+    "name": "Unchecked call return value",
+    "severity": "Medium"
+  }
+}

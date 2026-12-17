@@ -8,7 +8,7 @@
   "remediation": "- Validate `msg.data.length` against expected sizes (including selector). - Prefer Solidity typed arguments but still guard against undersized calldata on low-level entrypoints. - Reject unexpected trailing data when strict parsing is required.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-122.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-122.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

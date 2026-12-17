@@ -1,0 +1,54 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "access_control"
+  ],
+  "countermeasure": {
+    "description": "Use msg.sender instead of tx.origin for authorization.",
+    "name": "Authenticate msg.sender"
+  },
+  "cwe": "CWE-346",
+  "description": "A privileged user is lured into calling a malicious contract that forwards the call.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-018"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-115"
+    }
+  ],
+  "exposed_if": [
+    [
+      "tx_origin_auth"
+    ]
+  ],
+  "id": "TP-GEN-08",
+  "mitigated_if": [],
+  "name": "Phishing through tx.origin authentication",
+  "owasp": "SCWE-018",
+  "security_property": {
+    "description": "Authorization decisions rely on the immediate caller.",
+    "name": "Immediate caller authentication"
+  },
+  "stride": "Spoofing",
+  "swc": "SWC-115",
+  "test_objective": {
+    "expected": "A privileged call relayed by an intermediate contract reverts.",
+    "name": "Reject relayed privileged call"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [],
+    "signals_any": [
+      "uses_tx_origin"
+    ]
+  },
+  "vulnerability": {
+    "category": "Authentication",
+    "name": "Authorization through tx.origin",
+    "severity": "High"
+  }
+}

@@ -149,12 +149,17 @@
     }
   ],
   "id": "ERC4671",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "One security aspect is related to the `tokenURI` method which returns the metadata linked to a token. Since the standard represents inherently personal possessions, users might want to encrypt the data in some cases e.g. national id cards. Moreover, it is the responsibility of the contract creator to make sure the URI returned by this method is available at all times. The standard does not define any way to transfer a token from one wallet to another. Therefore, users must be very cautious with the wallet they use to receive these tokens. If a wallet is lost, the only way to get the tokens back is for the issuing authorities to deliver the tokens again, akin real life.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-4671",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-4671.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-4671.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "A non-tradable token, or NTT, represents inherently personal possessions (material or immaterial), such as university diplomas, online training certificates, government issued documents (national id, driving license, visa, wedding, etc.), labels, and so on. As the name implies, non-tradable tokens are made to not be traded or transferred, they are \"soulbound\". They don't have monetary value, they are personally delivered to **you**, and they only serve as a **proof of possession/achievement**. In other words, the possession of a token carries a strong meaning in itself depending on **why** it was delivered.",
   "title": "Non-Tradable Tokens Standard"

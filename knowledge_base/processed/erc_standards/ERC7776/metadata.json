@@ -64,15 +64,25 @@
       "name": "fullFinancialReport",
       "operation_type": "contract_interaction",
       "signature": "fullFinancialReport(uint256,uint256)"
+    },
+    {
+      "name": "stablecoinAddress",
+      "operation_type": "contract_interaction",
+      "signature": "stablecoinAddress()"
     }
   ],
   "id": "ERC7776",
+  "requires": [
+    "ERC-20"
+  ],
+  "security_considerations": "This ERC involves displaying critical financial data on-chain, so special attention must be paid to ensure the accuracy and security of the data, particularly in preventing tampering or manipulation of key financial figures.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7776",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7776.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7776.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Review",
   "summary": "This proposal defines a standard API that enables EVM Blockchain-based companies (or also called \"protocols\") to publish their financial information, specifically Income Statements and Balance Sheets, on- chain in a transparent and accessible manner through solidity smart contracts. This standard aims to emulate the reporting structure used by publicly traded companies in traditional stocks markets, like the SEC 10-Q filings. The financial statements include key information, namely as Revenue, Cost of Goods Sold, Operating Expenses, Operating Income, Earnings before Interest, Taxes, Depreciation, and Amortization (EBITDA) and Earnings Per Share-Token (EPS), allowing investors to assess the financial health of blockchain-based companies in a standardized, transparent, clear and reliable for",
   "title": "Transparent Financial Statements"

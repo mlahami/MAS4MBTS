@@ -8,7 +8,7 @@
   "remediation": "- Implement circuit breakers that halt deposits, withdrawals, or swaps when thresholds are exceeded. - Use oracle-based triggers (e.g., price deviation) or rate-limit triggers. - Ensure the circuit breaker can be reset by governance or after cooldown.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-GOV\\SCWE-156.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-GOV/SCWE-156.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

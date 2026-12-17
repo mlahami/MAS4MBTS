@@ -1,0 +1,60 @@
+{
+  "actor": "approved_delegate",
+  "applicable_to": [
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "operator_approvals",
+    "ownership",
+    "balances"
+  ],
+  "countermeasure": {
+    "description": "Bind operator approvals to msg.sender and limit their scope.",
+    "name": "Explicit and revocable delegation"
+  },
+  "cwe": "CWE-862",
+  "description": "An operator obtained through deception, or set by another caller, moves all assets of a holder.",
+  "evidence": [
+    {
+      "document": "erc:ERC721",
+      "quote": "The operator can manage all NFTs of the owner."
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-016"
+    }
+  ],
+  "exposed_if": [
+    [
+      "writes_foreign_operator_approval"
+    ]
+  ],
+  "id": "TP-OPR-01",
+  "mitigated_if": [],
+  "name": "Abuse of operator approval",
+  "owasp": "SCWE-016",
+  "security_property": {
+    "description": "Operators are set and revoked only by the holder.",
+    "name": "Operator delegation safety"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Only the holder sets operators, and a revoked operator cannot transfer.",
+    "name": "Enforce operator revocation"
+  },
+  "trigger": {
+    "names": "^setApprovalForAll$",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "writes_operator_approval"
+    ]
+  },
+  "vulnerability": {
+    "category": "Access control",
+    "name": "Overbroad operator approval",
+    "severity": "Medium"
+  }
+}

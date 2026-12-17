@@ -153,12 +153,19 @@
     }
   ],
   "id": "ERC8226",
+  "requires": [
+    "ERC-165",
+    "ERC-712",
+    "ERC-1271"
+  ],
+  "security_considerations": "`identityRef` is a reference, not proof of eligibility. Grant-time eligibility comes from `checkPrincipal`; runtime eligibility always comes from the token's own check. If an agent wallet is also a standard investor address, the agent-detection logic could misidentify it; agent identity registries should require proof of key control and emit a distinct event when registering an agent wallet. If `recordExecution` were callable by arbitrary addresses, an attacker could advance `cumulativeUsed` to exhaust the cap and deny service to the legitimate agent. The caller restriction specified in the Specification closes this attack surface. Callers can use `canExecute` for pre-transaction checks or rely on `recordExecution`'s revert behavior for atomic enforcement. A compromised compliance provider can approve an ineligible principal at grant time. This is bounded: compliance is checked at grant, not on the execution path, so a provider going offline cannot brick active mandates; the token's own eligibility check (`canSend`) still runs on every transfer; and an enforcer can freeze the agent independently of provider state. Principals should select compliance providers with audited, time-locked upgrade mechanisms. A transaction can fail at two distinct compliance layers: the token's investor eligibility check on the principal, or the RAMS mandate validity check on the agent. Frontends and autonomous agents should pre-verify both layers before submitting a transaction to enable clear diagnostic reporting. A window exists between a `PrincipalRevoked` event from the compliance provider and enforcement of a freeze on the RAMS registry. High-sensitivity protocols should use an automated freeze relay that monitors `PrincipalRevoked` events and calls `freezeAgent` immediately. The admin role MUST NOT be the same address as any enforcer, preventing self-escalation. An `IAgentExecutor` reads the gated amount from a registered per-action position. That registry is a trusted surface: a wrong position silently mis-gates caps, so the role that maintains it needs the same care as the enforcer role. The `metadata` field is non-normative: implementations and integrators MUST NOT rely on it for enforcement decisions, since its content (e.g., off-chain legal text) is not verifiable on-chain. It is provided as an opaque pointer for human-readable context and audit purposes only.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-8226",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-8226.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-8226.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This standard defines a compliance delegation layer for AI agents operating on tokenized regulated assets. It specifies how a verified principal can delegate scoped, time-bounded, and financially capped authority to an on-chain agent, and how a regulated token verifies the mandate before an agent-initiated action. Regulated Agent Mandate Standard, or RAMS, is agnostic to the agent identity system, the token standard, and the token compliance framework. It works with any agent identity system (such as [ERC-8004](./eip-8004.md)), any token standard ([ERC-20](./eip-20.md), [ERC-721](./eip-721.md), [ERC-1155](./eip-1155.md)), and any regulated token standard (such as [ERC-7943](./eip-7943.md) or [ERC-3643](./eip-3643.md)).",
   "title": "Regulated Agent Mandate"

@@ -82,12 +82,17 @@
     }
   ],
   "id": "ERC5750",
+  "requires": [
+    "ERC-165"
+  ],
+  "security_considerations": "1. If using the extra data for extended behavior, such as supplying signature for onchain verification, or supplying commitments in a commit-reveal scheme, best practices should be followed for those particular extended behaviors. 2. Compliant contracts must also take into consideration that the data parameter will be publicly revealed when submitted into the mempool or included in a block, so one must consider the risk of replay and transaction ordering attacks. **Unencrypted personally identifiable information must never be included in the data parameter.**",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5750",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5750.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5750.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Final",
   "summary": "This EIP standardizes the passing of unstructured call data to functions to enable future extensibility.",
   "title": "General Extensibility for Method Behaviors"

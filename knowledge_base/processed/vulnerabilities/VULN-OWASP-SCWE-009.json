@@ -8,7 +8,7 @@
   "remediation": "- **Replace deprecated functions**: Always use the recommended and supported alternatives in the latest compiler versions. - **Update dependencies**: If relying on libraries that use deprecated elements, upgrade to versions that support current standards. - **Monitor for deprecation warnings**: Stay informed about deprecated functions in the Solidity language or external libraries and refactor the code when necessary.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-009.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-009.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

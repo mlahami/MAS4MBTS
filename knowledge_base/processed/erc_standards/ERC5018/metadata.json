@@ -62,12 +62,15 @@
     }
   ],
   "id": "ERC5018",
+  "requires": [],
+  "security_considerations": "No security considerations were found.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-5018",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-5018.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-5018.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Stagnant",
   "summary": "The following standardizes an API for directories and files within smart contracts, similar to traditional filesystems. This standard provides basic functionality to read/write binary objects of any size, as well as allow reading/writing chunks of the object if the object is too large to fit in a single transaction.",
   "title": "Filesystem-like Interface for Contracts"

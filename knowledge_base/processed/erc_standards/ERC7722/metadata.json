@@ -82,12 +82,15 @@
     }
   ],
   "id": "ERC7722",
+  "requires": [],
+  "security_considerations": "### Fraudulent Oracles <!-- TODO --> ### Oracles Collecting Confidential Data <!-- TODO --> ### Confidential Data Loss <!-- TODO -->",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7722",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7722.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7722.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "This ERC proposes a specification for an opaque token that enhances privacy by concealing balance information. Privacy is achieved by representing balances as off-chain data encapsulated in hashes, referred to as \"baskets\". These baskets can be reorganized, transferred, and managed through token functions on-chain.",
   "title": "Opaque Token"

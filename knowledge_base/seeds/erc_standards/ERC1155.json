@@ -23,10 +23,10 @@
     {"name": "ApprovalForAll", "signature": "ApprovalForAll(address,address,bool)"}
   ],
   "assets": [
-    {"name": "Per-token balances", "type": "contract_state", "criticality": "high"},
-    {"name": "Batch transfer integrity", "type": "state_transition", "criticality": "high"},
-    {"name": "Operator approvals", "type": "contract_state", "criticality": "high"},
-    {"name": "Token URI metadata", "type": "metadata", "criticality": "medium"}
+    {"name": "Per-token balances", "role": "balances", "type": "contract_state", "criticality": "high"},
+    {"name": "Batch transfer integrity", "role": "batch", "modified_by": ["multiple_array_parameters"], "type": "state_transition", "criticality": "high"},
+    {"name": "Operator approvals", "role": "operator_approvals", "type": "contract_state", "criticality": "high"},
+    {"name": "Token URI metadata", "role": "metadata", "type": "metadata", "criticality": "medium"}
   ],
   "security_properties": [
     {"name": "Operator authorization", "description": "Only owners or approved operators can transfer tokens."},

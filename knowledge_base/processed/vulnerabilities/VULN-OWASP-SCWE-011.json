@@ -8,7 +8,7 @@
   "remediation": "- **Use `abi.encode()` Instead of `abi.encodePacked()` for Hashing**: Prevent collision risks by ensuring unique encoding. - **Validate Data Before Decoding**: Ensure the encoded data conforms to the expected structure before decoding. - **Match Encoding and Decoding Types**: Always use the correct type structure when decoding to avoid unintended behavior. - **Avoid Direct ABI Decoding of External Calls**: Use strict validation mechanisms when handling data from external contracts.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-011.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-011.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },

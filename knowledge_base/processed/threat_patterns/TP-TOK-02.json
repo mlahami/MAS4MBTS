@@ -1,0 +1,72 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "ERC-20",
+    "ERC-721",
+    "ERC-1155"
+  ],
+  "assets": [
+    "balances",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Emit the transfer event on every movement.",
+    "name": "Standard event emission"
+  },
+  "cwe": "CWE-778",
+  "description": "A token movement emits no transfer event and escapes off-chain monitoring.",
+  "evidence": [
+    {
+      "document": "erc:ERC20",
+      "quote": "MUST trigger when tokens are transferred, including zero value transfers."
+    },
+    {
+      "document": "erc:ERC721",
+      "quote": "This emits when ownership of any NFT changes by any mechanism."
+    },
+    {
+      "document": "erc:ERC1155",
+      "quote": "MUST emit when tokens are transferred, including zero value transfers as well as minting or burning"
+    },
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-063"
+    }
+  ],
+  "exposed_if": [
+    [
+      "!emits_transfer_event"
+    ]
+  ],
+  "id": "TP-TOK-02",
+  "mitigated_if": [
+    [
+      "emits_transfer_event"
+    ]
+  ],
+  "name": "Unobservable token movement",
+  "owasp": "SCWE-063",
+  "security_property": {
+    "description": "Every token movement emits the standard event.",
+    "name": "Transfer observability"
+  },
+  "stride": "Repudiation",
+  "swc": "N/A",
+  "test_objective": {
+    "expected": "Each movement emits the event with matching parties and amount.",
+    "name": "Observe transfer event"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "modifies_token_state"
+    ]
+  },
+  "vulnerability": {
+    "category": "Logging",
+    "name": "Missing transfer event",
+    "severity": "Low"
+  }
+}

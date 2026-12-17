@@ -12,12 +12,20 @@
     }
   ],
   "id": "ERC7511",
+  "requires": [
+    "ERC-7",
+    "ERC-211",
+    "ERC-1167",
+    "ERC-3855"
+  ],
+  "security_considerations": "The new proxy contract standard is identical to the previous one (ERC-1167). Here are the security considerations when using minimal proxy contracts: 1. **Non-Upgradability**: Minimal Proxy Contracts delegate their logic to another contract (often termed the \"implementation\" or \"logic\" contract). This delegation is fixed upon deployment, meaning you can't change which implementation contract the proxy delegates to after its creation. 2. **Initialization Concerns**: Proxy contracts lack constructors, so you need to use an initialization function after deployment. Skipping this step could leave the contract unsafe. 3. **Safety of Logic Contract**: Vulnerabilities in the logic contract affect all associated proxy contracts. 4. **Transparency Issues**: Because of its complexity, users might see the proxy as an empty contract, making it challenging to trace back to the actual logic contract.",
   "security_properties": [],
   "source": {
     "canonical_url": "https://eips.ethereum.org/EIPS/eip-7511",
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\ercs\\ERCS\\erc-7511.md",
+    "raw_path": "knowledge_base/raw/ercs/ERCS/erc-7511.md",
     "source_id": "ethereum_ercs_repo"
   },
+  "specification": "",
   "status": "Draft",
   "summary": "With the `PUSH0` opcode ([EIP-3855](./eip-3855.md)), introduced with the Shanghai upgrade, we optimized the previous Minimal Proxy Contract ([ERC-1167](./eip-1167.md)) by 200 gas at deployment and 5 gas at runtime, while retaining the same functionality.",
   "title": "Minimal Proxy Contract with PUSH0"

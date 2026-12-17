@@ -1,0 +1,63 @@
+{
+  "actor": "external_attacker",
+  "applicable_to": [
+    "*"
+  ],
+  "assets": [
+    "access_control",
+    "balances",
+    "ownership"
+  ],
+  "countermeasure": {
+    "description": "Allow only immutable or governance-approved targets.",
+    "name": "Restricted delegatecall targets"
+  },
+  "cwe": "CWE-829",
+  "description": "An attacker selects the target of a delegatecall and rewrites contract storage.",
+  "evidence": [
+    {
+      "document": "vulnerability:VULN-OWASP-SCWE-035"
+    },
+    {
+      "document": "vulnerability:VULN-SWC-112"
+    }
+  ],
+  "exposed_if": [
+    [
+      "delegatecall_caller_target",
+      "!caller_authorized"
+    ]
+  ],
+  "id": "TP-GEN-11",
+  "mitigated_if": [
+    [
+      "caller_authorized"
+    ]
+  ],
+  "name": "Execution of untrusted code in contract context",
+  "owasp": "SCWE-035",
+  "security_property": {
+    "description": "Only trusted code runs in the contract context.",
+    "name": "Code integrity"
+  },
+  "stride": "Elevation of Privilege",
+  "swc": "SWC-112",
+  "test_objective": {
+    "expected": "Delegatecall to an attacker-controlled target reverts.",
+    "name": "Reject untrusted delegatecall target"
+  },
+  "trigger": {
+    "names": "",
+    "signals_all": [
+      "state_changing"
+    ],
+    "signals_any": [
+      "delegatecall"
+    ]
+  },
+  "vulnerability": {
+    "category": "External call",
+    "name": "Delegatecall to untrusted callee",
+    "severity": "Critical"
+  }
+}

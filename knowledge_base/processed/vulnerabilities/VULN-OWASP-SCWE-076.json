@@ -8,7 +8,7 @@
   "remediation": "- **Disallow U+202E in source code:** Ensure RTLO and similar Unicode direction control characters are explicitly banned in smart contracts. - **Static analysis tools:** Use static analysis to detect and prevent Unicode control characters in contract source code. - **Education and awareness:** Educate developers about the risks associated with Unicode control characters in smart contract development.",
   "severity": "unknown",
   "source": {
-    "raw_path": "D:\\Recherche\\MBTSecurityTesting for Smart contracts\\MAS4MBTS\\knowledge_base\\raw\\owasp\\docs\\SCWE\\SCSVS-CODE\\SCWE-076.md",
+    "raw_path": "knowledge_base/raw/owasp/docs/SCWE/SCSVS-CODE/SCWE-076.md",
     "record_family": "scwe",
     "source_id": "owasp_smart_contract_security"
   },
