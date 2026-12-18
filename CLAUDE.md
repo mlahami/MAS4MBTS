@@ -85,11 +85,12 @@ Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues
 - [x] Pousser la branche `phase1-step-a` et la fusionner dans `main` (PR #1 fusionnée le 2026-12-17)
 
 Points à clarifier :
-- [ ] Statut des artefacts `operator_token_777` : contexte et modèle ignorés par git, pas de `.sol` (ERC-777 absent d'OZ v5). Garder comme exemple de repli ou supprimer ?
+
+- [x] Artefacts `operator_token_777` : supprimés de `examples/` le 2026-12-18 (jamais suivis par git ; une copie reste dans `outputs/archive_phase1_v1/`). Références retirées de `.gitignore` et du README de la suite : **PR #3 à fusionner**.
 - [x] « ERC-777 » dans `outputs/llm_smoke/llm.state.json` : **pas une hallucination** (vérifié le 2026-12-17). L'analyseur détecte à tort ERC-777 sur `SimpleERC20Token` : la signature ERC-777 de `contract_analyzer.py` (l. 98-113) contient `name`, `symbol`, `totalSupply`, `balanceOf`, communs avec ERC-20, et son seuil est 4. Le prompt LLM a donc reçu `ercStandard: ERC-777`.
 - [x] Corriger la détection ERC-777 : PR #2 fusionnée dans `main` le 2026-12-18. Seules les fonctions propres à ERC-777 sont gardées ; 2 tests de non-régression (23 tests OK) ; suite régénérée. Les menaces et statuts des 4 contrats ne changent pas ; le modèle ERC-20 déclare désormais ERC-20, et ERC-777, ERC-1820 et ERC-165 sortent des standards pris en compte (ERC-20 et coffre 4626).
 - [x] Relancer `llm` et `llm+rag` sur le contrat ERC-20 après correction (2026-12-18, `outputs/llm_smoke/`, anciens essais archivés dans `outputs/llm_smoke/2026-12-02_erc777_bug/`). Plus aucune mention d'ERC-777. Observations sur **un seul contrat**, à ne pas présenter comme résultat : `llm` passe de 7 à 3 menaces, toutes `exposed` ; `llm+rag` donne 7 menaces, dont les 4 `exposed` du mode `knowledge` (TP-ERC20-01, TP-ERC20-06, TP-TOK-01, TP-GEN-06) et SWC-114 pour la course sur `approve` (SWC-115 avant). Prompt `llm+rag` : 4 091 tokens.
-- [ ] `docs/roadmap.md` et `docs/agent_design.md` décrivent l'ancienne version (profils, LangGraph) : à mettre à jour ou à archiver.
+- [x] `docs/roadmap.md` et `docs/agent_design.md` (ancienne version : profils, LangGraph) : archivés dans `docs/archive/` le 2026-12-18. Le plan de référence est désormais ce fichier.
 
 ### B. Jeu de contrats et vérité terrain (QR2) — travail le plus long
 
@@ -143,7 +144,7 @@ Points à clarifier :
 
 ### Prochaines actions (dans l'ordre)
 
-1. Trancher les deux derniers points du jalon A (`operator_token_777`, documents obsolètes).
+1. Fusionner la PR #3 (nettoyage des références ERC-777).
 2. Démarrer B : sélection des contrats et guide d'annotation.
 3. En parallèle : réécrire la section approche (E), qui ne dépend pas des résultats.
 
@@ -153,7 +154,7 @@ Points à clarifier :
 
 Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
 
-- **2026-12-18** — Correction de la détection ERC-777 (PR #2 fusionnée, 23 tests OK sur `main`). Essais `llm` et `llm+rag` relancés sur le contrat ERC-20.
+- **2026-12-18** — Correction de la détection ERC-777 (PR #2 fusionnée, 23 tests OK sur `main`). Essais `llm` et `llm+rag` relancés sur le contrat ERC-20. Artefacts `operator_token_777` supprimés (PR #3), docs obsolètes archivées dans `docs/archive/`.
 - **2026-12-17** — Revue de l'état du projet, création de ce fichier. 21 tests OK. Outil phase 1 complet ; évaluation non commencée. Branche `phase1-step-a` poussée, PR #1 ouverte puis fusionnée dans `main`, `gh` installé et connecté. « Hallucination ERC-777 » expliquée : bogue de détection dans `contract_analyzer.py`, correction à faire.
 - **2026-12-03** — Décision : article 1 limité aux variantes `llm` et `llm+rag` (quota Groq). Synthèse HDR rédigée.
 - **2026-12-02** — Essais `llm` et `llm+rag` sur le contrat ERC-20.
