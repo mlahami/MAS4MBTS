@@ -11,7 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-from src.mas4mbts.agents.contract_analyzer import analyze_contract_file
+from src.mas4mbts.agents.contract_analyzer import analyze_contract_file, infer_erc_standards
 from src.mas4mbts.agents.erc_threat_model_agent import run_agent
 from src.mas4mbts.agents.etm_consistency_checker import build_report, quote_is_verbatim
 from src.mas4mbts.agents.llm_threat_model_generator import VARIANTS, build_messages, generate_llm_threat_model
@@ -107,6 +107,25 @@ class AnalyzerTest(unittest.TestCase):
 
     def test_vault_is_detected_as_most_specific_standard(self) -> None:
         self.assertEqual(context_of(source_of("TokenizedVault4626"))["ercStandard"], "ERC-4626")
+
+    def test_suite_standards_are_detected_exactly(self) -> None:
+        expected = {
+            "SimpleERC20Token": ["ERC-20"],
+            "CollectibleNFT": ["ERC-721", "ERC-165"],
+            "GameItems1155": ["ERC-1155", "ERC-165"],
+            "TokenizedVault4626": ["ERC-4626", "ERC-20"],
+        }
+        for name, standards in expected.items():
+            with self.subTest(name):
+                self.assertEqual(context_of(source_of(name))["ercStandards"], standards)
+
+    def test_erc777_needs_its_own_functions(self) -> None:
+        def detect(*names: str) -> list[str]:
+            return infer_erc_standards("", [], [], [{"name": n} for n in names])
+
+        erc20_views = ("name", "symbol", "decimals", "totalSupply", "balanceOf")
+        self.assertNotIn("ERC-777", detect(*erc20_views))
+        self.assertIn("ERC-777", detect(*erc20_views, "granularity", "authorizeOperator", "revokeOperator", "operatorSend"))
 
     def test_uncompilable_contract_falls_back(self) -> None:
         source = "pragma solidity ^0.4.24; contract Old { function mint(address to) public { } }"

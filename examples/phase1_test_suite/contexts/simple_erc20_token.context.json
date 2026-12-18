@@ -7,9 +7,8 @@
     "has_privileged_functions",
     "transferable_privilege"
   ],
-  "ercStandard": "ERC-777",
+  "ercStandard": "ERC-20",
   "ercStandards": [
-    "ERC-777",
     "ERC-20"
   ],
   "functions": [

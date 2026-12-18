@@ -743,11 +743,8 @@
     "analysisMethod": "solc-ast",
     "consideredStandards": [
       "ERC-4626",
-      "ERC-777",
       "ERC-20",
-      "ERC-2612",
-      "ERC-1820",
-      "ERC-165"
+      "ERC-2612"
     ],
     "mode": "knowledge",
     "warnings": []
