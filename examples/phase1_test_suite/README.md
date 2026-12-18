@@ -18,6 +18,4 @@ The suite covers OpenZeppelin v5-compatible explicit ERC profiles:
 - `TokenizedVault4626.sol`: ERC-4626 profile.
 
 ERC-777 is intentionally excluded from the Solidity contract suite because
-OpenZeppelin Contracts v5 no longer ships an `ERC777` implementation. Historical
-ERC-777 generated artifacts may be kept separately for knowledge-base and
-fallback-profile analysis, but they are not part of the v5 compilation set.
+OpenZeppelin Contracts v5 no longer ships an `ERC777` implementation.
