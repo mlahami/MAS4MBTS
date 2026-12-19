@@ -4,7 +4,7 @@
   "title": "ERC Threat Metamodel Instance",
   "type": "object",
   "required": [
-    "ercStandard",
+    "ercStandards",
     "smartContract",
     "actors",
     "trustLevels",
@@ -18,32 +18,12 @@
     "relations"
   ],
   "properties": {
-    "ercStandard": {
-      "type": "object",
-      "required": [
-        "id",
-        "name",
-        "version",
-        "description"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "description": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
+    "ercStandards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ercStandard"
+      },
+      "minItems": 1
     },
     "smartContract": {
       "type": "object",
@@ -139,6 +119,33 @@
     }
   },
   "$defs": {
+    "ercStandard": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "version",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "actor": {
       "type": "object",
       "required": [

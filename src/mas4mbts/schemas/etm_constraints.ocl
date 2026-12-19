@@ -49,7 +49,7 @@ context Threat inv C14_ViolatedPropertyProtectsTarget:
 -- Constraints relating the model to its inputs
 -- C17_GroundedEntryPoints: every entry point is a function of the analyzed contract.
 -- C18_CompleteEntryPoints: every function of the analyzed contract is an entry point of the model.
--- C19_StandardMatch: the standard of the model is the one detected in the contract.
+-- C19_StandardMatch: the standards of the model are exactly the standards detected in the contract, and each of them defines the contract.
 -- C20_KnownSources: every cited document exists in the knowledge base.
 -- C21_VerbatimQuotes: every quote occurs verbatim in the cited document.
 -- C22_KnownIdentifiers: every CWE, SWC and OWASP identifier occurs in the knowledge base.

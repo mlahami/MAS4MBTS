@@ -94,12 +94,24 @@ def build_threat_model(context: dict[str, Any], patterns: list[dict[str, Any]] |
     vocabulary = load_vocabulary()
     documents = load_documents()
     selected = select_threats(context, patterns)
-    standards = standard_closure(context.get("ercStandards") or [context.get("ercStandard", "UNKNOWN")])
-    primary = standards[0] if standards else "UNKNOWN"
-    record = load_standard(primary) or {}
-    standard_id = primary.replace("-", "")
+    # Detected standards are those the contract implements: they are declared in the model.
+    # Considered standards add the ones their specifications require: they only select patterns.
+    detected = context.get("ercStandards") or [context.get("ercStandard", "UNKNOWN")]
+    standards = standard_closure(detected)
     relations = Relations()
-    relations.add("defines", standard_id, "SC1")
+    erc_standards = []
+    for name in detected:
+        record = load_standard(name) or {}
+        identifier = name.replace("-", "")
+        erc_standards.append(
+            {
+                "id": identifier,
+                "name": name,
+                "version": record.get("eip", "N/A"),
+                "description": record.get("summary") or f"{name} is not described in the knowledge base.",
+            }
+        )
+        relations.add("defines", identifier, "SC1")
 
     target_roles = {role for item in selected for role in item["pattern"]["assets"]}
     asset_records = collect_assets(context, standards, target_roles)
@@ -225,12 +237,7 @@ def build_threat_model(context: dict[str, Any], patterns: list[dict[str, Any]] |
         relations.add("verifies", objective, security_property)
 
     return {
-        "ercStandard": {
-            "id": standard_id,
-            "name": primary,
-            "version": record.get("eip", "N/A"),
-            "description": record.get("summary") or f"{primary} is not described in the knowledge base.",
-        },
+        "ercStandards": erc_standards,
         "smartContract": {
             "id": "SC1",
             "contractName": context["contractName"],

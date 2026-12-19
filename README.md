@@ -4,6 +4,8 @@ Prototype for knowledge-guided threat modeling of ERC smart contracts (Phase 1 o
 
 Given a Solidity contract, the agent produces an instance of the ERC Threat Metamodel (ETM): actors, trust levels, assets, entry points, threats, vulnerabilities, countermeasures, security properties, test objectives, and the 15 relations between them. Every threat is assessed per entry point as `exposed`, `mitigated` or `undetermined`, with code evidence (file and line) and knowledge base citations.
 
+A model declares every ERC standard the contract implements, in `ercStandards` (most specific first, e.g. `["ERC-4626", "ERC-20"]` for a vault), each with a `defines` relation to the contract. Standards that these specifications require (their `requires` field, e.g. ERC-2612 for ERC-4626) are only used to select threat patterns: they are listed in `generation.consideredStandards`, not in `ercStandards`. Models of the former format, with a single `ercStandard` object, are still accepted by the checker.
+
 ## Pipeline
 
 ```text
@@ -12,7 +14,7 @@ Solidity source
   -> code signals per entry point (authorization, allowance use, external calls, state roles...)
   -> knowledge base threat patterns (applicability + exposed/mitigated conditions + cited sources)
   -> ETM instance
-  -> schema validation + 23 well-formedness and grounding constraints (schemas/etm_constraints.ocl)
+  -> schema validation + 23 well-formedness and grounding constraints (src/mas4mbts/schemas/etm_constraints.ocl)
 ```
 
 The generator contains no security knowledge: removing a pattern from the knowledge base removes the corresponding threat. State variables are bound to security roles (balances, allowances, ownership...) through the standard getters, independently of their names.
