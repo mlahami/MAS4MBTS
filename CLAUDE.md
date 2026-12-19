@@ -35,6 +35,7 @@ Le mode LLM utilise Groq (`gpt-oss-120b`), clé `GROQ_API_KEY` dans `.env`. Il e
 - **Traçabilité** : les citations ERC sont vérifiées mot pour mot, et chaque identifiant CWE/SWC/OWASP d'un pattern doit figurer dans une fiche citée. Toute modification de la base doit garder `tests/test_phase1.py` au vert.
 - **Ne jamais inventer de résultats expérimentaux** dans les textes (article, HDR). Aucun résultat d'évaluation n'existe encore.
 - `mitigated` signifie « protection reconnue », pas « prouvée correcte ».
+- **Standards d'un modèle** (à partir de la PR #4) : `ercStandards` (liste, multiplicité 1..* sur `defines`) contient les standards **détectés** dans le contrat. Les standards **considérés** (fermeture par le champ `requires` des fiches ERC, par exemple ERC-2612 pour ERC-4626) servent seulement à sélectionner les patterns et restent dans `generation.consideredStandards`.
 - Textes de l'article en anglais (LaTeX) ; échanges et documents de suivi en français.
 - Mises à jour de suivi (ce fichier) : commit et push directement sur `main`, sans branche ni PR.
 
@@ -60,7 +61,7 @@ outputs/                  sorties locales (ignoré) : llm_smoke/, archive_phase1
 Légende : `[x]` fait · `[~]` en cours · `[ ]` à faire · `[-]` reporté.
 Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues du calcul).
 
-### Vue d'ensemble (au 2026-12-18)
+### Vue d'ensemble (au 2026-12-19)
 
 | Jalon | Objet | Progression |
 |---|---|---|
@@ -90,6 +91,8 @@ Points à clarifier :
 - [x] « ERC-777 » dans `outputs/llm_smoke/llm.state.json` : **pas une hallucination** (vérifié le 2026-12-17). L'analyseur détecte à tort ERC-777 sur `SimpleERC20Token` : la signature ERC-777 de `contract_analyzer.py` (l. 98-113) contient `name`, `symbol`, `totalSupply`, `balanceOf`, communs avec ERC-20, et son seuil est 4. Le prompt LLM a donc reçu `ercStandard: ERC-777`.
 - [x] Corriger la détection ERC-777 : PR #2 fusionnée dans `main` le 2026-12-18. Seules les fonctions propres à ERC-777 sont gardées ; 2 tests de non-régression (23 tests OK) ; suite régénérée. Les menaces et statuts des 4 contrats ne changent pas ; le modèle ERC-20 déclare désormais ERC-20, et ERC-777, ERC-1820 et ERC-165 sortent des standards pris en compte (ERC-20 et coffre 4626).
 - [x] Relancer `llm` et `llm+rag` sur le contrat ERC-20 après correction (2026-12-18, `outputs/llm_smoke/`, anciens essais archivés dans `outputs/llm_smoke/2026-12-02_erc777_bug/`). Plus aucune mention d'ERC-777. Observations sur **un seul contrat**, à ne pas présenter comme résultat : `llm` passe de 7 à 3 menaces, toutes `exposed` ; `llm+rag` donne 7 menaces, dont les 4 `exposed` du mode `knowledge` (TP-ERC20-01, TP-ERC20-06, TP-TOK-01, TP-GEN-06) et SWC-114 pour la course sur `approve` (SWC-115 avant). Prompt `llm+rag` : 4 091 tokens.
+- [~] Plusieurs standards par modèle ETM (`ercStandards`, multiplicité 1..* sur `defines`) : branche `etm-multiple-standards`, **PR #4 à fusionner**. C19 compare des ensembles et exige une relation `defines` par standard ; `normalize_model()` accepte l'ancien format ; 26 tests OK ; menaces des 4 exemples inchangées.
+- [ ] Décider s'il faut limiter la fermeture aux standards détectés. Constat (2026-12-19) : la fermeture ajoute ERC-2612 au coffre, qui n'implémente pas `permit` ; aucun pattern ERC-2612 n'existe dans la base, donc seul `generation.consideredStandards` change. La question se posera quand des patterns ERC-2612 seront ajoutés.
 - [x] `docs/roadmap.md` et `docs/agent_design.md` (ancienne version : profils, LangGraph) : archivés dans `docs/archive/` le 2026-12-18. Le plan de référence est désormais ce fichier.
 
 ### B. Jeu de contrats et vérité terrain (QR2) — travail le plus long
@@ -144,8 +147,9 @@ Points à clarifier :
 
 ### Prochaines actions (dans l'ordre)
 
-1. Démarrer B : sélection des contrats et guide d'annotation.
-2. En parallèle : réécrire la section approche (E), qui ne dépend pas des résultats.
+1. Fusionner la PR #4 (`ercStandards` : plusieurs standards par modèle), puis décider s'il faut limiter la fermeture aux standards détectés (voir jalon A).
+2. Démarrer B : sélection des contrats et guide d'annotation.
+3. En parallèle : réécrire la section approche (E), qui ne dépend pas des résultats.
 
 ---
 
@@ -153,6 +157,7 @@ Points à clarifier :
 
 Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
 
+- **2026-12-19** — Un modèle ETM déclare tous les standards détectés (`ercStandards`, PR #4 ouverte, 26 tests OK). Fermeture ERC-2612 du coffre analysée : sans effet sur les menaces.
 - **2026-12-18** — Correction de la détection ERC-777 (PR #2 fusionnée, 23 tests OK sur `main`). Essais `llm` et `llm+rag` relancés sur le contrat ERC-20. Artefacts `operator_token_777` supprimés (PR #3 fusionnée), docs obsolètes archivées dans `docs/archive/`. Jalon A clos.
 - **2026-12-17** — Revue de l'état du projet, création de ce fichier. 21 tests OK. Outil phase 1 complet ; évaluation non commencée. Branche `phase1-step-a` poussée, PR #1 ouverte puis fusionnée dans `main`, `gh` installé et connecté. « Hallucination ERC-777 » expliquée : bogue de détection dans `contract_analyzer.py`, correction à faire.
 - **2026-12-03** — Décision : article 1 limité aux variantes `llm` et `llm+rag` (quota Groq). Synthèse HDR rédigée.
