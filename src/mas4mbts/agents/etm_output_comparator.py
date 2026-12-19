@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from src.mas4mbts.agents.etm_consistency_checker import normalize_model
+
 
 def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -19,6 +21,10 @@ def write_json(path: Path, data: dict[str, Any]) -> None:
 
 def names(model: dict[str, Any], section: str, field: str) -> set[str]:
     return {item.get(field, "") for item in model.get(section, []) if item.get(field)}
+
+
+def standard_names(model: dict[str, Any]) -> list[str]:
+    return [standard["name"] for standard in normalize_model(model).get("ercStandards", [])]
 
 
 def compare_sets(left: set[str], right: set[str]) -> dict[str, list[str]]:
@@ -38,7 +44,7 @@ def build_comparison(
     return {
         "mode_a": {
             "name": "deterministic",
-            "standard": mode_a_model.get("ercStandard", {}).get("name"),
+            "standards": standard_names(mode_a_model),
             "coverage": (mode_a_report or {}).get("coverage", {}),
             "consistent": (mode_a_report or {}).get("consistent"),
             "issues": (mode_a_report or {}).get("issues", []),
@@ -46,7 +52,7 @@ def build_comparison(
         },
         "mode_b": {
             "name": "llm",
-            "standard": mode_b_model.get("ercStandard", {}).get("name"),
+            "standards": standard_names(mode_b_model),
             "coverage": (mode_b_report or {}).get("coverage", {}),
             "consistent": (mode_b_report or {}).get("consistent"),
             "issues": (mode_b_report or {}).get("issues", []),

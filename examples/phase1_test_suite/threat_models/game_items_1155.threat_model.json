@@ -442,12 +442,20 @@
       "visibility": "public"
     }
   ],
-  "ercStandard": {
-    "description": "This standard outlines a smart contract interface that can represent any number of fungible and non-fungible token types. Existing standards such as ERC-20 require deployment of separate contracts per token type. The ERC-721 standard's token ID is a single non-fungible index and the group of these non-fungibles is deployed as a single contract with settings for the entire collection. In contrast, the ERC-1155 Multi Token Standard allows for each token ID to represent a new configurable token type, which may have its own metadata, supply and other attributes. The `_id` argument contained in each function's argument set indicates a specific token or token type in a transaction.",
-    "id": "ERC1155",
-    "name": "ERC-1155",
-    "version": "EIP-1155"
-  },
+  "ercStandards": [
+    {
+      "description": "This standard outlines a smart contract interface that can represent any number of fungible and non-fungible token types. Existing standards such as ERC-20 require deployment of separate contracts per token type. The ERC-721 standard's token ID is a single non-fungible index and the group of these non-fungibles is deployed as a single contract with settings for the entire collection. In contrast, the ERC-1155 Multi Token Standard allows for each token ID to represent a new configurable token type, which may have its own metadata, supply and other attributes. The `_id` argument contained in each function's argument set indicates a specific token or token type in a transaction.",
+      "id": "ERC1155",
+      "name": "ERC-1155",
+      "version": "EIP-1155"
+    },
+    {
+      "description": "Herein, we standardize the following: 1. How interfaces are identified 2. How a contract will publish the interfaces it implements 3. How to detect if a contract implements ERC-165 4. How to detect if a contract implements any given interface",
+      "id": "ERC165",
+      "name": "ERC-165",
+      "version": "EIP-165"
+    }
+  ],
   "generation": {
     "analysisMethod": "solc-ast",
     "consideredStandards": [
@@ -460,6 +468,11 @@
   "relations": [
     {
       "from": "ERC1155",
+      "to": "SC1",
+      "type": "defines"
+    },
+    {
+      "from": "ERC165",
       "to": "SC1",
       "type": "defines"
     },
