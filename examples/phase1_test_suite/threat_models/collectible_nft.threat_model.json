@@ -506,12 +506,20 @@
       "visibility": "public"
     }
   ],
-  "ercStandard": {
-    "description": "The following standard allows for the implementation of a standard API for NFTs within smart contracts. This standard provides basic functionality to track and transfer NFTs. We considered use cases of NFTs being owned and transacted by individuals as well as consignment to third party brokers/wallets/auctioneers (\"operators\"). NFTs can represent ownership over digital or physical assets. We considered a diverse universe of assets, and we know you will dream up many more: - Physical property \u2014 houses, unique artwork - Virtual collectibles \u2014 unique pictures of kittens, collectible cards - \"Negative value\" assets \u2014 loans, burdens and other responsibilities In general, all houses are distinct and no two kittens are alike. NFTs are *distinguishable* and you must track the ownership of each one",
-    "id": "ERC721",
-    "name": "ERC-721",
-    "version": "EIP-721"
-  },
+  "ercStandards": [
+    {
+      "description": "The following standard allows for the implementation of a standard API for NFTs within smart contracts. This standard provides basic functionality to track and transfer NFTs. We considered use cases of NFTs being owned and transacted by individuals as well as consignment to third party brokers/wallets/auctioneers (\"operators\"). NFTs can represent ownership over digital or physical assets. We considered a diverse universe of assets, and we know you will dream up many more: - Physical property \u2014 houses, unique artwork - Virtual collectibles \u2014 unique pictures of kittens, collectible cards - \"Negative value\" assets \u2014 loans, burdens and other responsibilities In general, all houses are distinct and no two kittens are alike. NFTs are *distinguishable* and you must track the ownership of each one",
+      "id": "ERC721",
+      "name": "ERC-721",
+      "version": "EIP-721"
+    },
+    {
+      "description": "Herein, we standardize the following: 1. How interfaces are identified 2. How a contract will publish the interfaces it implements 3. How to detect if a contract implements ERC-165 4. How to detect if a contract implements any given interface",
+      "id": "ERC165",
+      "name": "ERC-165",
+      "version": "EIP-165"
+    }
+  ],
   "generation": {
     "analysisMethod": "solc-ast",
     "consideredStandards": [
@@ -524,6 +532,11 @@
   "relations": [
     {
       "from": "ERC721",
+      "to": "SC1",
+      "type": "defines"
+    },
+    {
+      "from": "ERC165",
       "to": "SC1",
       "type": "defines"
     },

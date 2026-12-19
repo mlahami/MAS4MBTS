@@ -733,12 +733,20 @@
       "visibility": "public"
     }
   ],
-  "ercStandard": {
-    "description": "The following standard allows for the implementation of a standard API for tokenized Vaults representing shares of a single underlying [EIP-20](./eip-20.md) token. This standard is an extension on the EIP-20 token that provides basic functionality for depositing and withdrawing tokens and reading balances.",
-    "id": "ERC4626",
-    "name": "ERC-4626",
-    "version": "EIP-4626"
-  },
+  "ercStandards": [
+    {
+      "description": "The following standard allows for the implementation of a standard API for tokenized Vaults representing shares of a single underlying [EIP-20](./eip-20.md) token. This standard is an extension on the EIP-20 token that provides basic functionality for depositing and withdrawing tokens and reading balances.",
+      "id": "ERC4626",
+      "name": "ERC-4626",
+      "version": "EIP-4626"
+    },
+    {
+      "description": "The following standard allows for the implementation of a standard API for tokens within smart contracts. This standard provides basic functionality to transfer tokens, as well as allow tokens to be approved so they can be spent by another on-chain third party.",
+      "id": "ERC20",
+      "name": "ERC-20",
+      "version": "EIP-20"
+    }
+  ],
   "generation": {
     "analysisMethod": "solc-ast",
     "consideredStandards": [
@@ -752,6 +760,11 @@
   "relations": [
     {
       "from": "ERC4626",
+      "to": "SC1",
+      "type": "defines"
+    },
+    {
+      "from": "ERC20",
       "to": "SC1",
       "type": "defines"
     },

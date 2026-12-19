@@ -50,6 +50,13 @@ RELATION_TYPES: dict[str, set[tuple[str, str]]] = {
 }
 
 
+def normalize_model(model: Any) -> Any:
+    """Accept models of the former format, which declared a single ``ercStandard`` object."""
+    if isinstance(model, dict) and "ercStandard" in model and "ercStandards" not in model:
+        model = {("ercStandards" if key == "ercStandard" else key): ([value] if key == "ercStandard" else value) for key, value in model.items()}
+    return model
+
+
 @lru_cache(maxsize=1)
 def schema_validator() -> Any:
     from jsonschema import Draft202012Validator
@@ -100,7 +107,8 @@ class Graph:
             for item in model[section]:
                 self.register(item["id"], class_name)
         self.register(model["smartContract"]["id"], "SmartContract")
-        self.register(model["ercStandard"]["id"], "ERCStandard")
+        for standard in model["ercStandards"]:
+            self.register(standard["id"], "ERCStandard")
         self.forward: dict[tuple[str, str], set[str]] = {}
         self.backward: dict[tuple[str, str], list[str]] = {}
         for relation in model["relations"]:
@@ -172,9 +180,14 @@ def grounding_violations(model: dict[str, Any], context: dict[str, Any] | None, 
         declared = {entry["functionName"] for entry in model["entryPoints"]}
         found += [("C17", f"{name} is not a function of the contract.") for name in sorted(declared - actual)]
         found += [("C18", f"Function {name} is missing from the entry points.") for name in sorted(actual - declared)]
-        standard = context.get("ercStandard", "UNKNOWN")
-        if model["ercStandard"]["name"] != standard:
-            found.append(("C19", f"Model standard {model['ercStandard']['name']} differs from {standard}."))
+        expected = set(context.get("ercStandards") or [context.get("ercStandard", "UNKNOWN")])
+        declared = {standard["name"] for standard in model["ercStandards"]}
+        found += [("C19", f"Standard {name} detected in the contract is missing from the model.") for name in sorted(expected - declared)]
+        found += [("C19", f"Standard {name} is not implemented by the contract.") for name in sorted(declared - expected)]
+    contract = model["smartContract"]["id"]
+    for standard in model["ercStandards"]:
+        if not any(r["type"] == "defines" and r["from"] == standard["id"] and r["to"] == contract for r in model["relations"]):
+            found.append(("C19", f"Standard {standard['name']} does not define the contract."))
     documents = load_documents()
     for section in SECTIONS:
         for item in model[section]:
@@ -206,6 +219,7 @@ def entry_point_coverage(model: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_report(model: dict[str, Any], context: dict[str, Any] | None = None, require_sources: bool = True) -> dict[str, Any]:
+    model = normalize_model(model)
     errors = schema_errors(model)
     violations: list[tuple[str, str]] = []
     if not errors:

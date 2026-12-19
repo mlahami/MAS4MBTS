@@ -13,7 +13,7 @@ from typing import Any
 
 from src.mas4mbts.agents.contract_analyzer import analyze_contract_file, infer_erc_standards
 from src.mas4mbts.agents.erc_threat_model_agent import run_agent
-from src.mas4mbts.agents.etm_consistency_checker import build_report, quote_is_verbatim
+from src.mas4mbts.agents.etm_consistency_checker import build_report, normalize_model, quote_is_verbatim
 from src.mas4mbts.agents.llm_threat_model_generator import VARIANTS, build_messages, generate_llm_threat_model
 from src.mas4mbts.agents.threat_patterns import check_pattern_vocabulary, load_patterns, load_vocabulary
 from src.mas4mbts.knowledge.hybrid_retriever import load_documents, retrieve
@@ -141,6 +141,15 @@ class GenerationTest(unittest.TestCase):
                 report = run_agent(context_of(source_of(name)))["report"]
                 self.assertTrue(report["consistent"], report["violations"] or report["schemaErrors"])
                 self.assertEqual(len(report["relationTypes"]), 15)
+
+    def test_model_declares_the_detected_standards(self) -> None:
+        # Standards required by a specification (ERC-2612 for ERC-4626) only select patterns.
+        for name, expected in (("TokenizedVault4626", ["ERC-4626", "ERC-20"]), ("SimpleERC20Token", ["ERC-20"])):
+            with self.subTest(name):
+                model = run_agent(context_of(source_of(name)))["model"]
+                self.assertEqual([s["name"] for s in model["ercStandards"]], expected)
+                defines = sorted(r["from"] for r in model["relations"] if r["type"] == "defines" and r["to"] == "SC1")
+                self.assertEqual(defines, sorted(s["id"] for s in model["ercStandards"]))
 
     def test_output_is_deterministic(self) -> None:
         context = context_of(source_of("TokenizedVault4626"))
@@ -297,7 +306,7 @@ class CheckerTest(unittest.TestCase):
             "C16": lambda m: m["assets"].append(m["assets"][0]),
             "C17": lambda m: m["entryPoints"][0].update(functionName="ghost()"),
             "C18": lambda m: m["entryPoints"].pop(),
-            "C19": lambda m: m["ercStandard"].update(name="ERC-721"),
+            "C19": lambda m: m["ercStandards"][0].update(name="ERC-721"),
             "C20": lambda m: m["threats"][0]["knowledgeSources"][0].update(documentId="invented"),
             "C21": lambda m: m["threats"][0]["knowledgeSources"].append({"documentId": "erc:ERC20", "quote": "never written"}),
             "C22": lambda m: m["vulnerabilities"][0].update(SWC="SWC-999"),
@@ -309,6 +318,20 @@ class CheckerTest(unittest.TestCase):
                 broken = copy.deepcopy(self.model)
                 apply(broken)
                 self.assertIn(constraint, self.violated(broken))
+
+    def test_extra_standard_is_a_standard_mismatch(self) -> None:
+        broken = copy.deepcopy(self.model)
+        broken["ercStandards"].append({"id": "ERC777", "name": "ERC-777", "version": "777", "description": "x"})
+        messages = [v["message"] for v in build_report(broken, self.context)["violations"] if v["constraint"] == "C19"]
+        self.assertIn("Standard ERC-777 is not implemented by the contract.", messages)
+        self.assertIn("Standard ERC-777 does not define the contract.", messages)
+
+    def test_former_single_standard_format_is_accepted(self) -> None:
+        former = {("ercStandard" if k == "ercStandards" else k): (v[0] if k == "ercStandards" else v) for k, v in self.model.items()}
+        self.assertNotIn("ercStandards", former)
+        self.assertEqual(normalize_model(former)["ercStandards"], self.model["ercStandards"])
+        report = build_report(former, self.context)
+        self.assertTrue(report["consistent"], report["violations"] or report["schemaErrors"])
 
     def test_schema_rejects_unknown_enumeration(self) -> None:
         self.model["threats"][0]["STRIDECategory"] = "Other"

@@ -127,7 +127,7 @@ def build_messages(context: dict[str, Any], passages: list[dict[str, Any]], vari
     payload: dict[str, Any] = {
         "contract": {
             "name": context["contractName"],
-            "ercStandard": context["ercStandard"],
+            "ercStandards": context.get("ercStandards") or [context["ercStandard"]],
             "compilerVersion": context.get("compilerVersion", "N/A"),
             "inheritance": context.get("inheritance", []),
             "entryPoints": entry_point_summary(context),
