@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Any
 
 from src.mas4mbts.knowledge.paths import (
-    AUXILIARY_PROCESSED_DIR,
     ERC_PROCESSED_DIR,
     REGISTRY_DIR,
     SEEDS_DIR,
@@ -17,7 +16,6 @@ from src.mas4mbts.knowledge.paths import (
     relative_path,
 )
 from src.mas4mbts.knowledge.validators import (
-    validate_auxiliary,
     validate_erc,
     validate_threat_pattern,
     validate_vulnerability,
@@ -61,18 +59,6 @@ def ingest_threat_pattern_seed(path: Path) -> list[dict[str, Any]]:
     return ingested
 
 
-def ingest_auxiliary_seed(path: Path) -> list[dict[str, Any]]:
-    payload = read_json(path)
-    records = payload.get("records", [])
-    ingested = []
-    for record in records:
-        validate_auxiliary(record)
-        target = AUXILIARY_PROCESSED_DIR / f"{record['id']}.json"
-        write_json(target, record)
-        ingested.append({"kind": "auxiliary", "id": record["id"], "path": relative_path(target)})
-    return ingested
-
-
 def ingest_all_seeds() -> dict[str, Any]:
     items: list[dict[str, Any]] = []
 
@@ -88,9 +74,6 @@ def ingest_all_seeds() -> dict[str, Any]:
 
     for path in sorted((SEEDS_DIR / "threat_patterns").glob("*.json")):
         items.extend(ingest_threat_pattern_seed(path))
-
-    for path in sorted((SEEDS_DIR / "auxiliary").glob("*.json")):
-        items.extend(ingest_auxiliary_seed(path))
 
     status = {"last_run": utc_now(), "mode": "offline_seed", "items": items}
     write_json(REGISTRY_DIR / "ingestion_status.json", status)
