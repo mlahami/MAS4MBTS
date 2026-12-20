@@ -6,6 +6,7 @@ Constraint identifiers match ``schemas/etm_constraints.ocl``.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from collections import Counter
 from functools import lru_cache
@@ -175,6 +176,7 @@ def structural_violations(model: dict[str, Any]) -> list[tuple[str, str]]:
 
 def grounding_violations(model: dict[str, Any], context: dict[str, Any] | None, require_sources: bool) -> list[tuple[str, str]]:
     found: list[tuple[str, str]] = []
+    extra: set[str] = set()  # declared standards that the contract does not implement
     if context:
         actual = {function["signature"] for function in context["functions"]}
         declared = {entry["functionName"] for entry in model["entryPoints"]}
@@ -188,12 +190,24 @@ def grounding_violations(model: dict[str, Any], context: dict[str, Any] | None, 
         ]
         expected = set(context.get("ercStandards") or [context.get("ercStandard", "UNKNOWN")])
         declared = {standard["name"] for standard in model["ercStandards"]}
-        found += [("C19", f"Standard {name} detected in the contract is missing from the model.") for name in sorted(expected - declared)]
-        found += [("C19", f"Standard {name} is not implemented by the contract.") for name in sorted(declared - expected)]
+        detected = ", ".join(sorted(expected))
+        extra = declared - expected
+        found += [
+            ("C19", f"Standard {name} detected in the contract is missing from the model: add it to ercStandards, "
+                    f"with a defines relation to the contract.")
+            for name in sorted(expected - declared)
+        ]
+        found += [
+            ("C19", f"Standard {name} is not implemented by the contract: remove it from ercStandards "
+                    f"(detected standards: {detected}).")
+            for name in sorted(extra)
+        ]
     contract = model["smartContract"]["id"]
     for standard in model["ercStandards"]:
-        if not any(r["type"] == "defines" and r["from"] == standard["id"] and r["to"] == contract for r in model["relations"]):
-            found.append(("C19", f"Standard {standard['name']} does not define the contract."))
+        # A standard to remove gets no advice to link it: the two messages would contradict each other.
+        if standard["name"] not in extra and not any(r["type"] == "defines" and r["from"] == standard["id"] and r["to"] == contract for r in model["relations"]):
+            relation = json.dumps({"type": "defines", "from": standard["id"], "to": contract})
+            found.append(("C19", f"Standard {standard['name']} does not define the contract: add the relation {relation}."))
     documents = load_documents()
     for section in SECTIONS:
         for item in model[section]:
