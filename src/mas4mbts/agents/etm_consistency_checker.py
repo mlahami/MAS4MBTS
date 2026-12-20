@@ -178,8 +178,14 @@ def grounding_violations(model: dict[str, Any], context: dict[str, Any] | None, 
     if context:
         actual = {function["signature"] for function in context["functions"]}
         declared = {entry["functionName"] for entry in model["entryPoints"]}
-        found += [("C17", f"{name} is not a function of the contract.") for name in sorted(declared - actual)]
-        found += [("C18", f"Function {name} is missing from the entry points.") for name in sorted(actual - declared)]
+        for name in sorted(declared - actual):
+            same_name = sorted(s for s in actual if s.split("(")[0] == name.split("(")[0])
+            hint = f" functionName must be the exact signature: {', '.join(same_name)}." if same_name else ""
+            found.append(("C17", f"{name} is not a function of the contract.{hint}"))
+        found += [
+            ("C18", f"Function {name} is missing from the entry points: add one whose functionName is exactly {name}.")
+            for name in sorted(actual - declared)
+        ]
         expected = set(context.get("ercStandards") or [context.get("ercStandard", "UNKNOWN")])
         declared = {standard["name"] for standard in model["ercStandards"]}
         found += [("C19", f"Standard {name} detected in the contract is missing from the model.") for name in sorted(expected - declared)]
