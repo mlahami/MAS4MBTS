@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import tempfile
 import unittest
 from functools import lru_cache
@@ -14,7 +15,14 @@ from typing import Any
 from src.mas4mbts.agents.contract_analyzer import analyze_contract_file, infer_erc_standards
 from src.mas4mbts.agents.erc_threat_model_agent import run_agent
 from src.mas4mbts.agents.etm_consistency_checker import build_report, normalize_model, quote_is_verbatim
-from src.mas4mbts.agents.llm_threat_model_generator import VARIANTS, build_messages, generate_llm_threat_model
+from src.mas4mbts.agents.llm_threat_model_generator import (
+    VARIANTS,
+    LLMConfigurationError,
+    LLMRateLimitError,
+    build_messages,
+    estimate_cost,
+    generate_llm_threat_model,
+)
 from src.mas4mbts.agents.threat_patterns import check_pattern_vocabulary, load_patterns, load_vocabulary
 from src.mas4mbts.knowledge.hybrid_retriever import load_documents, retrieve
 from src.mas4mbts.knowledge.paths import PROJECT_ROOT
@@ -346,18 +354,44 @@ class CheckerTest(unittest.TestCase):
         self.assertFalse(build_report(self.model, self.context)["schemaValid"])
 
 
-class FakeClient:
-    """Chat client returning prepared answers and recording the prompts."""
+class APIError(Exception):
+    """Imitates an HTTP error of the client library."""
 
-    def __init__(self, answers: list[str]) -> None:
+    def __init__(self, status_code: int, headers: dict[str, str] | None = None) -> None:
+        super().__init__(f"HTTP {status_code}")
+        self.status_code = status_code
+        self.response = SimpleNamespace(status_code=status_code, headers=headers or {})
+
+
+class FakeClient:
+    """Chat client returning prepared answers (or raising prepared errors) and recording the prompts."""
+
+    def __init__(self, answers: list[Any], finish_reason: str = "stop", usage: Any = None) -> None:
         self.answers = list(answers)
+        self.finish_reason = finish_reason
+        self.usage = usage
         self.prompts: list[list[dict[str, str]]] = []
+        self.arguments: list[dict[str, Any]] = []
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
 
     def create(self, **arguments: Any) -> Any:
+        self.arguments.append(arguments)
+        answer = self.answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
         self.prompts.append(arguments["messages"])
-        message = SimpleNamespace(content=self.answers.pop(0))
-        return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None)
+        message = SimpleNamespace(content=answer)
+        choice = SimpleNamespace(message=message, finish_reason=self.finish_reason)
+        return SimpleNamespace(choices=[choice], usage=self.usage)
+
+
+def usage(prompt: int, completion: int, reasoning: int) -> Any:
+    return SimpleNamespace(
+        prompt_tokens=prompt, completion_tokens=completion, completion_tokens_details=SimpleNamespace(reasoning_tokens=reasoning)
+    )
+
+
+NO_PRICES = {"inputPerMillion": None, "outputPerMillion": None}
 
 
 class LLMModeTest(unittest.TestCase):
@@ -368,11 +402,108 @@ class LLMModeTest(unittest.TestCase):
     def test_prompt_is_independent_from_the_knowledge_mode(self) -> None:
         for variant in VARIANTS.values():
             payload = json.loads(build_messages(self.context, [], variant)[1]["content"])
-            self.assertIn("contract SimpleERC20Token", payload["contract"]["source"])
+            self.assertIn("contract SimpleERC20Token", payload["contract"]["flattenedSource"])
             self.assertNotIn("baseline", json.dumps(payload))
-            self.assertNotIn("signals", json.dumps(payload["contract"]["entryPoints"]))
+            self.assertNotIn("TP-", json.dumps(payload["contract"]))
             self.assertEqual("etmSchema" in payload, variant.use_etm)
             self.assertEqual("retrievedPassages" in payload, variant.use_kb)
+
+    def test_prompt_has_the_flattened_source_and_the_ast_context(self) -> None:
+        context = context_of(source_of("TokenizedVault4626"))
+        payload = json.loads(build_messages(context, [], VARIANTS["llm"])[1]["content"])["contract"]
+        files = re.findall(r"^// File: (.+)$", payload["flattenedSource"], flags=re.M)
+        self.assertTrue(any(name.startswith("@openzeppelin/") for name in files), files)
+        self.assertEqual(files[-1], "Target.sol")
+        self.assertEqual(len(files), len(set(files)))
+        self.assertEqual(payload["flattenedSource"].count("// SPDX-License-Identifier: MIT"), 1)
+        inherited = [e for e in payload["entryPoints"] if e["inherited"]]
+        self.assertTrue(inherited)
+        for entry in inherited:
+            self.assertTrue(entry["file"].startswith("@openzeppelin/"))
+            self.assertIsInstance(entry["line"], int)
+        deposit = next(e for e in payload["entryPoints"] if e["functionName"] == "deposit(uint256,address)")
+        self.assertTrue(deposit["signals"] and deposit["writes"] and deposit["emits"])
+        self.assertTrue(payload["stateRoles"] and payload["contractSignals"])
+
+    def test_variants_receive_the_same_contract_information(self) -> None:
+        passages = [{"document_id": "erc:ERC20", "kind": "erc_standard", "title": "ERC-20", "text": "text"}]
+        payloads = {name: json.loads(build_messages(self.context, passages, v)[1]["content"]) for name, v in VARIANTS.items()}
+        reference = payloads["llm"]["contract"]
+        for name, payload in payloads.items():
+            self.assertEqual(payload["contract"], reference, name)
+            self.assertLessEqual(set(payload) - {"contract"}, {"retrievedPassages", "etmSchema", "relationEnds"}, name)
+
+    def test_generation_parameters_are_set_and_recorded(self) -> None:
+        client = FakeClient(['{"threats": []}'])
+        _, metadata = generate_llm_threat_model(self.context, VARIANTS["llm"], client=client, prices=NO_PRICES)
+        arguments = client.arguments[0]
+        self.assertEqual((arguments["temperature"], arguments["seed"]), (0.0, 0))
+        self.assertEqual(arguments["response_format"], {"type": "json_object"})
+        self.assertEqual(arguments["reasoning_effort"], "medium")
+        self.assertEqual(arguments["max_completion_tokens"], 32_000)
+        self.assertEqual(metadata["configuration"]["reasoning_effort"], "medium")
+
+    def test_etm_repair_reports_constraint_identifiers(self) -> None:
+        broken = copy.deepcopy(self.valid)
+        broken["relations"] = [r for r in broken["relations"] if r["type"] != "exploits"]
+        client = FakeClient([json.dumps(broken), json.dumps(self.valid)])
+        _, metadata = generate_llm_threat_model(self.context, VARIANTS["llm+etm"], client=client, prices=NO_PRICES)
+        self.assertIn("- C06:", client.prompts[1][-1]["content"])
+        self.assertEqual(metadata["repairs"], 1)
+        self.assertTrue(metadata["valid"])
+        self.assertEqual(json.loads(metadata["attempts"][0]["rawAnswer"]), broken)
+
+    def test_grounding_violations_are_reported_for_repair(self) -> None:
+        broken = copy.deepcopy(self.valid)
+        broken["entryPoints"][0]["functionName"] = "inventedFunction()"
+        client = FakeClient([json.dumps(broken), json.dumps(self.valid)])
+        generate_llm_threat_model(self.context, VARIANTS["llm+etm"], client=client, prices=NO_PRICES)
+        self.assertIn("- C17:", client.prompts[1][-1]["content"])
+        self.assertIn("- C18:", client.prompts[1][-1]["content"])
+
+    def test_rate_limit_is_retried_without_counting_a_repair(self) -> None:
+        waits: list[float] = []
+        client = FakeClient([APIError(429, {"retry-after": "3"}), APIError(429), '{"threats": []}'])
+        _, metadata = generate_llm_threat_model(
+            self.context, VARIANTS["llm"], client=client, prices=NO_PRICES, sleep=waits.append
+        )
+        self.assertTrue(metadata["valid"])
+        self.assertEqual(metadata["repairs"], 0)
+        self.assertEqual(len(metadata["attempts"]), 1)
+        self.assertEqual(waits, [3.0, 4.0])
+        self.assertEqual(metadata["attempts"][0]["rateLimitWaits"], [3.0, 4.0])
+
+    def test_persistent_rate_limit_and_413_raise_clear_errors(self) -> None:
+        client = FakeClient([APIError(429)] * 6)
+        with self.assertRaises(LLMRateLimitError):
+            generate_llm_threat_model(self.context, VARIANTS["llm"], client=client, prices=NO_PRICES, sleep=lambda _: None)
+        client = FakeClient([APIError(413), '{"threats": []}'])
+        with self.assertRaises(LLMConfigurationError):
+            generate_llm_threat_model(self.context, VARIANTS["llm"], client=client, prices=NO_PRICES, sleep=lambda _: None)
+        self.assertEqual(len(client.arguments), 1)
+
+    def test_truncated_answer_is_a_problem(self) -> None:
+        client = FakeClient(['{"threats": []}'] * 3, finish_reason="length")
+        _, metadata = generate_llm_threat_model(self.context, VARIANTS["llm"], client=client, prices=NO_PRICES)
+        self.assertFalse(metadata["valid"])
+        self.assertEqual(metadata["attempts"][0]["finishReason"], "length")
+        self.assertIn("finish_reason=length", metadata["attempts"][0]["problems"][0])
+        self.assertIn("finish_reason=length", client.prompts[1][-1]["content"])
+
+    def test_tokens_and_cost_are_recorded(self) -> None:
+        client = FakeClient(['{"threats": []}'], usage=usage(2_000_000, 500_000, 300_000))
+        _, metadata = generate_llm_threat_model(self.context, VARIANTS["llm"], client=client, prices=NO_PRICES)
+        self.assertIsNone(metadata["totals"]["estimatedCostUSD"])
+        self.assertEqual(metadata["totals"]["reasoningTokens"], 300_000)
+        prices = {"inputPerMillion": 0.5, "outputPerMillion": 2.0}
+        client = FakeClient(['{"threats": []}'], usage=usage(2_000_000, 500_000, 300_000))
+        _, metadata = generate_llm_threat_model(self.context, VARIANTS["llm"], client=client, prices=prices)
+        totals = metadata["totals"]
+        self.assertAlmostEqual(totals["estimatedCostUSD"], 2.0 * 0.5 + 0.5 * 2.0)
+        self.assertEqual((totals["prices"]["inputPerMillion"], totals["prices"]["outputPerMillion"]), (0.5, 2.0))
+        self.assertEqual((totals["promptTokens"], totals["completionTokens"]), (2_000_000, 500_000))
+        self.assertIsNotNone(metadata["attempts"][0]["latencySeconds"])
+        self.assertIsNone(estimate_cost(10, 10, NO_PRICES))
 
     def test_invalid_answers_are_repaired_and_recorded(self) -> None:
         broken = copy.deepcopy(self.valid)

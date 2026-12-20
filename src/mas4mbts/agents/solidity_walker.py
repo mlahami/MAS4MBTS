@@ -57,6 +57,41 @@ def compile_solidity(path: Path, soljson: Path | None = None) -> dict[str, Any]:
     return output
 
 
+def flatten_sources(output: dict[str, Any]) -> str:
+    """Every source file reached by the compilation, imports before importers, as one text.
+
+    Each file is preceded by ``// File: <path>``. Only repeated license and pragma
+    lines are dropped, so that the text of each file is otherwise unchanged.
+    """
+    order: list[str] = []
+    seen: set[str] = set()
+
+    def visit(name: str) -> None:
+        if name in seen or name not in output["sources"]:
+            return
+        seen.add(name)
+        for node in output["sources"][name]["ast"].get("nodes", []):
+            if node["nodeType"] == "ImportDirective":
+                visit(node["absolutePath"])
+        order.append(name)
+
+    visit(output["entry"])
+    order += sorted(set(output["sources"]) - seen)
+    headers: set[str] = set()
+    parts = []
+    for name in order:
+        lines = []
+        for line in output["contents"].get(name, "").splitlines():
+            stripped = line.strip()
+            if stripped.startswith(("// SPDX-License-Identifier", "pragma ")):
+                if stripped in headers:
+                    continue
+                headers.add(stripped)
+            lines.append(line)
+        parts.append(f"// File: {name}\n" + "\n".join(lines).strip("\n"))
+    return "\n\n".join(parts) + "\n"
+
+
 def iter_nodes(node: Any) -> Iterator[dict[str, Any]]:
     if isinstance(node, dict):
         if "nodeType" in node:

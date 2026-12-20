@@ -342,6 +342,7 @@ def analyze_abi_data(data: Any, contract_name: str = "UnknownContract") -> dict[
         "events": events,
         "modifiers": [],
         "stateVariables": [],
+        "flattenedSource": "",
     }
 
 
@@ -365,6 +366,8 @@ def analyze_contract_file(path: Path, contract_name: str | None = None, soljson:
             function["operationType"] = OPERATION_TYPES.get(function["name"], "Contract interaction")
     context["sourceFile"] = path.name
     context["source"] = source
+    # Without the AST, the imported files are unknown: the input file is all there is.
+    context.setdefault("flattenedSource", source)
     return context
 
 
