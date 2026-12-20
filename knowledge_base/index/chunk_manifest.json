@@ -1,7 +1,7 @@
 {
-  "chunk_count": 1844,
+  "chunk_count": 1840,
   "chunks_path": "knowledge_base/index/chunks.jsonl",
-  "document_count": 1371,
+  "document_count": 1367,
   "index_type": "deterministic_chunks_jsonl",
   "max_tokens": 180,
   "overlap_tokens": 35,

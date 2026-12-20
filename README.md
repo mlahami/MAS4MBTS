@@ -71,10 +71,13 @@ The build is offline: it normalizes the raw snapshot stored in `knowledge_base/r
 
 | Layer | Content |
 |---|---|
-| ERC standards | 601 records; normative text (Specification) indexed separately for ERC-20, ERC-721, ERC-1155 and ERC-4626 |
+| ERC standards | 600 ERC records (the raw snapshot also contains EIP-1, the EIP process document, which is not indexed); Security Considerations indexed separately for 509 of them, Specification for ERC-20, ERC-721, ERC-1155 and ERC-4626 |
 | Vulnerabilities | SWC (37), OWASP SCWE and Top 10 (166), curated (4) |
-| Threat patterns | 47 patterns (20 generic, 27 ERC-specific), each citing SWC/SCWE records and, when relevant, a verbatim quote of the ERC specification |
-| ETM vocabulary | Actors, trust levels and common assets (`seeds/etm/`) |
+| Threat patterns | 47 patterns (17 applicable to any contract, 30 specific to one or more ERC standards), each citing SWC/SCWE records and, when relevant, a verbatim quote of the ERC specification |
+| ETM vocabulary | Actors, trust levels and common assets (`seeds/etm/`); used to build models, not indexed |
+| Index | 1,367 documents (600 ERC records, 509 Security Considerations, 4 Specifications, 207 vulnerabilities, 47 threat patterns), split into 1,840 chunks |
+
+Records that no agent uses are kept out of the index. `knowledge_base/archive/` keeps the former auxiliary records (MITRE ATT&CK, NIST SP 800-53, CVSS, DREAD) for future use; they are not ingested.
 
 Quotes are checked verbatim against the indexed sources, and every CWE, SWC and OWASP identifier of a pattern must occur in a cited record (`tests/test_phase1.py`).
 
@@ -84,7 +87,7 @@ Hybrid retrieval combines BM25 and dense embeddings with reciprocal-rank fusion:
 python -m src.mas4mbts.knowledge.hybrid_retriever "ERC-20 approve allowance race condition" --erc ERC-20 -k 5 --strategy hybrid
 ```
 
-The dense backend is `fastembed` (`BAAI/bge-small-en-v1.5`, local ONNX model, downloaded once and cached under `outputs/cache/`). `MAS4MBTS_EMBEDDINGS=hash` selects a lexical feature-hashing baseline. The first fastembed indexing of the 1,844 chunks takes several minutes on CPU.
+The dense backend is `fastembed` (`BAAI/bge-small-en-v1.5`, local ONNX model, downloaded once and cached under `outputs/cache/`). `MAS4MBTS_EMBEDDINGS=hash` selects a lexical feature-hashing baseline. The first fastembed indexing of the 1,840 chunks takes several minutes on CPU.
 
 ## Limits
 

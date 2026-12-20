@@ -19,7 +19,7 @@ Références détaillées : [README.md](README.md) (usage, base de connaissances
 Environnement : Windows, PowerShell, Python 3.10 dans `.venv`, Node.js (solc-js 0.8.x et OpenZeppelin v5 via `npm install`).
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_phase1          # 26 tests, ~70 s
+.\.venv\Scripts\python.exe -m unittest tests.test_phase1          # 27 tests, ~60 s
 .\.venv\Scripts\python.exe -m tools.run_phase1_suite              # régénère examples/phase1_test_suite
 .\.venv\Scripts\python.exe -m src.mas4mbts.knowledge.build_knowledge_base   # reconstruit l'index (hors ligne)
 .\.venv\Scripts\python.exe -m src.mas4mbts.agents.erc_threat_model_agent --solidity <f.sol> --output <out.json> [--mode llm --variant llm|llm+rag]
@@ -75,7 +75,7 @@ Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues
 ### A. Outil phase 1 — terminé
 
 - [x] Métamodèle ETM : schéma JSON + 23 contraintes OCL vérifiées automatiquement
-- [x] Base de connaissances : 601 ERC, 207 fiches de vulnérabilités, 47 patterns de menaces, connaissances auxiliaires (MITRE, DREAD, CVSS, NIST)
+- [x] Base de connaissances : 600 fiches ERC (l'instantané brut contient aussi EIP-1, non indexé), 207 fiches de vulnérabilités, 47 patterns de menaces (17 applicables à tout contrat, 30 propres à un ou plusieurs standards). Index : 1 367 documents, 1 840 fragments. Les connaissances auxiliaires (MITRE, NIST, CVSS, DREAD), qu'aucun agent n'utilisait, sont archivées dans `knowledge_base/archive/` (branche `kb-drop-auxiliary`, PR à fusionner).
 - [x] Recherche hybride BM25 + embeddings (fastembed, `bge-small-en-v1.5`)
 - [x] Analyse AST solc (héritage, modificateurs, appels internes, rôles des variables d'état)
 - [x] Mode `knowledge` : statuts `exposed` / `mitigated` / `undetermined` avec preuves (fichier, ligne) et sources
@@ -136,7 +136,7 @@ Points à clarifier :
 - [ ] Section implémentation (deux modes, analyse AST, boucle de réparation)
 - [ ] Section évaluation (QR1 à QR4) — dépend de D
 - [ ] Menaces à la validité, limites, perspectives (ETM pour le LLM, phases 2 à 4)
-  - Limite à écrire (constat du 2026-12-19) : seuls ERC-20, 721, 1155 et 4626 ont des patterns propres (30 des 47 patterns), une fiche enrichie dans `knowledge_base/seeds/erc_standards/` et leur texte normatif (*Specification*) indexé. Les 597 autres ERC n'ont que des métadonnées (détection, fermeture, description). Un contrat d'un autre standard ne reçoit que les 17 patterns génériques (`*`), par exemple TP-GEN-15 pour le rejeu de signature : son modèle déclare le standard, mais aucune menace propre à sa sémantique. C'est un choix de périmètre, pas une limite technique : couvrir un nouvel ERC demande d'indexer sa spécification (les citations sont vérifiées mot pour mot) et d'écrire ses patterns (voir F).
+  - Limite à écrire (constat du 2026-12-19) : seuls ERC-20, 721, 1155 et 4626 ont des patterns propres (30 des 47 patterns), une fiche enrichie dans `knowledge_base/seeds/erc_standards/` et leur texte normatif (*Specification*) indexé. Les 596 autres ERC n'ont que des métadonnées (détection, fermeture, description). Un contrat d'un autre standard ne reçoit que les 17 patterns génériques (`*`), par exemple TP-GEN-15 pour le rejeu de signature : son modèle déclare le standard, mais aucune menace propre à sa sémantique. C'est un choix de périmètre, pas une limite technique : couvrir un nouvel ERC demande d'indexer sa spécification (les citations sont vérifiées mot pour mot) et d'écrire ses patterns (voir F).
 - [ ] Résumé, relecture, choix de la revue ou conférence
 
 ### F. Perspectives (hors article 1)
@@ -158,6 +158,7 @@ Points à clarifier :
 
 Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
 
+- **2026-12-20** — Connaissances auxiliaires (MITRE, NIST, CVSS, DREAD) retirées de l'index et archivées (branche `kb-drop-auxiliary`, PR ouverte, 27 tests OK). Index : 1 367 documents, 1 840 fragments ; 4 modèles d'exemple identiques. Chiffres de la documentation corrigés : 600 fiches ERC (EIP-1 écarté par le motif `erc-*.md`), patterns 17/30.
 - **2026-12-19** — Un modèle ETM déclare tous les standards détectés (`ercStandards`, PR #4 fusionnée, 26 tests OK sur `main`). Fermeture ERC-2612 du coffre analysée : sans effet sur les menaces. Couverture limitée à 4 ERC expliquée et notée comme limite de l'article (jalon E).
 - **2026-12-18** — Correction de la détection ERC-777 (PR #2 fusionnée, 23 tests OK sur `main`). Essais `llm` et `llm+rag` relancés sur le contrat ERC-20. Artefacts `operator_token_777` supprimés (PR #3 fusionnée), docs obsolètes archivées dans `docs/archive/`. Jalon A clos.
 - **2026-12-17** — Revue de l'état du projet, création de ce fichier. 21 tests OK. Outil phase 1 complet ; évaluation non commencée. Branche `phase1-step-a` poussée, PR #1 ouverte puis fusionnée dans `main`, `gh` installé et connecté. « Hallucination ERC-777 » expliquée : bogue de détection dans `contract_analyzer.py`, correction à faire.
