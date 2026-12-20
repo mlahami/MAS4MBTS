@@ -19,18 +19,18 @@ Références détaillées : [README.md](README.md) (usage, base de connaissances
 Environnement : Windows, PowerShell, Python 3.10 dans `.venv`, Node.js (solc-js 0.8.x et OpenZeppelin v5 via `npm install`).
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_phase1          # 26 tests, ~70 s
+.\.venv\Scripts\python.exe -m unittest tests.test_phase1          # 35 tests, ~60 s
 .\.venv\Scripts\python.exe -m tools.run_phase1_suite              # régénère examples/phase1_test_suite
 .\.venv\Scripts\python.exe -m src.mas4mbts.knowledge.build_knowledge_base   # reconstruit l'index (hors ligne)
 .\.venv\Scripts\python.exe -m src.mas4mbts.agents.erc_threat_model_agent --solidity <f.sol> --output <out.json> [--mode llm --variant llm|llm+rag]
 .\.venv\Scripts\python.exe -m src.mas4mbts.agents.etm_consistency_checker --model <model.json> --context <context.json>
 ```
 
-Le mode LLM utilise Groq (`gpt-oss-120b`), clé `GROQ_API_KEY` dans `.env`. Il envoie le code source du contrat au fournisseur.
+Le mode LLM utilise Groq (`gpt-oss-120b`, palier Developer), clé `GROQ_API_KEY` dans `.env`, prix dans `GROQ_PRICE_INPUT_PER_M` et `GROQ_PRICE_OUTPUT_PER_M` (voir `.env.example`). Il envoie au fournisseur le source aplati du contrat (imports OpenZeppelin compris) et son contexte AST. Essai de fumée : `python -m tools.run_llm_smoke [--dry-run]` (sorties dans `outputs/llm_smoke_v2/`).
 
 ## 3. Règles et décisions à respecter
 
-- **Périmètre LLM de l'article 1 : variantes `llm` et `llm+rag` uniquement.** `llm+etm` et `llm+etm+rag` sont implémentées mais non exécutées (erreur 413, quota gratuit Groq de 8 000 tokens/min). Ne pas proposer de les relancer ni de changer de fournisseur sans demande explicite. L'apport de l'ETM au LLM est présenté comme une perspective.
+- **Périmètre LLM de l'article 1 : les quatre variantes** `llm`, `llm+rag`, `llm+etm`, `llm+etm+rag`, sur le palier Developer de Groq (`openai/gpt-oss-120b`, paiement à l'usage, plafond de dépense fixé dans la console). La comparaison principale oppose `knowledge` à `llm+etm` et `llm+etm+rag` (instances ETM vérifiées par les 23 contraintes) ; `llm` et `llm+rag` sont des lignes de base d'identification des menaces. Le LLM reçoit les mêmes informations sur le contrat que le mode knowledge (contexte AST et source aplati). Relever tokens et coût de chaque exécution. Ne pas changer de fournisseur ni de modèle sans demande explicite.
 - **Le générateur `knowledge` ne contient aucune connaissance métier** : toute menace vient d'un pattern de `knowledge_base/seeds/threat_patterns/`. Ne pas coder de règle de sécurité en dur dans `etm_builder.py` ou `threat_patterns.py`.
 - **Traçabilité** : les citations ERC sont vérifiées mot pour mot, et chaque identifiant CWE/SWC/OWASP d'un pattern doit figurer dans une fiche citée. Toute modification de la base doit garder `tests/test_phase1.py` au vert.
 - **Ne jamais inventer de résultats expérimentaux** dans les textes (article, HDR). Aucun résultat d'évaluation n'existe encore.
@@ -68,7 +68,7 @@ Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues
 | A | Outil phase 1 (ETM, base, deux modes) | ██████████ 10/10 |
 | B | Jeu de contrats et vérité terrain (QR2) | ░░░░░░░░░░ 0/6 |
 | C | Outillage d'évaluation (métriques) | █░░░░░░░░░ 1/7 |
-| D | Campagnes d'expériences (QR1 à QR4) | ░░░░░░░░░░ 0/7 |
+| D | Campagnes d'expériences (QR1 à QR4) | ░░░░░░░░░░ 0/8 |
 | E | Rédaction de l'article 1 | ██░░░░░░░░ 2/10 |
 | F | Perspectives (hors article 1) | reportées |
 
@@ -119,11 +119,11 @@ Points à clarifier :
 - [ ] QR1 : instanciation de l'ETM sur les 4 standards (tableau de synthèse)
 - [ ] QR1 : questionnaire d'évaluation de l'ETM, 3 à 5 experts
 - [ ] QR2 : mode `knowledge` sur tout le jeu de contrats
-- [ ] QR3 : variantes `llm` et `llm+rag` sur tout le jeu (vérifier que le quota gratuit tient)
+- [ ] QR3 : lignes de base `llm` et `llm+rag` sur tout le jeu
 - [ ] QR3 : comparaison `knowledge` / `llm` / `llm+rag`
 - [ ] QR4 : hallucinations et pertinence des citations
 - [ ] QR4 : stabilité (≥ 3 exécutions par contrat et par variante)
-- [-] Variantes `llm+etm` et `llm+etm+rag` (offre payante Groq, seulement si l'article le demande)
+- [ ] Variantes `llm+etm` et `llm+etm+rag` sur tout le jeu (palier Developer de Groq) : comparaison principale avec `knowledge`. Outillage prêt (branche `llm-four-variants`) : entrées équivalentes, tokens, durée et coût par exécution.
 
 ### E. Rédaction de l'article 1
 
@@ -158,6 +158,7 @@ Points à clarifier :
 
 Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
 
+- **2026-12-20** — Passage au palier Developer de Groq : les quatre variantes LLM entrent dans le périmètre de l'article 1. Le LLM reçoit le source aplati et le contexte AST complet ; `reasoning_effort` et `max_completion_tokens` fixés ; 429 réessayé, 413 signalé ; tokens, durée et coût estimé par exécution. Essai de fumée (16 exécutions) sur la branche `llm-four-variants`, PR ouverte, 35 tests OK.
 - **2026-12-19** — Un modèle ETM déclare tous les standards détectés (`ercStandards`, PR #4 fusionnée, 26 tests OK sur `main`). Fermeture ERC-2612 du coffre analysée : sans effet sur les menaces. Couverture limitée à 4 ERC expliquée et notée comme limite de l'article (jalon E).
 - **2026-12-18** — Correction de la détection ERC-777 (PR #2 fusionnée, 23 tests OK sur `main`). Essais `llm` et `llm+rag` relancés sur le contrat ERC-20. Artefacts `operator_token_777` supprimés (PR #3 fusionnée), docs obsolètes archivées dans `docs/archive/`. Jalon A clos.
 - **2026-12-17** — Revue de l'état du projet, création de ce fichier. 21 tests OK. Outil phase 1 complet ; évaluation non commencée. Branche `phase1-step-a` poussée, PR #1 ouverte puis fusionnée dans `main`, `gh` installé et connecté. « Hallucination ERC-777 » expliquée : bogue de détection dans `contract_analyzer.py`, correction à faire.

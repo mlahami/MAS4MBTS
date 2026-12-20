@@ -24,7 +24,7 @@ Two independent generation modes exist:
 | Mode | Description |
 |---|---|
 | `knowledge` | Deterministic instantiation of the knowledge base patterns on the code signals. |
-| `llm` | LLM generation, in four ablation variants: `llm`, `llm+rag`, `llm+etm`, `llm+etm+rag`. The LLM receives the source code, never the output of the knowledge mode. Invalid ETM answers go through a repair loop and are reported, never silently completed. |
+| `llm` | LLM generation, in four ablation variants: `llm`, `llm+rag`, `llm+etm`, `llm+etm+rag`. Every variant receives the same contract information as the knowledge mode: the flattened source (imports included) and the AST context (entry points with their reads, writes, events and signals, state roles, contract signals). It never receives the output of the knowledge mode, and threat patterns reach it only through retrieved passages (`+rag`). Invalid ETM answers go through a repair loop and are reported, never silently completed. |
 
 ## Requirements
 
@@ -42,11 +42,17 @@ python -m src.mas4mbts.agents.erc_threat_model_agent `
   --report-output outputs/erc20.report.json
 ```
 
-LLM mode (needs `GROQ_API_KEY` in `.env`; sends the contract source to the provider):
+LLM mode (needs `GROQ_API_KEY` in `.env`; sends the flattened contract source to the provider):
 
 ```powershell
 python -m src.mas4mbts.agents.erc_threat_model_agent --solidity <file.sol> --mode llm --variant llm+etm+rag --output <out.json> --state-output <state.json>
 ```
+
+Each call records its prompt, completion and reasoning tokens, its latency and its finish reason. Each run also records its totals and an estimated cost, computed from `GROQ_PRICE_INPUT_PER_M` and `GROQ_PRICE_OUTPUT_PER_M` (USD per million tokens, see `.env.example`). Without these prices, the cost is `null`.
+
+Rate limiting (429) is retried after the `retry-after` delay. A 413 response stops the run as a configuration error.
+
+`python -m tools.run_llm_smoke` runs the four variants once on the example suite (`--dry-run` only estimates the prompt sizes).
 
 Check an existing model:
 

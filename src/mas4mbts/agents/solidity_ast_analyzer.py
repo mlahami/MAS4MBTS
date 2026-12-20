@@ -20,6 +20,7 @@ from src.mas4mbts.agents.solidity_walker import (
     Walker,
     clean_type,
     compile_solidity,
+    flatten_sources,
     type_string,
 )
 
@@ -468,4 +469,5 @@ def analyze_contract(path: Path, contract_name: str | None = None, soljson: Path
         "stateVariables": state_variables,
         "stateRoles": dict(sorted(roles.items())),
         "contractSignals": sorted(contract_signals(project, contract, signal_map, walks)),
+        "flattenedSource": flatten_sources(project.output),
     }
