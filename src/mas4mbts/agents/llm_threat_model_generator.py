@@ -174,7 +174,9 @@ def build_messages(context: dict[str, Any], passages: list[dict[str, Any]], vari
     if variant.use_etm:
         system.append(
             "The answer must be an instance of the ERC Threat Metamodel: follow the JSON schema. Every entry point listed "
-            "in the contract context appears exactly once. Every threat is triggered by entry points (mayTrigger), performed "
+            "in the contract context appears exactly once, and its functionName is copied exactly from "
+            "contract.entryPoints[].functionName: the full signature with parameter types, for example "
+            "transfer(address,uint256), never the bare name. Every threat is triggered by entry points (mayTrigger), performed "
             "by an actor, targets assets, exploits exactly one vulnerability, has a countermeasure, violates a security "
             "property that protects a targeted asset, and is validated by a test objective that verifies this property. "
             "Every actor has exactly one trust level. Identifiers are unique."

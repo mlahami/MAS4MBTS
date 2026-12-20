@@ -461,6 +461,19 @@ class LLMModeTest(unittest.TestCase):
         self.assertIn("- C17:", client.prompts[1][-1]["content"])
         self.assertIn("- C18:", client.prompts[1][-1]["content"])
 
+    def test_bare_function_names_are_corrected_with_the_signature(self) -> None:
+        for name, variant in VARIANTS.items():
+            system = build_messages(self.context, [], variant)[0]["content"]
+            self.assertEqual("exact" in system and "transfer(address,uint256)" in system, variant.use_etm, name)
+        broken = copy.deepcopy(self.valid)
+        entry = next(e for e in broken["entryPoints"] if e["functionName"] == "transfer(address,uint256)")
+        entry["functionName"] = "transfer"
+        client = FakeClient([json.dumps(broken), json.dumps(self.valid)])
+        generate_llm_threat_model(self.context, VARIANTS["llm+etm"], client=client, prices=NO_PRICES)
+        repair = client.prompts[1][-1]["content"]
+        self.assertIn("C17: transfer is not a function of the contract. functionName must be the exact signature: transfer(address,uint256).", repair)
+        self.assertIn("functionName is exactly transfer(address,uint256)", repair)
+
     def test_rate_limit_is_retried_without_counting_a_repair(self) -> None:
         waits: list[float] = []
         client = FakeClient([APIError(429, {"retry-after": "3"}), APIError(429), '{"threats": []}'])
