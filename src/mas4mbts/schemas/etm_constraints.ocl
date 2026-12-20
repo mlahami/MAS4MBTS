@@ -53,4 +53,4 @@ context Threat inv C14_ViolatedPropertyProtectsTarget:
 -- C20_KnownSources: every cited document exists in the knowledge base.
 -- C21_VerbatimQuotes: every quote occurs verbatim in the cited document.
 -- C22_KnownIdentifiers: every CWE, SWC and OWASP identifier occurs in the knowledge base.
--- C23_Traceability: every threat and vulnerability cites at least one source.
+-- C23_Traceability: when the model is generated with the knowledge base, every threat and vulnerability cites at least one source.

@@ -16,7 +16,7 @@ import time
 from dataclasses import asdict, dataclass
 from typing import Any, Callable
 
-from src.mas4mbts.agents.etm_consistency_checker import RELATION_TYPES, SCHEMA_PATH, build_report
+from src.mas4mbts.agents.etm_consistency_checker import RELATION_TYPES, SCHEMA_PATH, build_report, unknown_function_message
 from src.mas4mbts.agents.threat_patterns import standard_closure
 from src.mas4mbts.knowledge.hybrid_retriever import retrieve
 from src.mas4mbts.knowledge.paths import PROJECT_ROOT
@@ -184,7 +184,9 @@ def build_messages(context: dict[str, Any], passages: list[dict[str, Any]], vari
     else:
         system.append(
             'Use the form {"threats": [{"name": "", "description": "", "entryPoints": [], "STRIDE": "", "weakness": "", '
-            '"CWE": "", "SWC": "", "status": "", "countermeasure": "", "testObjective": ""}]}.'
+            '"CWE": "", "SWC": "", "status": "", "countermeasure": "", "testObjective": ""}]}. '
+            "Each item of entryPoints is copied exactly from contract.entryPoints[].functionName: the full signature "
+            "with parameter types, for example transfer(address,uint256), never the bare name."
         )
     if variant.use_kb:
         system.append(
@@ -270,6 +272,20 @@ def create_completion(client: Any, arguments: dict[str, Any], sleep: Callable[[f
             sleep(wait)
 
 
+def unknown_entry_points(threats: list[Any], context: dict[str, Any]) -> list[str]:
+    """Entry points cited by flat-list threats that are not functions of the contract (variants without ETM)."""
+    signatures = {function["signature"] for function in context["functions"]}
+    problems = []
+    for index, threat in enumerate(threats):
+        cited = threat.get("entryPoints", []) if isinstance(threat, dict) else []
+        label = threat.get("name") if isinstance(threat, dict) and threat.get("name") else f"#{index + 1}"
+        for name in cited if isinstance(cited, list) else [cited]:
+            if not isinstance(name, str) or name not in signatures:
+                message = unknown_function_message(str(name), signatures, field="Each item of entryPoints")
+                problems.append(f"Threat {label}: {message}")
+    return problems
+
+
 def review(content: str, context: dict[str, Any], variant: LLMVariant) -> tuple[Any, list[str]]:
     """Parsed answer and the problems to report to the model."""
     try:
@@ -277,8 +293,9 @@ def review(content: str, context: dict[str, Any], variant: LLMVariant) -> tuple[
     except json.JSONDecodeError as exc:
         return None, [f"The answer is not valid JSON: {exc}"]
     if not variant.use_etm:
-        valid = isinstance(model, dict) and isinstance(model.get("threats"), list)
-        return model, [] if valid else ["The answer must contain a list named threats."]
+        if not (isinstance(model, dict) and isinstance(model.get("threats"), list)):
+            return model, ["The answer must contain a list named threats."]
+        return model, unknown_entry_points(model["threats"], context)
     report = build_report(model, context, require_sources=variant.use_kb)
     return model, report["schemaErrors"] + [f"{v['constraint']}: {v['message']}" for v in report["violations"]]
 
