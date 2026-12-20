@@ -339,8 +339,9 @@ class CheckerTest(unittest.TestCase):
         broken = copy.deepcopy(self.model)
         broken["ercStandards"].append({"id": "ERC777", "name": "ERC-777", "version": "777", "description": "x"})
         messages = [v["message"] for v in build_report(broken, self.context)["violations"] if v["constraint"] == "C19"]
-        self.assertIn("Standard ERC-777 is not implemented by the contract.", messages)
-        self.assertIn("Standard ERC-777 does not define the contract.", messages)
+        self.assertEqual(
+            messages, ["Standard ERC-777 is not implemented by the contract: remove it from ercStandards (detected standards: ERC-20)."]
+        )
 
     def test_former_single_standard_format_is_accepted(self) -> None:
         former = {("ercStandard" if k == "ercStandards" else k): (v[0] if k == "ercStandards" else v) for k, v in self.model.items()}
@@ -473,6 +474,15 @@ class LLMModeTest(unittest.TestCase):
         repair = client.prompts[1][-1]["content"]
         self.assertIn("C17: transfer is not a function of the contract. functionName must be the exact signature: transfer(address,uint256).", repair)
         self.assertIn("functionName is exactly transfer(address,uint256)", repair)
+
+    def test_missing_defines_relation_is_named_for_repair(self) -> None:
+        broken = copy.deepcopy(self.valid)
+        broken["relations"] = [r for r in broken["relations"] if r["type"] != "defines"]
+        client = FakeClient([json.dumps(broken), json.dumps(self.valid)])
+        generate_llm_threat_model(self.context, VARIANTS["llm+etm"], client=client, prices=NO_PRICES)
+        standard, contract = self.valid["ercStandards"][0]["id"], self.valid["smartContract"]["id"]
+        expected = json.dumps({"type": "defines", "from": standard, "to": contract})
+        self.assertIn(f"C19: Standard ERC-20 does not define the contract: add the relation {expected}.", client.prompts[1][-1]["content"])
 
     def test_rate_limit_is_retried_without_counting_a_repair(self) -> None:
         waits: list[float] = []
