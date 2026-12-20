@@ -96,6 +96,14 @@ class KnowledgeBaseTest(unittest.TestCase):
             self.assertFalse(Path(document["metadata"]["path"]).is_absolute())
             self.assertNotIn("no longer actively maintained", document["title"])
 
+    def test_index_has_no_auxiliary_knowledge(self) -> None:
+        # Auxiliary records (MITRE, NIST, CVSS, DREAD) are archived: no agent uses them.
+        for name in ("documents.jsonl", "chunks.jsonl"):
+            lines = (PROJECT_ROOT / "knowledge_base" / "index" / name).read_text(encoding="utf-8").splitlines()
+            for record in map(json.loads, filter(None, lines)):
+                self.assertNotEqual(record["kind"], "auxiliary", record["id"])
+                self.assertFalse(record["id"].startswith("auxiliary:"), record["id"])
+
     def test_strategies_are_selectable(self) -> None:
         for strategy in ("hybrid", "sparse", "dense"):
             hits = retrieve("approve allowance race", erc="ERC-20", strategy=strategy, backend="hash")

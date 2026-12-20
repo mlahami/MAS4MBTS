@@ -274,28 +274,8 @@
       "id": "TP-GEN-20",
       "kind": "threat_pattern",
       "path": "knowledge_base/processed/threat_patterns/TP-GEN-20.json"
-    },
-    {
-      "id": "AUX-MITRE-001",
-      "kind": "auxiliary",
-      "path": "knowledge_base/processed/auxiliary/AUX-MITRE-001.json"
-    },
-    {
-      "id": "AUX-NIST-001",
-      "kind": "auxiliary",
-      "path": "knowledge_base/processed/auxiliary/AUX-NIST-001.json"
-    },
-    {
-      "id": "AUX-RISK-DREAD-001",
-      "kind": "auxiliary",
-      "path": "knowledge_base/processed/auxiliary/AUX-RISK-DREAD-001.json"
-    },
-    {
-      "id": "AUX-RISK-CVSS-001",
-      "kind": "auxiliary",
-      "path": "knowledge_base/processed/auxiliary/AUX-RISK-CVSS-001.json"
     }
   ],
-  "last_run": "2026-12-02T07:51:37+00:00",
+  "last_run": "2026-12-19T15:43:33+00:00",
   "mode": "offline_seed"
 }

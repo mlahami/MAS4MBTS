@@ -132,7 +132,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Query the hybrid RAG chunk index.")
     parser.add_argument("query", help="Search query.")
     parser.add_argument("--erc", help="Optional ERC filter, e.g. ERC-20.")
-    parser.add_argument("--kind", help="Optional kind filter: erc_standard, erc_specification, vulnerability, threat_pattern, auxiliary.")
+    parser.add_argument("--kind", help="Optional kind filter: erc_standard, erc_specification, vulnerability, threat_pattern.")
     parser.add_argument("-k", type=int, default=5, help="Number of fused results.")
     parser.add_argument("--strategy", choices=["hybrid", "sparse", "dense"], default="hybrid")
     parser.add_argument("--backend", choices=["hash", "fastembed"], help="Dense backend (default: auto).")

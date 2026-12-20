@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 from src.mas4mbts.knowledge.paths import (
-    AUXILIARY_PROCESSED_DIR,
     ERC_PROCESSED_DIR,
     INDEX_DIR,
     THREAT_PATTERN_PROCESSED_DIR,
@@ -125,42 +124,8 @@ def threat_pattern_documents() -> list[dict[str, Any]]:
     return docs
 
 
-def auxiliary_documents() -> list[dict[str, Any]]:
-    docs = []
-    for path in sorted(AUXILIARY_PROCESSED_DIR.glob("*.json")):
-        record = read_json(path)
-        applies_to = ", ".join(record.get("applies_to", []))
-        guidelines = " ".join(record.get("usage_guidelines", []))
-        mappings = " ".join(
-            " ".join(str(value) for value in mapping.values()) for mapping in record.get("mappings", [])
-        )
-        fields = " ".join(
-            " ".join(str(value) for value in field.values()) for field in record.get("fields", [])
-        )
-        text = (
-            f"{record['name']}. {record['description']} Role: {record['role']}. "
-            f"Applies to: {applies_to}. Fields: {fields}. Mappings: {mappings}. "
-            f"Usage guidelines: {guidelines}."
-        )
-        docs.append(
-            make_document(
-                doc_id=f"auxiliary:{record['id']}",
-                kind="auxiliary",
-                title=record["name"],
-                text=text,
-                metadata={
-                    "auxiliary_kind": record["kind"],
-                    "role": record["role"],
-                    "source_id": record["source"].get("source_id", ""),
-                    "path": relative_path(path),
-                },
-            )
-        )
-    return docs
-
-
 def build_index() -> dict[str, Any]:
-    documents = erc_documents() + vulnerability_documents() + threat_pattern_documents() + auxiliary_documents()
+    documents = erc_documents() + vulnerability_documents() + threat_pattern_documents()
     documents = sorted(documents, key=lambda item: item["id"])
     write_jsonl(INDEX_DIR / "documents.jsonl", documents)
     manifest = {

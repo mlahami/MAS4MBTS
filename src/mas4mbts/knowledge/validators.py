@@ -57,16 +57,6 @@ THREAT_PATTERN_REQUIRED = [
     "countermeasure",
 ]
 
-AUXILIARY_REQUIRED = [
-    "id",
-    "kind",
-    "name",
-    "role",
-    "description",
-    "source",
-    "applies_to",
-]
-
 
 def require_fields(record: dict[str, Any], required: list[str], record_type: str) -> None:
     missing = [field for field in required if field not in record]
@@ -104,9 +94,3 @@ STRIDE = {
     "Denial of Service",
     "Elevation of Privilege",
 }
-
-
-def validate_auxiliary(record: dict[str, Any]) -> None:
-    require_fields(record, AUXILIARY_REQUIRED, "Auxiliary record")
-    if not isinstance(record["applies_to"], list):
-        raise TypeError(f"Auxiliary record {record['id']} field must be a list: applies_to")
