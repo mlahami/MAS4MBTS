@@ -174,16 +174,20 @@ def structural_violations(model: dict[str, Any]) -> list[tuple[str, str]]:
     return found
 
 
+def unknown_function_message(name: str, signatures: set[str], field: str = "functionName") -> str:
+    """A cited function that the contract lacks, with the signatures it probably means."""
+    same_name = sorted(s for s in signatures if s.split("(")[0] == name.split("(")[0])
+    hint = f" {field} must be the exact signature: {', '.join(same_name)}." if same_name else ""
+    return f"{name} is not a function of the contract.{hint}"
+
+
 def grounding_violations(model: dict[str, Any], context: dict[str, Any] | None, require_sources: bool) -> list[tuple[str, str]]:
     found: list[tuple[str, str]] = []
     extra: set[str] = set()  # declared standards that the contract does not implement
     if context:
         actual = {function["signature"] for function in context["functions"]}
         declared = {entry["functionName"] for entry in model["entryPoints"]}
-        for name in sorted(declared - actual):
-            same_name = sorted(s for s in actual if s.split("(")[0] == name.split("(")[0])
-            hint = f" functionName must be the exact signature: {', '.join(same_name)}." if same_name else ""
-            found.append(("C17", f"{name} is not a function of the contract.{hint}"))
+        found += [("C17", unknown_function_message(name, actual)) for name in sorted(declared - actual)]
         found += [
             ("C18", f"Function {name} is missing from the entry points: add one whose functionName is exactly {name}.")
             for name in sorted(actual - declared)

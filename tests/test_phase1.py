@@ -465,7 +465,8 @@ class LLMModeTest(unittest.TestCase):
     def test_bare_function_names_are_corrected_with_the_signature(self) -> None:
         for name, variant in VARIANTS.items():
             system = build_messages(self.context, [], variant)[0]["content"]
-            self.assertEqual("exact" in system and "transfer(address,uint256)" in system, variant.use_etm, name)
+            self.assertIn("copied exactly from contract.entryPoints[].functionName", system, name)
+            self.assertIn("transfer(address,uint256), never the bare name", system, name)
         broken = copy.deepcopy(self.valid)
         entry = next(e for e in broken["entryPoints"] if e["functionName"] == "transfer(address,uint256)")
         entry["functionName"] = "transfer"
@@ -474,6 +475,22 @@ class LLMModeTest(unittest.TestCase):
         repair = client.prompts[1][-1]["content"]
         self.assertIn("C17: transfer is not a function of the contract. functionName must be the exact signature: transfer(address,uint256).", repair)
         self.assertIn("functionName is exactly transfer(address,uint256)", repair)
+
+    def test_baseline_bare_entry_point_is_repaired_with_the_signature(self) -> None:
+        threat = {"name": "Approval race", "entryPoints": ["approve"], "status": "exposed"}
+        fixed = {**threat, "entryPoints": ["approve(address,uint256)"]}
+        for variant in ("llm", "llm+rag"):
+            client = FakeClient([json.dumps({"threats": [threat]}), json.dumps({"threats": [fixed]})])
+            model, metadata = generate_llm_threat_model(self.context, VARIANTS[variant], client=client, prices=NO_PRICES)
+            repair = client.prompts[1][-1]["content"]
+            self.assertIn(
+                "Threat Approval race: approve is not a function of the contract. "
+                "Each item of entryPoints must be the exact signature: approve(address,uint256).",
+                repair,
+            )
+            self.assertEqual(model, {"threats": [fixed]})
+            self.assertTrue(metadata["valid"])
+            self.assertEqual(metadata["repairs"], 1)
 
     def test_missing_defines_relation_is_named_for_repair(self) -> None:
         broken = copy.deepcopy(self.valid)
