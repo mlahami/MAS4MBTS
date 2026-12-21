@@ -61,7 +61,7 @@ outputs/                  sorties locales (ignoré) : llm_smoke/, archive_phase1
 Légende : `[x]` fait · `[~]` en cours · `[ ]` à faire · `[-]` reporté.
 Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues du calcul).
 
-### Vue d'ensemble (au 2026-12-19)
+### Vue d'ensemble (au 2026-12-21)
 
 | Jalon | Objet | Progression |
 |---|---|---|
@@ -97,8 +97,11 @@ Points à clarifier :
 
 ### B. Jeu de contrats et vérité terrain (QR2) — travail le plus long
 
-- [ ] Choisir 30 à 40 contrats (échantillon SC-Bench + contrats réels), répartis sur ERC-20, 721, 1155, 4626
-- [ ] Gérer les compilateurs non 0.8.x (`--soljson`) ou documenter les contrats exclus
+- [~] Choisir 30 à 40 contrats (échantillon SC-Bench + contrats réels), répartis sur ERC-20, 721, 1155, 4626. 40 contrats retenus, PR #10 ouverte (à fusionner) :
+  - 10 par standard, par tirage aléatoire stratifié (graine 20261220) ;
+  - ERC-20, 721 et 1155 tirés de SC-Bench, au commit épinglé ; ERC-4626 tirés d'un vivier Sourcify de 2 295 compilations ;
+  - protocole et journal des candidats dans `evaluation/dataset/` ; sources locales recréées par `tools.dataset.fetch_contracts`.
+- [~] Gérer les compilateurs non 0.8.x (`--soljson`) ou documenter les contrats exclus. Décision : tout solc 0.8.x, avec la version exacte téléchargée et vérifiée ; les contrats antérieurs à 0.8 sont exclus et l'exclusion est documentée dans `evaluation/dataset/README.md` (PR #10).
 - [ ] Rédiger le guide d'annotation (unité = couple menace × point d'entrée, statut attendu)
 - [ ] Annotation indépendante par deux personnes
 - [ ] Calcul de l'accord (kappa de Cohen) et résolution des désaccords
@@ -149,7 +152,7 @@ Points à clarifier :
 ### Prochaines actions (dans l'ordre)
 
 1. Décider s'il faut limiter la fermeture aux standards détectés (voir jalon A ; sans effet tant qu'aucun pattern ERC-2612 n'existe).
-2. Démarrer B : sélection des contrats et guide d'annotation.
+2. B : relire et fusionner la PR #10 (sélection), puis rédiger le guide d'annotation.
 3. En parallèle : réécrire la section approche (E), qui ne dépend pas des résultats.
 
 ---
@@ -158,6 +161,22 @@ Points à clarifier :
 
 Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
 
+- **2026-12-21** — Jalon B démarré, sélection des contrats (PR #10, ouverte). Choix du protocole :
+  - coffres ERC-4626 tirés de Sourcify ;
+  - tout solc 0.8.x ;
+  - tirage aléatoire stratifié ;
+  - références versionnées, sources locales (SC-Bench n'a pas de licence).
+
+  Outillage :
+  - résolution et téléchargement de la version solc exacte ;
+  - bundles multi-fichiers avec remappages et `evmVersion` ;
+  - vivier ERC-4626 calculé sur l'export Parquet de Sourcify.
+
+  Résultat : 40 contrats, 42 tests OK sur la branche. Écartés : 10 clones, 2 fichiers ERC-721 dont le contrat déployé n'est pas un ERC-721, NFT721 (aucune version 0.8.x ne satisfait ses pragmas), PrimeVault (prompt de 97 862 tokens).
+
+  Prompts `llm+etm` estimés (caractères/4) : 1,12 M tokens au total, dont 0,61 M pour les coffres (médiane 61 k, max 85 k). D'après la consommation des essais v4 et v5, 3 exécutions × 4 variantes × 40 contrats coûteraient environ 6 USD si les variantes ETM ne demandent pas de réparation, et jusqu'à environ 15 USD si chaque exécution ETM en demande deux. Ces deux chiffres sont des estimations, pas des mesures.
+
+  Risque à vérifier : avec un prompt de 85 k tokens, deux réparations risquent de dépasser la fenêtre de 131 k tokens.
 - **2026-12-20** — Connaissances auxiliaires (MITRE, NIST, CVSS, DREAD) retirées de l'index et archivées (PR #5 fusionnée). Index : 1 367 documents, 1 840 fragments ; 4 modèles d'exemple identiques. Chiffres de la documentation corrigés : 600 fiches ERC (EIP-1 écarté par le motif `erc-*.md`), patterns 17/30. Passage au palier Developer de Groq : les quatre variantes LLM entrent dans le périmètre de l'article 1 (PR #6 fusionnée). Le LLM reçoit le source aplati et le contexte AST complet ; `reasoning_effort` et `max_completion_tokens` fixés ; 429 réessayé, 413 signalé ; tokens, durée et coût estimé par exécution. Essai de fumée : 16 exécutions, 0,51 USD ; défaut relevé : `functionName` donné sans types par le LLM (C17/C18). Correction (branche `fix-entrypoint-signature`) : règle explicite dans le prompt ETM, signature attendue citée dans les messages C17/C18 ; 8 exécutions ETM relancées (`outputs/llm_smoke_v3/`, 0,35 USD) : plus de C17/C18 au premier essai, 7 instances valides sur 8 (3 avant). Reste : C19 (relation `defines` absente) sur le coffre `llm+etm`. PR #7 fusionnée. Messages C19 rendus exploitables (relation `defines` exacte à ajouter, standard à retirer sans consigne contradictoire) ; nouvel essai des 8 exécutions ETM (`outputs/llm_smoke_v4/`, 0,37 USD) : 6 instances valides sur 8, C19 réparé là où il est apparu, les 2 restantes (ERC-20) échouent sur une seule violation C12 ou C14. Variabilité d'une exécution à l'autre visible. PR #8 fusionnée. Lignes de base `llm` et `llm+rag` : même exigence de signature exacte pour `entryPoints`, et réparation si un point d'entrée cité n'est pas une signature du contrat (PR #9 fusionnée, 39 tests OK). Essai (`outputs/llm_smoke_v5/`, 0,11 USD) : points d'entrée non exacts 88/93 avant, 0/90 après, sans réparation.
 - **2026-12-19** — Un modèle ETM déclare tous les standards détectés (`ercStandards`, PR #4 fusionnée, 26 tests OK sur `main`). Fermeture ERC-2612 du coffre analysée : sans effet sur les menaces. Couverture limitée à 4 ERC expliquée et notée comme limite de l'article (jalon E).
 - **2026-12-18** — Correction de la détection ERC-777 (PR #2 fusionnée, 23 tests OK sur `main`). Essais `llm` et `llm+rag` relancés sur le contrat ERC-20. Artefacts `operator_token_777` supprimés (PR #3 fusionnée), docs obsolètes archivées dans `docs/archive/`. Jalon A clos.
