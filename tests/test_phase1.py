@@ -150,6 +150,50 @@ class AnalyzerTest(unittest.TestCase):
         self.assertTrue(context["analysisWarnings"])
 
 
+class CompilerTest(unittest.TestCase):
+    def test_pragma_constraints(self) -> None:
+        from src.mas4mbts.agents.solc_versions import parse_version, satisfies
+
+        version = parse_version("0.8.19")
+        for pragma, expected in [
+            ("^0.8.0", True), ("0.8.19", True), ("=0.8.19", True), (">=0.8.0 <0.9.0", True), ("~0.8.4", True),
+            (">=0.6.0 <0.8.0 || ^0.8.10", True), ("0.8.20", False), ("^0.8.20", False), ("<0.8.19", False), ("^0.7.6", False),
+        ]:
+            self.assertEqual(satisfies(version, pragma), expected, pragma)
+
+    def test_multi_file_bundle_with_remappings(self) -> None:
+        bundle = {
+            "entry": "src/Token.sol",
+            "sources": {
+                "src/Token.sol": {"content": HEADER + 'import "base/Base.sol";\ncontract Token is Base {\n'
+                                  "    function bump() external { counter += 1; }\n}\n"},
+                "lib/base/Base.sol": {"content": HEADER + "contract Base {\n    uint256 public counter;\n}\n"},
+            },
+            "remappings": ["base/=lib/base/"],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bundle.json"
+            path.write_text(json.dumps(bundle), encoding="utf-8")
+            context = analyze_contract_file(path, "Token")
+        self.assertEqual(context["analysisMethod"], "solc-ast", context.get("analysisWarnings"))
+        self.assertEqual(context["sourceFile"], "src/Token.sol")
+        self.assertIn("// File: lib/base/Base.sol", context["flattenedSource"])
+        self.assertEqual({f["signature"] for f in context["functions"]}, {"bump()", "counter()"})
+
+    def test_bundle_evm_version_reaches_the_compiler(self) -> None:
+        # mcopy exists from cancun on: the verified EVM version decides whether the contract compiles.
+        source = HEADER + ("contract Copier {\n    function copy() external pure {\n"
+                           "        assembly { mcopy(0, 32, 32) }\n    }\n}\n")
+        methods = {}
+        for evm in ("shanghai", "cancun"):
+            bundle = {"entry": "Copier.sol", "sources": {"Copier.sol": {"content": source}}, "evmVersion": evm}
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "bundle.json"
+                path.write_text(json.dumps(bundle), encoding="utf-8")
+                methods[evm] = analyze_contract_file(path, "Copier")["analysisMethod"]
+        self.assertEqual(methods, {"shanghai": "regex-fallback", "cancun": "solc-ast"})
+
+
 class GenerationTest(unittest.TestCase):
     def test_suite_satisfies_all_constraints(self) -> None:
         for name in NAMES:

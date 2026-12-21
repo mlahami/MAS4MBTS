@@ -12,3 +12,4 @@ examples/phase1_test_suite/validation_reports/
 .env.*
 !.env.example
 *.key
+evaluation/contracts/
