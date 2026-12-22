@@ -1,0 +1,1648 @@
+{
+ "protocol": {
+  "seed": 20261220,
+  "quotaPerStandard": 10,
+  "maxPromptTokens": 90000,
+  "cloneSimilarity": 0.9,
+  "compilers": "solc 0.8.x only; the exact release of the pragma (SC-Bench) or of the verification (Sourcify)",
+  "scbench": {
+   "repository": "https://github.com/charlesxsh/scbench",
+   "commit": "16bc954d553ea576fb456af143ad7960e145a522",
+   "files": "dataset/err-inj/origin (non-injected)"
+  },
+  "sourcify": {
+   "pool": "evaluation/dataset/erc4626_pool.json",
+   "exportGeneratedAt": "2026-12-20T02:06:51Z"
+  }
+ },
+ "strata": {
+  "ERC-20": {
+   "poolSize": 7798,
+   "selected": [
+    {
+     "id": "ERC20-01",
+     "rank": 0,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/DORKLORDTWO-0x16aae998.sol",
+     "deployedContract": "DORKLORDTWO",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "DORKLORDTWO",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 43,
+     "promptTokens": 9773,
+     "sha256": "5742430ff1a380c1ca3f39fa086e2b72682fca874bef42666ef3e740472d56be",
+     "localFile": "ERC20-01.sol"
+    },
+    {
+     "id": "ERC20-02",
+     "rank": 1,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NTC-0x31a8a088.sol",
+     "deployedContract": "NTC",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "NTC",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 19,
+     "promptTokens": 7174,
+     "sha256": "33ca6e3c0ed803eff7bb3d2c8e9e2d6a61a0b5d44dc3b08361607207f85fda10",
+     "localFile": "ERC20-02.sol"
+    },
+    {
+     "id": "ERC20-03",
+     "rank": 2,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/SEKNERC20-0x0b2b0b68.sol",
+     "deployedContract": "SEKNERC20",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "SEKNERC20",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 23,
+     "promptTokens": 8971,
+     "sha256": "032d840d4aa8049451707cd0e1ebb9b3afe716d034ef9b4462aa8a608b8e95d8",
+     "localFile": "ERC20-03.sol"
+    },
+    {
+     "id": "ERC20-04",
+     "rank": 3,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Xhia-0x98aF27BD.sol",
+     "deployedContract": "Xhia",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "Xhia",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 20,
+     "promptTokens": 7273,
+     "sha256": "4abe73a45d598bc3353d36da646635db4d4dbc5e201d6aeb233d24dd50fce086",
+     "localFile": "ERC20-04.sol"
+    },
+    {
+     "id": "ERC20-05",
+     "rank": 4,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Ethereum-0x6668aff7.sol",
+     "deployedContract": "Ethereum",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "Ethereum",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 26,
+     "promptTokens": 11794,
+     "sha256": "10a88525357470cd15918f837b10d687d7a34f60a679a9a0376c2ef777a9c37f",
+     "localFile": "ERC20-05.sol"
+    },
+    {
+     "id": "ERC20-06",
+     "rank": 5,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/JustPoly-0xe70c72e6.sol",
+     "deployedContract": "JustPoly",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.18+commit.87f61d96.Emscripten.clang",
+     "contractName": "JustPoly",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 16,
+     "promptTokens": 9413,
+     "sha256": "1fb58a3cd417ef1336fd55b400e19250f37e378ba55ad602cf362b1f6dd0badc",
+     "localFile": "ERC20-06.sol"
+    },
+    {
+     "id": "ERC20-07",
+     "rank": 6,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/TED-0x5d14e5fc.sol",
+     "deployedContract": "TED",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.10+commit.fc410830.Emscripten.clang",
+     "contractName": "TED",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 56,
+     "promptTokens": 19847,
+     "sha256": "d74193a449858f0c6d751ca1cea5c3bf6e3be156358e7f8f074a096885cde240",
+     "localFile": "ERC20-07.sol"
+    },
+    {
+     "id": "ERC20-08",
+     "rank": 8,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Token-0xe6784579.sol",
+     "deployedContract": "Token",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "Token",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 13,
+     "promptTokens": 5297,
+     "sha256": "c801d8b47998d3cc25d4fa3fda8acc56401be546fc3a897a6da039f2c04d2645",
+     "localFile": "ERC20-08.sol"
+    },
+    {
+     "id": "ERC20-09",
+     "rank": 9,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/retardsonly-0xa674405d.sol",
+     "deployedContract": "retardsonly",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "retardsonly",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 11,
+     "promptTokens": 8783,
+     "sha256": "39d40c28d7d8a05dd96f6282c74252e714bf328587a9611907e2a4123c21ac08",
+     "localFile": "ERC20-09.sol"
+    },
+    {
+     "id": "ERC20-10",
+     "rank": 10,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Voicebot-0x6424e552.sol",
+     "deployedContract": "Voicebot",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "Voicebot",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 20,
+     "promptTokens": 7592,
+     "sha256": "651a6d1ca7579b4dd4e7afceb890665ee2bc06719a2662e0ff712591095a0dcf",
+     "localFile": "ERC20-10.sol"
+    }
+   ],
+   "examined": [
+    {
+     "rank": 0,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/DORKLORDTWO-0x16aae998.sol",
+     "deployedContract": "DORKLORDTWO",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "DORKLORDTWO",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 43,
+     "promptTokens": 9773,
+     "decision": "selected"
+    },
+    {
+     "rank": 1,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NTC-0x31a8a088.sol",
+     "deployedContract": "NTC",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "NTC",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 19,
+     "promptTokens": 7174,
+     "decision": "selected"
+    },
+    {
+     "rank": 2,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/SEKNERC20-0x0b2b0b68.sol",
+     "deployedContract": "SEKNERC20",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "SEKNERC20",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 23,
+     "promptTokens": 8971,
+     "decision": "selected"
+    },
+    {
+     "rank": 3,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Xhia-0x98aF27BD.sol",
+     "deployedContract": "Xhia",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "Xhia",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 20,
+     "promptTokens": 7273,
+     "decision": "selected"
+    },
+    {
+     "rank": 4,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Ethereum-0x6668aff7.sol",
+     "deployedContract": "Ethereum",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "Ethereum",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 26,
+     "promptTokens": 11794,
+     "decision": "selected"
+    },
+    {
+     "rank": 5,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/JustPoly-0xe70c72e6.sol",
+     "deployedContract": "JustPoly",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.18+commit.87f61d96.Emscripten.clang",
+     "contractName": "JustPoly",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 16,
+     "promptTokens": 9413,
+     "decision": "selected"
+    },
+    {
+     "rank": 6,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/TED-0x5d14e5fc.sol",
+     "deployedContract": "TED",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.10+commit.fc410830.Emscripten.clang",
+     "contractName": "TED",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 56,
+     "promptTokens": 19847,
+     "decision": "selected"
+    },
+    {
+     "rank": 7,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/BOGCoin-0x2b08137c.sol",
+     "deployedContract": "BOGCoin",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "BOGCoin",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 19,
+     "promptTokens": 7313,
+     "decision": "clone of ERC20-02 (similarity 0.94)"
+    },
+    {
+     "rank": 8,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Token-0xe6784579.sol",
+     "deployedContract": "Token",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "Token",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 13,
+     "promptTokens": 5297,
+     "decision": "selected"
+    },
+    {
+     "rank": 9,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/retardsonly-0xa674405d.sol",
+     "deployedContract": "retardsonly",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "retardsonly",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 11,
+     "promptTokens": 8783,
+     "decision": "selected"
+    },
+    {
+     "rank": 10,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Voicebot-0x6424e552.sol",
+     "deployedContract": "Voicebot",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.20+commit.a1b79de6.Emscripten.clang",
+     "contractName": "Voicebot",
+     "detectedStandards": [
+      "ERC-20"
+     ],
+     "functions": 20,
+     "promptTokens": 7592,
+     "decision": "selected"
+    }
+   ]
+  },
+  "ERC-721": {
+   "poolSize": 179,
+   "selected": [
+    {
+     "id": "ERC721-01",
+     "rank": 0,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/RBLEventReward5-0xDc2fAd2d.sol",
+     "deployedContract": "RBLEventReward5",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "RBLEventReward5",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 20,
+     "promptTokens": 19533,
+     "sha256": "307e08dc5f380426b057d8c3eff53e54ee72f1e545bfcccec1249cb0ea87196f",
+     "localFile": "ERC721-01.sol"
+    },
+    {
+     "id": "ERC721-02",
+     "rank": 2,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/M2a_PepeRoniNFT-0x2d4D029f.sol",
+     "deployedContract": "M2a_PepeRoniNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "M2a_PepeRoniNFT",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 18,
+     "promptTokens": 17943,
+     "sha256": "7ed855fdb1af78852ffb798bf2a9d44f7aa39c43efc3e5a4aca844d21eecfdd9",
+     "localFile": "ERC721-02.sol"
+    },
+    {
+     "id": "ERC721-03",
+     "rank": 3,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/OGPassMint-0xb21ab537.sol",
+     "deployedContract": "OGPassMint",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "OGPassMint",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 22,
+     "promptTokens": 23207,
+     "sha256": "25103c44ff72015c34accd22012a4ac917e1f2bda0e942ad7d9f550a5dfe9183",
+     "localFile": "ERC721-03.sol"
+    },
+    {
+     "id": "ERC721-04",
+     "rank": 5,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/TemporalTapestries-0x0e9cd5f5.sol",
+     "deployedContract": "TemporalTapestries",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "TemporalTapestries",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-4906",
+      "ERC-165"
+     ],
+     "functions": 19,
+     "promptTokens": 19995,
+     "sha256": "0931196bdd1efe5b1c1fb6ef6e872a08d3111ba4f5b54e853125da67a21ffadb",
+     "localFile": "ERC721-04.sol"
+    },
+    {
+     "id": "ERC721-05",
+     "rank": 6,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NFTs_Latam_Slot-0x970424d7.sol",
+     "deployedContract": "NFTs_Latam_Slot",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "NFTs_Latam_Slot",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-2981",
+      "ERC-165"
+     ],
+     "functions": 56,
+     "promptTokens": 53425,
+     "sha256": "28f0c0af169545873e79f454ce6d4952268adfcd46cc49b05db09df455ab2858",
+     "localFile": "ERC721-05.sol"
+    },
+    {
+     "id": "ERC721-06",
+     "rank": 8,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/AA1Spaceship-0xEea715ff.sol",
+     "deployedContract": "AA1Spaceship",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "AA1Spaceship",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-2981",
+      "ERC-165"
+     ],
+     "functions": 76,
+     "promptTokens": 26174,
+     "sha256": "5cf5a30558e10129b07b2464d6c3f835723e62a70419825af66173d42b9049fe",
+     "localFile": "ERC721-06.sol"
+    },
+    {
+     "id": "ERC721-07",
+     "rank": 9,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/CAT-0x26E60FFB.sol",
+     "deployedContract": "CAT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "CAT",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 22,
+     "promptTokens": 19009,
+     "sha256": "32876ee56ac962f9feca6d4a60133231adbe85697cbd8ea2850a23b50d6999bf",
+     "localFile": "ERC721-07.sol"
+    },
+    {
+     "id": "ERC721-08",
+     "rank": 10,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/ZtrendZ-0xC4200952.sol",
+     "deployedContract": "ZtrendZ",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "ZtrendZ",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 36,
+     "promptTokens": 17383,
+     "sha256": "9fdaaf47993ac31ef830f6711c0522b3900ed0277c5bcc01d65ff360bb6d5627",
+     "localFile": "ERC721-08.sol"
+    },
+    {
+     "id": "ERC721-09",
+     "rank": 11,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/SanboxGuys-0x93e076df.sol",
+     "deployedContract": "SanboxGuys",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "SanboxGuys",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 25,
+     "promptTokens": 20856,
+     "sha256": "516b643b154cfcf3f543ca97f3307d714af1c65adda493def5011ded1e82cc81",
+     "localFile": "ERC721-09.sol"
+    },
+    {
+     "id": "ERC721-10",
+     "rank": 12,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/GalacticFrensNFT-0xdc61d42d.sol",
+     "deployedContract": "GalacticFrensNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "GalacticFrensNFT",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 33,
+     "promptTokens": 24631,
+     "sha256": "58965c8981938c3515adab0ef388dfe671aeec9239d455b01de46fe889b60e02",
+     "localFile": "ERC721-10.sol"
+    }
+   ],
+   "examined": [
+    {
+     "rank": 0,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/RBLEventReward5-0xDc2fAd2d.sol",
+     "deployedContract": "RBLEventReward5",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "RBLEventReward5",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 20,
+     "promptTokens": 19533,
+     "decision": "selected"
+    },
+    {
+     "rank": 1,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/MopTrader-0x47988eD5.sol",
+     "deployedContract": "MopTrader",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "MopTrader",
+     "detectedStandards": [],
+     "functions": 15,
+     "decision": "ERC-721 not detected by the analyzer"
+    },
+    {
+     "rank": 2,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/M2a_PepeRoniNFT-0x2d4D029f.sol",
+     "deployedContract": "M2a_PepeRoniNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "M2a_PepeRoniNFT",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 18,
+     "promptTokens": 17943,
+     "decision": "selected"
+    },
+    {
+     "rank": 3,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/OGPassMint-0xb21ab537.sol",
+     "deployedContract": "OGPassMint",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "OGPassMint",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 22,
+     "promptTokens": 23207,
+     "decision": "selected"
+    },
+    {
+     "rank": 4,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NFT721-0x28c15d6b.sol",
+     "deployedContract": "NFT721",
+     "analysisMethod": "regex-fallback",
+     "solcVersion": "N/A",
+     "contractName": "NFT721",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 2,
+     "decision": "does not compile with a solc 0.8.x release"
+    },
+    {
+     "rank": 5,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/TemporalTapestries-0x0e9cd5f5.sol",
+     "deployedContract": "TemporalTapestries",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "TemporalTapestries",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-4906",
+      "ERC-165"
+     ],
+     "functions": 19,
+     "promptTokens": 19995,
+     "decision": "selected"
+    },
+    {
+     "rank": 6,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NFTs_Latam_Slot-0x970424d7.sol",
+     "deployedContract": "NFTs_Latam_Slot",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "NFTs_Latam_Slot",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-2981",
+      "ERC-165"
+     ],
+     "functions": 56,
+     "promptTokens": 53425,
+     "decision": "selected"
+    },
+    {
+     "rank": 7,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NFTLicenseMarketplace-0x64136472.sol",
+     "deployedContract": "NFTLicenseMarketplace",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "NFTLicenseMarketplace",
+     "detectedStandards": [
+      "ERC-165"
+     ],
+     "functions": 24,
+     "decision": "ERC-721 not detected by the analyzer"
+    },
+    {
+     "rank": 8,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/AA1Spaceship-0xEea715ff.sol",
+     "deployedContract": "AA1Spaceship",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "AA1Spaceship",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-2981",
+      "ERC-165"
+     ],
+     "functions": 76,
+     "promptTokens": 26174,
+     "decision": "selected"
+    },
+    {
+     "rank": 9,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/CAT-0x26E60FFB.sol",
+     "deployedContract": "CAT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "CAT",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 22,
+     "promptTokens": 19009,
+     "decision": "selected"
+    },
+    {
+     "rank": 10,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/ZtrendZ-0xC4200952.sol",
+     "deployedContract": "ZtrendZ",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "ZtrendZ",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 36,
+     "promptTokens": 17383,
+     "decision": "selected"
+    },
+    {
+     "rank": 11,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/SanboxGuys-0x93e076df.sol",
+     "deployedContract": "SanboxGuys",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "SanboxGuys",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 25,
+     "promptTokens": 20856,
+     "decision": "selected"
+    },
+    {
+     "rank": 12,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/GalacticFrensNFT-0xdc61d42d.sol",
+     "deployedContract": "GalacticFrensNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "GalacticFrensNFT",
+     "detectedStandards": [
+      "ERC-721",
+      "ERC-165"
+     ],
+     "functions": 33,
+     "promptTokens": 24631,
+     "decision": "selected"
+    }
+   ]
+  },
+  "ERC-1155": {
+   "poolSize": 53,
+   "selected": [
+    {
+     "id": "ERC1155-01",
+     "rank": 0,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/RecipientNFT-0x5aadd9eb.sol",
+     "deployedContract": "RecipientNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "RecipientNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 8689,
+     "sha256": "bb19bc8e03e650c86934941a567da60aacca0bdb95d1e02c549fa013f13ce2ca",
+     "localFile": "ERC1155-01.sol"
+    },
+    {
+     "id": "ERC1155-02",
+     "rank": 4,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Smartnft_Pro_ERC1155-0xbc0eaf4a.sol",
+     "deployedContract": "Smartnft_Pro_ERC1155",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "Smartnft_Pro_ERC1155",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 26,
+     "promptTokens": 17415,
+     "sha256": "000f7723b3c0037a127c1ef30e41a3eb7595f59b19b4f71c23d75e92625f0175",
+     "localFile": "ERC1155-02.sol"
+    },
+    {
+     "id": "ERC1155-03",
+     "rank": 5,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/USDC-0xf8cd31be.sol",
+     "deployedContract": "USDC",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "USDC",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 13822,
+     "sha256": "c08ecbe442a388b968ce6392240857ed1b156715c8a0daec6fd0ff383c7cd04a",
+     "localFile": "ERC1155-03.sol"
+    },
+    {
+     "id": "ERC1155-04",
+     "rank": 6,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/PreciousNFT-0x54547653.sol",
+     "deployedContract": "PreciousNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "PreciousNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 25,
+     "promptTokens": 20979,
+     "sha256": "fd83b4a85d8b0a2fdf524031b37e3bbff620da15824fd035894068e400689291",
+     "localFile": "ERC1155-04.sol"
+    },
+    {
+     "id": "ERC1155-05",
+     "rank": 8,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/BannyBugs-0x01957500.sol",
+     "deployedContract": "BannyBugs",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "BannyBugs",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 18,
+     "promptTokens": 15448,
+     "sha256": "8e94c448674a7bcc2de3abc288a01bae261988e24663a07192761f85c550cd07",
+     "localFile": "ERC1155-05.sol"
+    },
+    {
+     "id": "ERC1155-06",
+     "rank": 10,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/MonsterGeads-0x5743c09a.sol",
+     "deployedContract": "MonsterGeads",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "MonsterGeads",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 29,
+     "promptTokens": 22793,
+     "sha256": "3246b196fe9d7b446f2eb51505d3fcd5876e2c610815b3c0bf8ed78416d35fa7",
+     "localFile": "ERC1155-06.sol"
+    },
+    {
+     "id": "ERC1155-07",
+     "rank": 15,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/InVarNFT-0xda1e6948.sol",
+     "deployedContract": "InVarNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "InVarNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 13625,
+     "sha256": "569f6d82ad4096c3ec52af602a9dbf454359638e2887a309cba2643ac2c68b64",
+     "localFile": "ERC1155-07.sol"
+    },
+    {
+     "id": "ERC1155-08",
+     "rank": 16,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/URC-0xd82b2e7b.sol",
+     "deployedContract": "URC",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "URC",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 17,
+     "promptTokens": 14570,
+     "sha256": "b2555edc81237390b76cb76e09f0fedb2f82f1d6e6b875302f6934a6550e4cea",
+     "localFile": "ERC1155-08.sol"
+    },
+    {
+     "id": "ERC1155-09",
+     "rank": 17,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/AssetContractShared-0xcae8da5a.sol",
+     "deployedContract": "AssetContractShared",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "AssetContractShared",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 44,
+     "promptTokens": 20992,
+     "sha256": "25165f95047849572de4e991a2e1d04a51354e8e07ef437b4f2c755a1ea0b5fa",
+     "localFile": "ERC1155-09.sol"
+    },
+    {
+     "id": "ERC1155-10",
+     "rank": 18,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NFTBigPartnerV2-0x0040cf53.sol",
+     "deployedContract": "NFTBigPartnerV2",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "NFTBigPartnerV2",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 42,
+     "promptTokens": 22788,
+     "sha256": "b65d5a53af5ab9b5796d16ca48d43c66e9c6bde5ca7bb0de0772e440484a3055",
+     "localFile": "ERC1155-10.sol"
+    }
+   ],
+   "examined": [
+    {
+     "rank": 0,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/RecipientNFT-0x5aadd9eb.sol",
+     "deployedContract": "RecipientNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "RecipientNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 8689,
+     "decision": "selected"
+    },
+    {
+     "rank": 1,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/BlurSummer-0x2d7327Bb.sol",
+     "deployedContract": "BlurSummer",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "BlurSummer",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14299,
+     "decision": "clone of ERC1155-01 (similarity 0.93)"
+    },
+    {
+     "rank": 2,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/BONE-0xa156ad40.sol",
+     "deployedContract": "BONE",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "BONE",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14291,
+     "decision": "clone of ERC1155-01 (similarity 0.93)"
+    },
+    {
+     "rank": 3,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/$3500USDC-0x39fDf871.sol",
+     "deployedContract": "$3500USDC",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "$3500USDC",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14292,
+     "decision": "clone of ERC1155-01 (similarity 0.93)"
+    },
+    {
+     "rank": 4,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Smartnft_Pro_ERC1155-0xbc0eaf4a.sol",
+     "deployedContract": "Smartnft_Pro_ERC1155",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "Smartnft_Pro_ERC1155",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 26,
+     "promptTokens": 17415,
+     "decision": "selected"
+    },
+    {
+     "rank": 5,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/USDC-0xf8cd31be.sol",
+     "deployedContract": "USDC",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "USDC",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 13822,
+     "decision": "selected"
+    },
+    {
+     "rank": 6,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/PreciousNFT-0x54547653.sol",
+     "deployedContract": "PreciousNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "PreciousNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 25,
+     "promptTokens": 20979,
+     "decision": "selected"
+    },
+    {
+     "rank": 7,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/BONE-0x1d9e64bd.sol",
+     "deployedContract": "BONE",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "BONE",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14328,
+     "decision": "clone of ERC1155-01 (similarity 0.93)"
+    },
+    {
+     "rank": 8,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/BannyBugs-0x01957500.sol",
+     "deployedContract": "BannyBugs",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "BannyBugs",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 18,
+     "promptTokens": 15448,
+     "decision": "selected"
+    },
+    {
+     "rank": 9,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/$5000-0x7c916e65.sol",
+     "deployedContract": "$5000",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "$5000",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14267,
+     "decision": "clone of ERC1155-01 (similarity 0.93)"
+    },
+    {
+     "rank": 10,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/MonsterGeads-0x5743c09a.sol",
+     "deployedContract": "MonsterGeads",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "MonsterGeads",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 29,
+     "promptTokens": 22793,
+     "decision": "selected"
+    },
+    {
+     "rank": 11,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/RecipientNFT-0x5a5Aef80.sol",
+     "deployedContract": "RecipientNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "RecipientNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14311,
+     "decision": "clone of ERC1155-01 (similarity 0.94)"
+    },
+    {
+     "rank": 12,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/RecipientNFT-0xe692cf97.sol",
+     "deployedContract": "RecipientNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "RecipientNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14313,
+     "decision": "clone of ERC1155-01 (similarity 0.94)"
+    },
+    {
+     "rank": 13,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/Binance-0xe1a57f35.sol",
+     "deployedContract": "Binance",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "Binance",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14280,
+     "decision": "clone of ERC1155-01 (similarity 0.93)"
+    },
+    {
+     "rank": 14,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/TWTVoucher-0x4b438654.sol",
+     "deployedContract": "TWTVoucher",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "TWTVoucher",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 14299,
+     "decision": "clone of ERC1155-01 (similarity 0.93)"
+    },
+    {
+     "rank": 15,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/InVarNFT-0xda1e6948.sol",
+     "deployedContract": "InVarNFT",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "InVarNFT",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 16,
+     "promptTokens": 13625,
+     "decision": "selected"
+    },
+    {
+     "rank": 16,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/URC-0xd82b2e7b.sol",
+     "deployedContract": "URC",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "URC",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 17,
+     "promptTokens": 14570,
+     "decision": "selected"
+    },
+    {
+     "rank": 17,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/AssetContractShared-0xcae8da5a.sol",
+     "deployedContract": "AssetContractShared",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "AssetContractShared",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 44,
+     "promptTokens": 20992,
+     "decision": "selected"
+    },
+    {
+     "rank": 18,
+     "source": "scbench",
+     "path": "dataset/err-inj/origin/NFTBigPartnerV2-0x0040cf53.sol",
+     "deployedContract": "NFTBigPartnerV2",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+     "contractName": "NFTBigPartnerV2",
+     "detectedStandards": [
+      "ERC-1155",
+      "ERC-165"
+     ],
+     "functions": 42,
+     "promptTokens": 22788,
+     "decision": "selected"
+    }
+   ]
+  },
+  "ERC-4626": {
+   "poolSize": 2295,
+   "selected": [
+    {
+     "id": "ERC4626-01",
+     "rank": 0,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x097248a38b1c6e0a0d68ea39a642e8e5a89b0296",
+     "compilationId": "696bdb0d-f7f5-43f9-964b-450767c70a78",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.25+commit.b61c2a91.Emscripten.clang",
+     "contractName": "SparkNavVaultV2",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165",
+      "ERC-1967"
+     ],
+     "functions": 64,
+     "promptTokens": 59538,
+     "sha256": "e62f41a2070f0cb5e47433d221c03b35710c8ced4ed0e00836fa97fc55ea0032",
+     "localFile": "ERC4626-01.json"
+    },
+    {
+     "id": "ERC4626-02",
+     "rank": 1,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x8190799786cff757f5ab5d1d21b81fb342bf976c",
+     "compilationId": "ca03346a-5815-4c83-a1fd-d6ac60c0e9b0",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.15+commit.e14f2714.Emscripten.clang",
+     "contractName": "MasterVault_V2",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 45,
+     "promptTokens": 29576,
+     "sha256": "4dddd023b3c3068a9a7afd562f8eb5d88f5bc889ada5e563d887f6c983f41bb5",
+     "localFile": "ERC4626-02.json"
+    },
+    {
+     "id": "ERC4626-03",
+     "rank": 2,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x257874df4b13dac155bce9ba82db4a2c1ece8214",
+     "compilationId": "25a75151-9edf-4e3f-b344-b9da1fad5d70",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.34+commit.80d5c536.Emscripten.clang",
+     "contractName": "StableV3Provider",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165"
+     ],
+     "functions": 76,
+     "promptTokens": 85010,
+     "sha256": "d8f8211cf48a9474d6b1731017d4246232509e516274e728d1b4b7752137ceb5",
+     "localFile": "ERC4626-03.json"
+    },
+    {
+     "id": "ERC4626-04",
+     "rank": 3,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x80d0c525e9552dae61f5604f7a55325160e8c02e",
+     "compilationId": "63e47fa6-f09a-4051-946d-da7c75038ef0",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.25+commit.b61c2a91.Emscripten.clang",
+     "contractName": "Vault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 77,
+     "promptTokens": 61177,
+     "sha256": "78df9f476c3b90efdd7ed78430572d517ec95b632da7d1d245924d2dc07532d4",
+     "localFile": "ERC4626-04.json"
+    },
+    {
+     "id": "ERC4626-05",
+     "rank": 4,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x02192054da4c37e0d51cc09f462f9c3f53e47ea7",
+     "compilationId": "30de9f00-cc7c-4e90-a686-49da3dff2980",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+     "contractName": "EmeraldVault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165",
+      "ERC-5313"
+     ],
+     "functions": 84,
+     "promptTokens": 64613,
+     "sha256": "053293733930687a395a80c26155b4dc370c41f0ca08c268daf340ad3dfc6840",
+     "localFile": "ERC4626-05.json"
+    },
+    {
+     "id": "ERC4626-06",
+     "rank": 5,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x2890f17aacf7d108f82be9eaa5b6e18fcae4e934",
+     "compilationId": "29faf3bc-bee0-4545-a4d3-ee665859cd50",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.28+commit.7893614a.Emscripten.clang",
+     "contractName": "EthereumUSDCVault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 84,
+     "promptTokens": 68569,
+     "sha256": "5e43eea782d0de8c854b347014cbde6688f70e43737c256e691a1b665fe94bcc",
+     "localFile": "ERC4626-06.json"
+    },
+    {
+     "id": "ERC4626-07",
+     "rank": 7,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x4030de8f22f17822e325287ce3c8d97c36982b67",
+     "compilationId": "dc79f8cc-505c-4513-93f5-f1463107e1f9",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.13+commit.abaa5c0e.Emscripten.clang",
+     "contractName": "SavingsVault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 58,
+     "promptTokens": 71455,
+     "sha256": "62872219e1779dbbd6e1c835ab36ef07adcd7b572e0a886fba126f9c4a97e703",
+     "localFile": "ERC4626-07.json"
+    },
+    {
+     "id": "ERC4626-08",
+     "rank": 8,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x5bf44d32260aee6b807c490e92ef0481d15ab493",
+     "compilationId": "f8539089-0904-4aec-aafd-7c5a8a4fb93f",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+     "contractName": "YToken",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 49,
+     "promptTokens": 52476,
+     "sha256": "365499cf13e4f4ef2a5209a0a5769d9cfe6355eb16cfe2442b34610f42285593",
+     "localFile": "ERC4626-08.json"
+    },
+    {
+     "id": "ERC4626-09",
+     "rank": 9,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x1f566c13820398476b798ccff70794ddb5b1ffdd",
+     "compilationId": "e4ac5723-e3e7-4f7c-9ddf-3c526e9ffb9e",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+     "contractName": "CsigmaV3Pool",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-1967",
+      "ERC-165"
+     ],
+     "functions": 78,
+     "promptTokens": 61366,
+     "sha256": "711806b4ce18599e49639dd4f99d6afb79d7bc25b9bdb4c80cfdfd7ba1aa3769",
+     "localFile": "ERC4626-09.json"
+    },
+    {
+     "id": "ERC4626-10",
+     "rank": 10,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x12c69d535605d035fe5eb63da04fea0434771c30",
+     "compilationId": "889aca54-690e-4966-a223-7db799a6ffba",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+     "contractName": "RollingBond",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165"
+     ],
+     "functions": 59,
+     "promptTokens": 53298,
+     "sha256": "f0994c48e243fe9850b645ac418954f6f68119d04dfb9f5292546d77f6a4c429",
+     "localFile": "ERC4626-10.json"
+    }
+   ],
+   "examined": [
+    {
+     "rank": 0,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x097248a38b1c6e0a0d68ea39a642e8e5a89b0296",
+     "compilationId": "696bdb0d-f7f5-43f9-964b-450767c70a78",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.25+commit.b61c2a91.Emscripten.clang",
+     "contractName": "SparkNavVaultV2",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165",
+      "ERC-1967"
+     ],
+     "functions": 64,
+     "promptTokens": 59538,
+     "decision": "selected"
+    },
+    {
+     "rank": 1,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x8190799786cff757f5ab5d1d21b81fb342bf976c",
+     "compilationId": "ca03346a-5815-4c83-a1fd-d6ac60c0e9b0",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.15+commit.e14f2714.Emscripten.clang",
+     "contractName": "MasterVault_V2",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 45,
+     "promptTokens": 29576,
+     "decision": "selected"
+    },
+    {
+     "rank": 2,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x257874df4b13dac155bce9ba82db4a2c1ece8214",
+     "compilationId": "25a75151-9edf-4e3f-b344-b9da1fad5d70",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.34+commit.80d5c536.Emscripten.clang",
+     "contractName": "StableV3Provider",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165"
+     ],
+     "functions": 76,
+     "promptTokens": 85010,
+     "decision": "selected"
+    },
+    {
+     "rank": 3,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x80d0c525e9552dae61f5604f7a55325160e8c02e",
+     "compilationId": "63e47fa6-f09a-4051-946d-da7c75038ef0",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.25+commit.b61c2a91.Emscripten.clang",
+     "contractName": "Vault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 77,
+     "promptTokens": 61177,
+     "decision": "selected"
+    },
+    {
+     "rank": 4,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x02192054da4c37e0d51cc09f462f9c3f53e47ea7",
+     "compilationId": "30de9f00-cc7c-4e90-a686-49da3dff2980",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+     "contractName": "EmeraldVault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165",
+      "ERC-5313"
+     ],
+     "functions": 84,
+     "promptTokens": 64613,
+     "decision": "selected"
+    },
+    {
+     "rank": 5,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x2890f17aacf7d108f82be9eaa5b6e18fcae4e934",
+     "compilationId": "29faf3bc-bee0-4545-a4d3-ee665859cd50",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.28+commit.7893614a.Emscripten.clang",
+     "contractName": "EthereumUSDCVault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 84,
+     "promptTokens": 68569,
+     "decision": "selected"
+    },
+    {
+     "rank": 6,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x29f436813ce1eb9f06123c581f80e6875723d85d",
+     "compilationId": "2f902c67-87a6-40f4-9011-fea7be9f8914",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+     "contractName": "PrimeVault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165"
+     ],
+     "functions": 113,
+     "promptTokens": 97862,
+     "decision": "prompt too large (97862 > 90000 tokens)"
+    },
+    {
+     "rank": 7,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x4030de8f22f17822e325287ce3c8d97c36982b67",
+     "compilationId": "dc79f8cc-505c-4513-93f5-f1463107e1f9",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.13+commit.abaa5c0e.Emscripten.clang",
+     "contractName": "SavingsVault",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 58,
+     "promptTokens": 71455,
+     "decision": "selected"
+    },
+    {
+     "rank": 8,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x5bf44d32260aee6b807c490e92ef0481d15ab493",
+     "compilationId": "f8539089-0904-4aec-aafd-7c5a8a4fb93f",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+     "contractName": "YToken",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20"
+     ],
+     "functions": 49,
+     "promptTokens": 52476,
+     "decision": "selected"
+    },
+    {
+     "rank": 9,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x1f566c13820398476b798ccff70794ddb5b1ffdd",
+     "compilationId": "e4ac5723-e3e7-4f7c-9ddf-3c526e9ffb9e",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+     "contractName": "CsigmaV3Pool",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-1967",
+      "ERC-165"
+     ],
+     "functions": 78,
+     "promptTokens": 61366,
+     "decision": "selected"
+    },
+    {
+     "rank": 10,
+     "source": "sourcify",
+     "chainId": 1,
+     "address": "0x12c69d535605d035fe5eb63da04fea0434771c30",
+     "compilationId": "889aca54-690e-4966-a223-7db799a6ffba",
+     "analysisMethod": "solc-ast",
+     "solcVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+     "contractName": "RollingBond",
+     "detectedStandards": [
+      "ERC-4626",
+      "ERC-20",
+      "ERC-165"
+     ],
+     "functions": 59,
+     "promptTokens": 53298,
+     "decision": "selected"
+    }
+   ]
+  }
+ }
+}

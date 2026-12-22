@@ -346,10 +346,18 @@ def analyze_abi_data(data: Any, contract_name: str = "UnknownContract") -> dict[
     }
 
 
-def analyze_contract_file(path: Path, contract_name: str | None = None, soljson: Path | None = None) -> dict[str, Any]:
+def analyze_contract_file(
+    path: Path, contract_name: str | None = None, soljson: Path | None = None, solc_version: str | None = None
+) -> dict[str, Any]:
     source = path.read_text(encoding="utf-8")
+    source_file = path.name
+    if path.suffix == ".json":
+        # Multi-file bundle (see tools/solc_compile.js): the source is the file of the target contract.
+        bundle = json.loads(source)
+        source_file = bundle["entry"]
+        source = bundle["sources"][source_file]["content"]
     try:
-        analysis = analyze_contract(path, contract_name=contract_name, soljson=soljson)
+        analysis = analyze_contract(path, contract_name=contract_name, soljson=soljson, solc_version=solc_version)
     except SolidityCompilationError as exc:
         context = analyze_solidity_source(source, contract_name=contract_name)
         context["analysisWarnings"] = [f"AST analysis unavailable: {str(exc).splitlines()[0][:300]}"]
@@ -364,7 +372,7 @@ def analyze_contract_file(path: Path, contract_name: str | None = None, soljson:
         }
         for function in context["functions"]:
             function["operationType"] = OPERATION_TYPES.get(function["name"], "Contract interaction")
-    context["sourceFile"] = path.name
+    context["sourceFile"] = source_file
     context["source"] = source
     # Without the AST, the imported files are unknown: the input file is all there is.
     context.setdefault("flattenedSource", source)
