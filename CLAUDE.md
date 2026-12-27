@@ -19,7 +19,8 @@ Références détaillées : [README.md](README.md) (usage, base de connaissances
 Environnement : Windows, PowerShell, Python 3.10 dans `.venv`, Node.js (solc-js 0.8.x et OpenZeppelin v5 via `npm install`).
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_phase1          # 39 tests, ~60 s
+.\.venv\Scripts\python.exe -m unittest tests.test_phase1          # 42 tests, ~60 à 130 s
+.\.venv\Scripts\python.exe -m tools.dataset.fetch_contracts --scbench <clone SC-Bench>   # recrée evaluation/contracts/
 .\.venv\Scripts\python.exe -m tools.run_phase1_suite              # régénère examples/phase1_test_suite
 .\.venv\Scripts\python.exe -m src.mas4mbts.knowledge.build_knowledge_base   # reconstruit l'index (hors ligne)
 .\.venv\Scripts\python.exe -m src.mas4mbts.agents.erc_threat_model_agent --solidity <f.sol> --output <out.json> [--mode llm --variant llm|llm+rag]
@@ -61,12 +62,12 @@ outputs/                  sorties locales (ignoré) : llm_smoke/, archive_phase1
 Légende : `[x]` fait · `[~]` en cours · `[ ]` à faire · `[-]` reporté.
 Progression d'un jalon = part des tâches cochées `[x]` (les `[-]` sont exclues du calcul).
 
-### Vue d'ensemble (au 2026-12-21)
+### Vue d'ensemble (au 2026-12-27)
 
 | Jalon | Objet | Progression |
 |---|---|---|
 | A | Outil phase 1 (ETM, base, deux modes) | ██████████ 10/10 |
-| B | Jeu de contrats et vérité terrain (QR2) | ░░░░░░░░░░ 0/6 |
+| B | Jeu de contrats et vérité terrain (QR2) | ███░░░░░░░ 2/6 |
 | C | Outillage d'évaluation (métriques) | █░░░░░░░░░ 1/7 |
 | D | Campagnes d'expériences (QR1 à QR4) | ░░░░░░░░░░ 0/8 |
 | E | Rédaction de l'article 1 | ██░░░░░░░░ 2/10 |
@@ -97,11 +98,11 @@ Points à clarifier :
 
 ### B. Jeu de contrats et vérité terrain (QR2) — travail le plus long
 
-- [~] Choisir 30 à 40 contrats (échantillon SC-Bench + contrats réels), répartis sur ERC-20, 721, 1155, 4626. 40 contrats retenus, PR #10 ouverte (à fusionner) :
+- [x] Choisir 30 à 40 contrats (échantillon SC-Bench + contrats réels), répartis sur ERC-20, 721, 1155, 4626. 40 contrats retenus (PR #10 fusionnée le 2026-12-27, 42 tests OK sur `main`) :
   - 10 par standard, par tirage aléatoire stratifié (graine 20261220) ;
   - ERC-20, 721 et 1155 tirés de SC-Bench, au commit épinglé ; ERC-4626 tirés d'un vivier Sourcify de 2 295 compilations ;
   - protocole et journal des candidats dans `evaluation/dataset/` ; sources locales recréées par `tools.dataset.fetch_contracts`.
-- [~] Gérer les compilateurs non 0.8.x (`--soljson`) ou documenter les contrats exclus. Décision : tout solc 0.8.x, avec la version exacte téléchargée et vérifiée ; les contrats antérieurs à 0.8 sont exclus et l'exclusion est documentée dans `evaluation/dataset/README.md` (PR #10).
+- [x] Gérer les compilateurs non 0.8.x (`--soljson`) ou documenter les contrats exclus. Décision : tout solc 0.8.x, avec la version exacte téléchargée et vérifiée ; les contrats antérieurs à 0.8 sont exclus et l'exclusion est documentée dans `evaluation/dataset/README.md` (PR #10).
 - [ ] Rédiger le guide d'annotation (unité = couple menace × point d'entrée, statut attendu)
 - [ ] Annotation indépendante par deux personnes
 - [ ] Calcul de l'accord (kappa de Cohen) et résolution des désaccords
@@ -152,7 +153,7 @@ Points à clarifier :
 ### Prochaines actions (dans l'ordre)
 
 1. Décider s'il faut limiter la fermeture aux standards détectés (voir jalon A ; sans effet tant qu'aucun pattern ERC-2612 n'existe).
-2. B : relire et fusionner la PR #10 (sélection), puis rédiger le guide d'annotation.
+2. B : rédiger le guide d'annotation. Avant toute campagne, essayer ERC4626-03 (environ 85 k tokens) pour vérifier que deux réparations tiennent dans la fenêtre de 131 k tokens.
 3. En parallèle : réécrire la section approche (E), qui ne dépend pas des résultats.
 
 ---
@@ -161,7 +162,8 @@ Points à clarifier :
 
 Une ligne par session : date, ce qui a été fait, ce qui reste bloqué.
 
-- **2026-12-21** — Jalon B démarré, sélection des contrats (PR #10, ouverte). Choix du protocole :
+- **2026-12-27** — PR #10 fusionnée ; 42 tests OK sur `main`. Sélection des 40 contrats close.
+- **2026-12-21** — Jalon B démarré, sélection des contrats (PR #10). Choix du protocole :
   - coffres ERC-4626 tirés de Sourcify ;
   - tout solc 0.8.x ;
   - tirage aléatoire stratifié ;
