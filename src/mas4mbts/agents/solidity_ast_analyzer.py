@@ -411,9 +411,11 @@ def contract_signals(project: Project, contract: dict[str, Any], entries: dict[s
     return {signal for signal, present in result.items() if present}
 
 
-def analyze_contract(path: Path, contract_name: str | None = None, soljson: Path | None = None) -> dict[str, Any]:
+def analyze_contract(
+    path: Path, contract_name: str | None = None, soljson: Path | None = None, solc_version: str | None = None
+) -> dict[str, Any]:
     """Compile and analyze a contract. Raises SolidityCompilationError."""
-    project = Project(compile_solidity(path, soljson))
+    project = Project(compile_solidity(path, soljson, solc_version))
     contract = project.select_contract(contract_name)
     entries = entry_functions(project, contract)
     walks = {signature: walk_entry(project, contract, node) for signature, _, node in entries}

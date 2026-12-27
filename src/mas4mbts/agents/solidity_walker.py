@@ -39,10 +39,31 @@ class SolidityCompilationError(RuntimeError):
     """Raised when solc rejects the contract."""
 
 
-def compile_solidity(path: Path, soljson: Path | None = None) -> dict[str, Any]:
-    command = ["node", str(COMPILE_SCRIPT), str(path)]
+def compile_solidity(path: Path, soljson: Path | None = None, solc_version: str | None = None) -> dict[str, Any]:
+    """Compile with, in order of preference: the given soljson, the given solc version, the
+    bundled compiler, and finally the newest 0.8.x release that the pragmas of the file accept."""
+    from src.mas4mbts.agents import solc_versions
+
     if soljson is None and os.environ.get("MAS4MBTS_SOLJSON"):
         soljson = Path(os.environ["MAS4MBTS_SOLJSON"])
+    if soljson is None and solc_version:
+        soljson = solc_versions.soljson_path(solc_version)
+    try:
+        return _compile(path, soljson)
+    except SolidityCompilationError as error:
+        if soljson is not None or "requires different compiler version" not in str(error):
+            raise
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix == ".json":
+            text = "\n".join(source["content"] for source in json.loads(text)["sources"].values())
+        version = solc_versions.resolve_version(text)
+        if version is None:
+            raise SolidityCompilationError(f"No solc 0.8.x release satisfies the pragmas of {path.name}.") from error
+        return _compile(path, solc_versions.soljson_path(version))
+
+
+def _compile(path: Path, soljson: Path | None) -> dict[str, Any]:
+    command = ["node", str(COMPILE_SCRIPT), str(path)]
     if soljson:
         command.append(str(soljson))
     try:
